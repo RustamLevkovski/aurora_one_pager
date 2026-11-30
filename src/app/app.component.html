@@ -1,0 +1,749 @@
+<!-- DEVBOOK-STYLE MINIMAL HEADER WITH FDS PALETTE -->
+<header class="band-main rule-b sticky top-0 z-30">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-2.5 text-black font-extrabold text-lg tracking-tight">
+      <span class="w-8 h-8 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-sm font-mono font-bold">A</span>
+      <span>Aurora<span class="font-normal text-muted">Playbook</span></span>
+    </a>
+    <nav class="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-wide text-black">
+      <a href="#nodes" class="hover:underline underline-offset-4">Overview</a>
+      <a href="#included" class="hover:underline underline-offset-4">SDLC</a>
+      <a href="#audience" class="hover:underline underline-offset-4">For Teams</a>
+      <a href="#playbook" class="hover:underline underline-offset-4">Playbook</a>
+      <a href="#aurora-project" class="font-bold hover:underline underline-offset-4">Aurora Project</a>
+      <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer"
+         class="btn-fds-primary px-4 py-2 rounded-full text-xs font-mono font-bold">
+        LIVE POC ↗
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SECTION (DevBook 2-Column Split + FDS Warm Stone & Stickers) -->
+<section id="top" class="band-main py-16 sm:py-24">
+  <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+
+    <!-- Left Column -->
+    <div class="lg:col-span-7 space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted">
+        <span class="px-2 py-0.5 bg-[#ddd7cb] text-black font-bold rounded-sm">EPAM SYSTEMS</span>
+        <span>·</span>
+        <span>EDUCATION TEAM ONE-PAGER</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-ink tracking-tight leading-[1.12]">
+        Aurora Program Playbook for Education Teams
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+        The single-page operational guide for <strong class="text-ink">Coordinators, Team Leads, Product Owners, and Mentors</strong> running EPAM's fast-track 6–8 week project-based program to build AI-native, full-cycle JS engineers.
+      </p>
+
+      <!-- Pill CTA Pair -->
+      <div class="flex flex-wrap items-center gap-3.5 pt-2">
+        <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer"
+           class="btn-fds-primary px-7 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wide inline-flex items-center gap-2">
+          <span>Launch Live PoC</span>
+          <span>↗</span>
+        </a>
+        <a href="#aurora-project"
+           class="btn-fds-outline px-7 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wide inline-flex items-center gap-2">
+          <span>Aurora Project Spec</span>
+        </a>
+        <a [href]="pocRepoUrl" target="_blank" rel="noopener noreferrer"
+           class="text-xs font-mono text-ink hover:underline underline-offset-4 ml-1">
+          PoC GitHub ↗
+        </a>
+      </div>
+
+      <!-- Quote Carousel -->
+      <div class="pt-6">
+        <div class="band-stone border-l-4 border-[#242424] rounded-r-lg p-5 max-w-xl">
+          <p class="text-sm italic text-ink leading-relaxed">{{ currentQuote().text }}</p>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-[#242424] text-[#f3f3f2] font-mono font-bold text-xs flex items-center justify-center">
+                {{ currentQuote().badge }}
+              </div>
+              <div>
+                <div class="text-xs font-bold text-ink">{{ currentQuote().author }}</div>
+                <div class="text-xs text-muted">{{ currentQuote().role }}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              @for (q of quotes; track q.badge; let i = $index) {
+                <button type="button"
+                        (click)="selectQuote(i)"
+                        [attr.aria-label]="'Quote ' + (i + 1)"
+                        class="w-2.5 h-2.5 rounded-full transition-colors"
+                        [class.bg-[#242424]]="activeQuoteIdx() === i"
+                        [class.bg-[#cbbda4]]="activeQuoteIdx() !== i">
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: 3D Book Cover Mockup + Retro Sticker Badge -->
+    <div class="lg:col-span-5 flex flex-col items-center">
+      <div class="relative w-full max-w-[330px]">
+        <div class="absolute -top-5 -right-5 z-10 w-24 h-24 rounded-full bg-[#1d2bff] text-white border-2 border-[#242424] flex flex-col items-center justify-center text-center shadow-md rotate-6">
+          <span class="text-xs font-mono font-extrabold uppercase tracking-wider leading-tight">6–8 WKS</span>
+          <span class="text-[11px] font-mono opacity-95">AI-NATIVE</span>
+        </div>
+
+        <div class="book-mockup rounded-r-xl rounded-l-sm p-8 min-h-[430px] flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="text-xs font-mono uppercase tracking-widest text-[#cbbda4]">EPAM Systems · v1.0</div>
+            <div class="text-3xl font-extrabold text-[#f3f3f2] leading-tight tracking-tight pt-2">
+              THE AURORA FRAMEWORK GUIDE
+            </div>
+            <div class="text-sm text-[#b5b5b2] pt-1">
+              Fast-Track JS FullStack &amp; AI-Native SDLC Playbook
+            </div>
+          </div>
+
+          <div class="py-5 space-y-2 font-mono text-xs text-[#b5b5b2] border-y border-white/15 my-4">
+            <div class="flex justify-between"><span>Squad Size</span><span class="text-[#f3f3f2]">4–6 Students</span></div>
+            <div class="flex justify-between"><span>Expert Team</span><span class="text-[#f3f3f2]">2 Coord · 4–6 Mentors</span></div>
+            <div class="flex justify-between"><span>Phase Gates</span><span class="text-[#f3f3f2]">5 Mandatory Reviews</span></div>
+            <div class="flex justify-between"><span>Spiral KCs</span><span class="text-[#f3f3f2]">10 Core Domains</span></div>
+            <div class="flex justify-between"><span>Graduation Bar</span><span class="text-[#f0b800] font-bold">Avg ≥ 3.5 / 5.0</span></div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-mono text-[#9c9c99]">
+            <span>Education Edition</span>
+            <span class="text-[#cbbda4] font-bold">Aurora Arena</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#included" class="mt-8 text-xs font-mono uppercase tracking-wider text-ink hover:underline underline-offset-4">
+        See all program modules ↓
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 1: 6 AURORA LEARNING NODES -->
+<section id="nodes" class="band-stone py-20 rule-soft-t">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto space-y-3 mb-16">
+      <span class="inline-block px-2.5 py-0.5 bg-[#f0b800] text-black text-xs font-mono font-bold uppercase rounded-sm border border-[#242424] -rotate-1">Core System</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+        The 6 Aurora Learning Nodes
+      </h2>
+      <p class="text-base text-muted">
+        Every Aurora cohort operates as a connected system of six reinforcing pillars that turn foundational developers into commercial-ready engineers.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 text-center">
+      @for (node of learningNodes; track node.num) {
+        <div class="space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-full bg-[#ddd7cb] border border-[#242424] text-ink flex items-center justify-center font-mono font-bold text-sm">
+            {{ node.num }}
+          </div>
+          <h3 class="text-lg font-bold text-ink">{{ node.title }}</h3>
+          <p class="text-sm text-muted leading-relaxed">{{ node.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: WHAT'S INCLUDED IN THE 5-PHASE SDLC -->
+<section id="included" class="band-main py-20 rule-soft-t">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto space-y-3 mb-14">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+        What's Included in the 5-Phase SDLC
+      </h2>
+      <p class="text-base text-muted">
+        Immutable core patterns paired with local adaptation freedom—adapt what students build, never strip the gates.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-6 band-stone rule-soft rounded-xl p-6 space-y-5">
+        <div class="flex items-center justify-between rule-soft-b pb-3">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-ink">5 Mandatory Phases</span>
+          <div class="flex gap-1.5 text-xs font-mono">
+            <button type="button" (click)="selectTrack('8w')"
+                    class="px-3 py-1 rounded-full font-bold"
+                    [class.tab-pill-active]="trackMode() === '8w'"
+                    [class.tab-pill-idle]="trackMode() !== '8w'">8 Weeks</button>
+            <button type="button" (click)="selectTrack('6w')"
+                    class="px-3 py-1 rounded-full font-bold"
+                    [class.tab-pill-active]="trackMode() === '6w'"
+                    [class.tab-pill-idle]="trackMode() !== '6w'">6 Weeks</button>
+          </div>
+        </div>
+
+        <div class="divide-y divide-[#242424]/15">
+          @for (p of sdlcPhases; track p.n) {
+            <div class="py-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-ink">
+                  <span class="font-mono text-muted mr-2">{{ p.n }}</span>{{ p.name }}
+                </div>
+                <div class="text-xs text-muted mt-0.5">
+                  Gate: <span class="text-ink font-medium">{{ p.gate }}</span> ({{ p.sign }})
+                </div>
+              </div>
+              <span class="text-xs font-mono font-bold text-ink bg-[#ddd7cb] px-2 py-0.5 rounded-sm shrink-0">
+                {{ trackMode() === '8w' ? p.s8 : p.s6 }}
+              </span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-6">
+        <ul class="space-y-4 text-sm text-ink">
+          <li class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span><strong>Zero-Siloing Backlog Rule:</strong> <span class="text-muted">Never assign an entire domain to one student—split Auth, Directives, DB, Cloud, and OWASP across all 4–6 students.</span></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span><strong>5 Mandatory Phase Gate Reviews:</strong> <span class="text-muted">Architecture, Cloud/DevOps, AI Augmentation, OWASP/Perf Audit, and UAT Launch sign-offs.</span></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span><strong>Week 1 Helicopter Workshops:</strong> <span class="text-muted">5 daily 60–90m sessions (80% mental models, 20% project examples) ending with 3 KC preview questions.</span></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span><strong>10-Domain Spiral KC Matrix:</strong> <span class="text-muted">Every weekly 1:1 checks PR ownership (10m) + samples all 10 domains (35–45m) on a 1–5 rubric.</span></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span><strong>Local Adaptation Freedom:</strong> <span class="text-muted">Choose Offline/Hybrid/Remote, 6–8 weeks, discipline stack, and AWS/Azure/GCP while keeping core rules intact.</span></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span><strong>Measurable STAR Outcomes:</strong> <span class="text-muted">Every graduate exits with Avg ≥ 3.5/5.0 and 3+ metric-backed STAR interview stories.</span></span>
+          </li>
+        </ul>
+
+        <div class="pt-2">
+          <a href="#playbook" class="btn-fds-primary px-7 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wide inline-block">
+            Open Interactive Playbook Tools ↓
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: WHO THIS PLAYBOOK IS FOR -->
+<section id="audience" class="band-stone py-20 rule-soft-t">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center space-y-3 mb-14">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+        Who This Playbook Is For
+      </h2>
+      <p class="text-base text-muted">
+        A standard 4–6 student squad runs on 2 Coordinators (often doubling as TL/PO) and 4–6 part-time Mentors.
+      </p>
+    </div>
+
+    <div class="space-y-8">
+      @for (persona of rolePersonas; track persona.code) {
+        <div class="flex items-start gap-5">
+          <div class="w-11 h-11 rounded-full bg-[#ddd7cb] border border-[#242424] text-ink flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5">
+            {{ persona.code }}
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-lg font-bold text-ink">
+              {{ persona.title }}
+              <span class="text-xs font-mono font-normal text-muted ml-2">{{ persona.meta }}</span>
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">{{ persona.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: OPERATIONAL PLAYBOOK & TEMPLATES -->
+<section id="playbook" class="band-main py-20 rule-soft-t">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+        Operational Playbook &amp; Templates
+      </h2>
+      <p class="text-base text-muted">
+        Explore the expanded Week 1 Intensive Workshops, Phase Solution Review Workshops, Weekly Agile Cadence, and the 10-Domain Spiral KC Matrix.
+      </p>
+    </div>
+
+    <!-- Centered Pill Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 mb-8 text-xs font-mono font-bold">
+      <button type="button" (click)="selectToolTab('workshops')" class="px-5 py-2.5 rounded-full"
+              [class.tab-pill-active]="activeToolTab() === 'workshops'"
+              [class.tab-pill-idle]="activeToolTab() !== 'workshops'">Week 1 Workshops</button>
+      <button type="button" (click)="selectToolTab('reviews')" class="px-5 py-2.5 rounded-full"
+              [class.tab-pill-active]="activeToolTab() === 'reviews'"
+              [class.tab-pill-idle]="activeToolTab() !== 'reviews'">Solution Review Workshops</button>
+      <button type="button" (click)="selectToolTab('agile')" class="px-5 py-2.5 rounded-full"
+              [class.tab-pill-active]="activeToolTab() === 'agile'"
+              [class.tab-pill-idle]="activeToolTab() !== 'agile'">Weekly Agile Cadence</button>
+      <button type="button" (click)="selectToolTab('kc')" class="px-5 py-2.5 rounded-full"
+              [class.tab-pill-active]="activeToolTab() === 'kc'"
+              [class.tab-pill-idle]="activeToolTab() !== 'kc'">10-Domain Spiral KCs</button>
+    </div>
+
+    <div class="band-stone rule-soft rounded-xl p-6 sm:p-8">
+      <!-- TAB 1: WEEK 1 WORKSHOPS (EXPANDED) -->
+      @if (activeToolTab() === 'workshops') {
+        <div class="space-y-6 text-xs">
+          <div class="rule-soft-b pb-3">
+            <h3 class="text-base font-bold text-ink">Week 1 Intensive Workshops (Helicopter Overview)</h3>
+            <p class="text-muted mt-0.5">5 Daily Sessions · 60–90 min each · 80% mental models, 20% concrete Aurora Arena examples · End with 3 KC preview questions.</p>
+          </div>
+
+          <!-- 75-Min Session Rhythm -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div class="p-2.5 rounded-lg band-main rule-soft"><div class="font-mono font-bold text-ink">10 min</div><div class="font-semibold text-ink">1. Big Picture</div><div class="text-muted">Topic boundaries</div></div>
+            <div class="p-2.5 rounded-lg band-main rule-soft"><div class="font-mono font-bold text-ink">25 min</div><div class="font-semibold text-ink">2. Mental Model</div><div class="text-muted">4–5 core concepts</div></div>
+            <div class="p-2.5 rounded-lg band-main rule-soft"><div class="font-mono font-bold text-ink">20 min</div><div class="font-semibold text-ink">3. Critical Traps</div><div class="text-muted">Interview gotchas</div></div>
+            <div class="p-2.5 rounded-lg band-main rule-soft"><div class="font-mono font-bold text-ink">10 min</div><div class="font-semibold text-ink">4. Project Link</div><div class="text-muted">Backlog mapping</div></div>
+            <div class="p-2.5 rounded-lg band-main rule-soft"><div class="font-mono font-bold text-ink">10–25m</div><div class="font-semibold text-ink">5. Q&amp;A &amp; Map</div><div class="text-muted">3 KC previews</div></div>
+          </div>
+
+          <!-- Day 1-5 Selector -->
+          <div class="flex flex-wrap gap-2">
+            @for (day of week1Days; track day.day; let i = $index) {
+              <button type="button" (click)="selectWeek1Day(i)"
+                      class="px-3.5 py-2 rounded-lg font-mono font-bold transition-colors"
+                      [class.tab-pill-active]="activeWeek1DayIdx() === i"
+                      [class.tab-pill-idle]="activeWeek1DayIdx() !== i">
+                {{ day.day }}: {{ day.shortLabel }}
+              </button>
+            }
+          </div>
+
+          <!-- Selected Day Details -->
+          <div class="band-main rule-soft rounded-xl p-5 space-y-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 rule-soft-b pb-3">
+              <h4 class="text-base font-extrabold text-ink">{{ currentWeek1Day().day }}: {{ currentWeek1Day().title }}</h4>
+              <span class="font-mono font-bold text-ink bg-[#ddd7cb] px-2.5 py-0.5 rounded-sm">{{ currentWeek1Day().duration }}</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-lg band-stone space-y-1">
+                <div class="font-mono font-bold uppercase text-ink">In Scope</div>
+                <p class="text-muted leading-relaxed">{{ currentWeek1Day().inScope }}</p>
+              </div>
+              <div class="p-3.5 rounded-lg band-stone space-y-1">
+                <div class="font-mono font-bold uppercase text-muted">Out of Scope (Boundary)</div>
+                <p class="text-muted leading-relaxed">{{ currentWeek1Day().outScope }}</p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-6">
+              <div class="md:col-span-7 space-y-2">
+                <div class="font-mono font-bold uppercase text-ink">Critical Moments &amp; Mental Models</div>
+                <ul class="space-y-2 text-muted leading-relaxed">
+                  @for (m of currentWeek1Day().moments; track m) {
+                    <li class="flex items-start gap-2"><span class="text-ink font-bold">▸</span><span>{{ m }}</span></li>
+                  }
+                </ul>
+              </div>
+              <div class="md:col-span-5 p-4 rounded-lg band-sand space-y-2">
+                <div class="font-mono font-bold uppercase text-ink">Student Takeaway (KC Bar)</div>
+                <ul class="space-y-2 text-ink leading-relaxed">
+                  @for (t of currentWeek1Day().takeaways; track t) {
+                    <li class="flex items-start gap-2"><span class="font-bold">✓</span><span>{{ t }}</span></li>
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- TAB 2: PRACTICAL WORKSHOPS FOR SOLUTION REVIEW -->
+      @if (activeToolTab() === 'reviews') {
+        <div class="space-y-5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 rule-soft-b pb-3">
+            <div>
+              <h3 class="text-base font-bold text-ink">Practical Workshops for Solution Review (5 Phase Gates)</h3>
+              <p class="text-muted mt-0.5">Hands-on end-of-phase technical and product review workshops (45–60 min) required before advancing to the next SDLC phase.</p>
+            </div>
+            <span class="font-mono font-bold text-ink bg-[#ddd7cb] px-2.5 py-1 rounded-sm">Go / No-Go Checkpoints</span>
+          </div>
+
+          <div class="space-y-3">
+            @for (r of reviewWorkshops; track r.phase) {
+              <div class="p-4 rounded-xl band-main rule-soft grid md:grid-cols-12 gap-4 items-start">
+                <div class="md:col-span-3 space-y-1">
+                  <div class="font-mono font-bold text-ink">{{ r.phase }} · {{ r.focus }}</div>
+                  <div class="text-sm font-extrabold text-ink">{{ r.title }}</div>
+                  <div class="font-mono text-[11px] text-muted pt-1">Sign-Off: <span class="text-ink font-semibold">{{ r.owners }}</span></div>
+                </div>
+                <div class="md:col-span-5 text-muted leading-relaxed">
+                  <div class="font-mono font-bold uppercase text-ink text-[11px] mb-1">Workshop Focus</div>
+                  {{ r.what }}
+                </div>
+                <div class="md:col-span-4 p-3 rounded-lg band-stone leading-relaxed">
+                  <div class="font-mono font-bold uppercase text-ink text-[11px] mb-1">Mandatory Pass Evidence</div>
+                  <span class="text-ink">{{ r.evidence }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- TAB 3: WEEKLY AGILE CADENCE -->
+      @if (activeToolTab() === 'agile') {
+        <div class="space-y-5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 rule-soft-b pb-3">
+            <h3 class="text-base font-bold text-ink">1-Week Sprint Calendar &amp; Estimation Standards</h3>
+            <span class="font-mono text-muted">No localhost demos after W3 · 2h blocker escalation · Split 8+ SP</span>
+          </div>
+          <div class="grid sm:grid-cols-5 gap-3">
+            <div class="p-3.5 rounded-lg band-main rule-soft space-y-2"><div class="font-mono font-bold text-ink">MONDAY</div><div><strong>09:30</strong> Stand-Up (15m)</div><div><strong>09:45</strong> Sprint Planning (TL+PO)</div></div>
+            <div class="p-3.5 rounded-lg band-main rule-soft space-y-2"><div class="font-mono font-bold text-ink">TUESDAY</div><div><strong>09:30</strong> Stand-Up (Walk R→L)</div><div class="text-muted">Build, PRs &amp; CodeMie reviews</div></div>
+            <div class="p-3.5 rounded-lg band-main rule-soft space-y-2"><div class="font-mono font-bold text-ink">WEDNESDAY</div><div><strong>09:30</strong> Stand-Up (15m)</div><div><strong>15:00</strong> Refinement (Poker)</div></div>
+            <div class="p-3.5 rounded-lg band-main rule-soft space-y-2"><div class="font-mono font-bold text-ink">THURSDAY</div><div><strong>09:30</strong> Stand-Up (15m)</div><div class="font-bold text-[#1d2bff]">PM · 1:1 Weekly KCs (45–60m)</div></div>
+            <div class="p-3.5 rounded-lg band-main rule-soft space-y-2"><div class="font-mono font-bold text-ink">FRIDAY</div><div><strong>12:00</strong> Staging Cut-Off</div><div><strong>14:00</strong> Sprint Demo / Gate</div><div><strong>15:00</strong> Retro (No PO)</div></div>
+          </div>
+        </div>
+      }
+
+      <!-- TAB 4: 10-DOMAIN SPIRAL KCS -->
+      @if (activeToolTab() === 'kc') {
+        <div class="space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 rule-soft-b pb-3">
+            <h3 class="text-base font-bold text-ink">10-Domain Spiral KC Matrix (Every Weekly 1:1 Covers All 10)</h3>
+            <span class="font-mono font-bold text-ink">10m PR · 35–45m Matrix · 5m Rating (Pass ≥ 3.5)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="rule-b text-ink uppercase font-mono">
+                  <th class="py-2 pr-3">Domain</th>
+                  <th class="py-2 pr-3">Core Topics</th>
+                  <th class="py-2">Sample Practical Question</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#242424]/15">
+                @for (row of kcDomains; track row.domain) {
+                  <tr>
+                    <td class="py-2.5 pr-3 text-ink font-bold whitespace-nowrap">{{ row.domain }}</td>
+                    <td class="py-2.5 pr-3 text-muted">{{ row.topics }}</td>
+                    <td class="py-2.5 text-ink">{{ row.practicalQuestion }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- AURORA ARENA — PROJECT DESCRIPTION AS SEPARATE SECTIONS -->
+<div id="aurora-project" class="rule-t">
+
+  <!-- Project Cover Band -->
+  <section class="band-sand py-20">
+    <div class="max-w-4xl mx-auto px-6 text-center space-y-5">
+      <span class="inline-block px-3 py-1 bg-[#ff5e7a] text-white border border-[#242424] text-xs font-mono font-bold uppercase tracking-wider rounded-sm rotate-1">
+        Reference Project · Aurora Arena
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+        Aurora Arena — Project Description
+      </h2>
+      <p class="text-base text-ink/80 max-w-2xl mx-auto leading-relaxed">
+        A rock-solid, interview-grade full-stack platform built <em>by</em> Aurora students <em>for</em> technical interview preparation—elevated by <strong>The Pressure Room</strong> (Voice AI) and <strong>X-Ray / Architect Mode</strong> (Live Telemetry).
+      </p>
+      <div class="flex flex-wrap justify-center items-center gap-3.5 pt-2">
+        <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer"
+           class="btn-fds-dark px-7 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wide inline-flex items-center gap-2">
+          <span>Open Live PoC Demo</span>
+          <span>↗</span>
+        </a>
+        <a [href]="pocRepoUrl" target="_blank" rel="noopener noreferrer"
+           class="btn-fds-outline px-7 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wide inline-flex items-center gap-2">
+          <span>View PoC Repository</span>
+          <span>↗</span>
+        </a>
+      </div>
+      <div class="pt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-mono text-ink">
+        <a href="#proj-1" class="hover:underline underline-offset-4">1. Vision &amp; Aims</a>
+        <a href="#proj-2" class="hover:underline underline-offset-4">2. Tech Stack &amp; AWS</a>
+        <a href="#proj-3" class="hover:underline underline-offset-4">3. Core Features &amp; RBAC</a>
+        <a href="#proj-4" class="hover:underline underline-offset-4">4. Signature Wow Layers</a>
+        <a href="#proj-5" class="hover:underline underline-offset-4">5. General &amp; Specific Features</a>
+        <a href="#proj-6" class="hover:underline underline-offset-4">6. User Stories (US-01–08)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT SECTION 1 -->
+  <section id="proj-1" class="band-main py-16 rule-soft-t">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="mb-8">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-muted">Project Section 01</span>
+        <h3 class="text-2xl font-extrabold text-ink mt-1">Vision &amp; Educational Aims</h3>
+      </div>
+      <div class="grid md:grid-cols-2 gap-10 text-sm text-muted leading-relaxed">
+        <div class="space-y-3">
+          <h4 class="text-base font-bold text-ink">Educational &amp; Interview-Readiness Aims</h4>
+          <p><strong class="text-ink">Full-Cycle Ownership:</strong> Every student ships vertical slices across Angular, NestJS, PostgreSQL, Redis, AWS, and CI/CD—never siloed into "just UI" or "just API."</p>
+          <p><strong class="text-ink">Concrete STAR Stories:</strong> Graduates leave with metric-backed engineering stories on JWT rotation, caching latency speedup, OWASP defense, and AI guardrails.</p>
+          <p><strong class="text-ink">AI-Native Engineering:</strong> Daily CodeMie workflows (Repo RAG, PR-review/test/audit agents) paired with shipping a real runtime AI feature in production.</p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-base font-bold text-ink">Product &amp; Demo Day Aims</h4>
+          <p><strong class="text-ink">Real Dogfooding (Weeks 5–8):</strong> The cohort actively uses Aurora Arena during their weekly Knowledge Checks, populating dashboards with authentic readiness data.</p>
+          <p><strong class="text-ink">Live Engineering Theater:</strong> Transforms Demo Day from a slide deck into live voice AI grilling, audience QR Blitz, live security attacks, and zero-downtime deploys.</p>
+          <p><strong class="text-ink">Try It Now:</strong> The self-contained Angular 19 + Material 3 PoC is live on <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer" class="text-[#1d2bff] font-semibold underline">GitHub Pages ↗</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT SECTION 2 -->
+  <section id="proj-2" class="band-stone py-16 rule-soft-t">
+    <div class="max-w-5xl mx-auto px-6 space-y-8">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-muted">Project Section 02</span>
+        <h3 class="text-2xl font-extrabold text-ink mt-1">Technical Stack &amp; AWS Architecture</h3>
+        <p class="text-sm text-muted mt-1">Standardized on AWS cloud infrastructure; Google OAuth 2.0 is used strictly as an external identity provider.</p>
+      </div>
+
+      <div class="band-main rule-soft rounded-xl p-5 overflow-x-auto">
+        <div class="text-xs font-mono text-muted uppercase mb-2">Production Request Flow</div>
+        <div class="font-mono text-xs text-ink whitespace-nowrap">
+          <strong>Angular SPA</strong> (Web Speech + X-Ray)
+          <span class="text-[#1d2bff] font-bold mx-2">→</span>
+          <strong>CloudFront + WAF</strong>
+          <span class="text-[#1d2bff] font-bold mx-2">→</span>
+          [ S3 Static | ALB <span class="text-[#1d2bff] font-bold mx-1">→</span> <strong>ECS Fargate (NestJS)</strong> <span class="text-[#1d2bff] font-bold mx-1">→</span> RDS PostgreSQL · ElastiCache Redis · LLM Gateway · CloudWatch/X-Ray ]
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+        <div><div class="font-bold text-ink mb-1">Frontend</div><p class="text-xs text-muted leading-relaxed">Angular 19 (Standalone + Signals), Angular Material 3, CDK, RxJS, NgRx, ngx-charts.</p></div>
+        <div><div class="font-bold text-ink mb-1">Voice &amp; Real-Time</div><p class="text-xs text-muted leading-relaxed">Web Speech API (+ Keyboard fallback), POST SSE (fetch ReadableStream) &amp; 15s ALB heartbeats.</p></div>
+        <div><div class="font-bold text-ink mb-1">Backend</div><p class="text-xs text-muted leading-relaxed">NestJS 11, TypeScript, TypeORM, Passport (Local/JWT/Google), Helmet, Sharp, Nodemailer.</p></div>
+        <div><div class="font-bold text-ink mb-1">Database &amp; Cache</div><p class="text-xs text-muted leading-relaxed">AWS RDS PostgreSQL 16 + AWS ElastiCache Redis 7 (cache-aside, rate limits, revocation, Pub/Sub).</p></div>
+        <div><div class="font-bold text-ink mb-1">AI &amp; SDLC</div><p class="text-xs text-muted leading-relaxed">Runtime LLM Gateway (RAG) isolated from CodeMie (Repo RAG, PR/Test/Audit Agents).</p></div>
+        <div><div class="font-bold text-ink mb-1">Cloud &amp; IaC</div><p class="text-xs text-muted leading-relaxed">ECS Fargate, ECR, CloudFront+WAF, S3, Lambda+EventBridge+SES, Secrets Manager, Terraform/CDK.</p></div>
+        <div><div class="font-bold text-ink mb-1">Observability</div><p class="text-xs text-muted leading-relaxed">Custom Structured JSON Logger (X-Correlation-Id), AWS CloudWatch &amp; AWS X-Ray tracing.</p></div>
+        <div><div class="font-bold text-ink mb-1">DevOps &amp; CI/CD</div><p class="text-xs text-muted leading-relaxed">Multi-stage Docker, GitLab → AWS CodeBuild → CodePipeline zero-downtime rolling ECS deploys.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT SECTION 3 -->
+  <section id="proj-3" class="band-main py-16 rule-soft-t">
+    <div class="max-w-5xl mx-auto px-6 space-y-8">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-muted">Project Section 03</span>
+        <h3 class="text-2xl font-extrabold text-ink mt-1">Core Features, Readiness Formula &amp; RBAC Matrix</h3>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 text-sm">
+        <div class="space-y-1.5">
+          <h4 class="font-bold text-ink">Dual Auth &amp; Token Security</h4>
+          <p class="text-xs text-muted leading-relaxed">Email/password (bcrypt cost 12) + Google OAuth 2.0. Access Token (15m) in memory; rotating Refresh Token (7d) in HttpOnly; Secure; SameSite=Strict cookie + Double-Submit CSRF + Redis revocation.</p>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-bold text-ink">Curated Bank &amp; Classic Practice</h4>
+          <p class="text-xs text-muted leading-relaxed">OPEN_ENDED (Leitner Flashcards &amp; Pressure Room) plus SINGLE_CHOICE / MULTIPLE_CHOICE (Timed Quiz with ACID PostgreSQL grading &amp; Live Blitz QR guest rooms).</p>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-bold text-ink">Composite Readiness Score</h4>
+          <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">20%</strong> Flashcards + <strong class="text-ink">35%</strong> Quiz Accuracy + <strong class="text-ink">45%</strong> Pressure Room Rubric. Thresholds: &lt;50% Needs Focus · 50–74% Progressing · ≥75% Interview Ready.</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="rule-b text-ink uppercase font-mono">
+              <th class="py-3 pr-4">Capability / Resource</th>
+              <th class="py-3 px-2 text-center">Guest (Blitz)</th>
+              <th class="py-3 px-2 text-center">Candidate</th>
+              <th class="py-3 px-2 text-center">Mentor</th>
+              <th class="py-3 px-2 text-center">Admin</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#242424]/15 text-ink">
+            <tr><td class="py-3 pr-4 font-semibold">Practice Modes (Flashcards, Quiz, Pressure Room)</td><td class="py-3 px-2 text-center text-muted">—</td><td class="py-3 px-2 text-center">Own Sessions</td><td class="py-3 px-2 text-center">Own Sessions</td><td class="py-3 px-2 text-center font-bold">Full</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold">Live Blitz Quiz (Join vs. Host)</td><td class="py-3 px-2 text-center font-mono font-bold text-[#1d2bff]">QR + Nickname</td><td class="py-3 px-2 text-center">Join Only</td><td class="py-3 px-2 text-center">Join &amp; Host</td><td class="py-3 px-2 text-center font-bold">Join &amp; Host</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold">Readiness Radar &amp; AI Study Plan</td><td class="py-3 px-2 text-center text-muted">—</td><td class="py-3 px-2 text-center">Own Data</td><td class="py-3 px-2 text-center">Own + Cohort</td><td class="py-3 px-2 text-center font-bold">All Users</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold">Question Bank CRUD</td><td class="py-3 px-2 text-center text-muted">—</td><td class="py-3 px-2 text-center">Read Published</td><td class="py-3 px-2 text-center">Drafts &amp; Edit</td><td class="py-3 px-2 text-center font-bold">Publish &amp; Del</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold">X-Ray Telemetry &amp; Security Audit Logs</td><td class="py-3 px-2 text-center text-muted">—</td><td class="py-3 px-2 text-center text-muted">—</td><td class="py-3 px-2 text-center">Read-Only X-Ray</td><td class="py-3 px-2 text-center font-bold">Full + Flush</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT SECTION 4 -->
+  <section id="proj-4" class="band-stone py-16 rule-soft-t">
+    <div class="max-w-5xl mx-auto px-6 space-y-8">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-muted">Project Section 04</span>
+        <h3 class="text-2xl font-extrabold text-ink mt-1">Signature "Wow" Layers</h3>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 text-sm">
+        <div class="band-main rule-soft rounded-xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-lg font-bold text-ink">1. The Pressure Room</h4>
+            <span class="px-2 py-0.5 bg-[#ddd7cb] text-black text-xs font-mono font-bold rounded-sm">POST SSE · RAG</span>
+          </div>
+          <ul class="space-y-2 text-xs text-muted leading-relaxed">
+            <li><strong class="text-ink">✓</strong> 3-minute voice mock interview (appPressHold + Chromium Web Speech API + auto Keyboard fallback).</li>
+            <li><strong class="text-ink">✓</strong> Streams typed SSE events (feedback_chunk, rubric_scores, followup_question, done) via fetch ReadableStream.</li>
+            <li><strong class="text-ink">✓</strong> OWASP LLM guardrails: XML delimiters (&lt;candidate_answer&gt;), 2,000-char cap, Redis rate limits &amp; deterministic fallback.</li>
+            <li><strong class="text-ink">✓</strong> Generates 1 dynamic Round-2 follow-up probing the weakest missed concept and animates Radar delta live.</li>
+          </ul>
+        </div>
+        <div class="band-main rule-soft rounded-xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-lg font-bold text-ink">2. X-Ray / Architect Mode</h4>
+            <span class="px-2 py-0.5 bg-[#ddd7cb] text-black text-xs font-mono font-bold rounded-sm">REDIS PUB/SUB</span>
+          </div>
+          <ul class="space-y-2 text-xs text-muted leading-relaxed">
+            <li><strong class="text-ink">✓</strong> Role-gated (Mentor/Admin) translucent drawer exposing backend architecture on any active page.</li>
+            <li><strong class="text-ink">✓</strong> Unified NestJS Telemetry Interceptor logs JSON to CloudWatch and publishes PII-sanitized events to Redis Pub/Sub.</li>
+            <li><strong class="text-ink">✓</strong> Live Request Waterfall with X-Correlation-Id, REDIS HIT (3ms) vs POSTGRES (64ms), LLM TTFT &amp; Admin Flush Cache.</li>
+            <li><strong class="text-ink">✓</strong> Real-time security alerts whenever 429 rate limits, IP lockouts, or XSS/CSRF blocks trigger.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT SECTION 5: GENERAL & SPECIFIC FEATURES -->
+  <section id="proj-5" class="band-main py-16 rule-soft-t">
+    <div class="max-w-5xl mx-auto px-6 space-y-10">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-muted">Project Section 05</span>
+        <h3 class="text-2xl font-extrabold text-ink mt-1">General &amp; Specific Features for Implementation</h3>
+        <p class="text-sm text-muted mt-1">Implementation scope organized into core commercial engineering foundations and Aurora Arena's signature product capabilities.</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-ink">A. General / Foundation Features</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="rule-b text-ink uppercase font-mono">
+                <th class="py-3 pr-4 w-1/4">Feature Area</th>
+                <th class="py-3 pr-4 w-1/2">Implementation Scope</th>
+                <th class="py-3 w-1/4">Phase / Stack</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#242424]/15 text-ink">
+              @for (f of generalFeatures; track f.area) {
+                <tr>
+                  <td class="py-3 pr-4 font-bold">{{ f.area }}</td>
+                  <td class="py-3 pr-4 text-muted">{{ f.scope }}</td>
+                  <td class="py-3 font-mono text-muted">{{ f.phaseStack }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-ink">B. Specific / Signature Aurora Arena Features</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="rule-b text-ink uppercase font-mono">
+                <th class="py-3 pr-4 w-1/4">Signature Feature</th>
+                <th class="py-3 pr-4 w-1/2">Implementation Scope</th>
+                <th class="py-3 w-1/4">Phase / Stack</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#242424]/15 text-ink">
+              @for (f of specificFeatures; track f.area) {
+                <tr>
+                  <td class="py-3 pr-4 font-bold">{{ f.area }}</td>
+                  <td class="py-3 pr-4 text-muted">{{ f.scope }}</td>
+                  <td class="py-3 font-mono text-muted">{{ f.phaseStack }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT SECTION 6 -->
+  <section id="proj-6" class="band-stone py-16 rule-soft-t">
+    <div class="max-w-5xl mx-auto px-6 space-y-8">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-muted">Project Section 06</span>
+        <h3 class="text-2xl font-extrabold text-ink mt-1">8 End-to-End User Stories (US-01–US-08)</h3>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-x-10 gap-y-5 text-xs">
+        @for (s of userStories; track s.id) {
+          <div class="flex items-start gap-3 pb-4 rule-soft-b">
+            <span class="font-mono font-bold text-ink bg-[#ddd7cb] px-1.5 py-0.5 rounded-sm shrink-0">{{ s.id }}</span>
+            <div>
+              <strong class="text-ink">{{ s.title }}:</strong>
+              <span class="text-muted"> {{ s.summary }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- PROGRAM LEADS BAND (FDS Warm Sand #DDD7CB) -->
+<section class="band-sand text-ink py-20 rule-t">
+  <div class="max-w-3xl mx-auto px-6 text-center space-y-6">
+    <div class="flex justify-center -space-x-3">
+      <div class="w-16 h-16 rounded-full bg-[#242424] text-[#f3f3f2] border-2 border-[#f3f3f2] flex items-center justify-center font-mono font-bold text-base">RL</div>
+      <div class="w-16 h-16 rounded-full bg-[#cbbda4] text-black border-2 border-[#242424] flex items-center justify-center font-mono font-bold text-base">OH</div>
+    </div>
+    <h2 class="text-3xl font-extrabold tracking-tight text-ink">About the Program Leads</h2>
+    <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+      The Aurora Next-Gen Developer Education Framework and Aurora Arena reference project are authored and maintained by <strong class="text-ink">Rustam Levkovsky</strong> and <strong class="text-ink">Oleksandra Hubar</strong> (Senior Software Engineers, EPAM Systems). Reach out to align your local cohort charter, mentors, or Demo Day setup.
+    </p>
+    <div class="flex flex-wrap justify-center gap-3.5 pt-2">
+      <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer"
+         class="btn-fds-dark px-6 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wide">
+        Launch Live PoC ↗
+      </a>
+      <a [href]="pocRepoUrl" target="_blank" rel="noopener noreferrer"
+         class="btn-fds-outline px-6 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wide">
+        PoC GitHub Repo ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MINIMAL FOOTER -->
+<footer class="band-main py-10 text-center text-xs font-mono text-muted rule-soft-t">
+  <div class="max-w-4xl mx-auto px-6 space-y-2">
+    <div class="text-ink font-bold">Aurora — Next-Gen Developer Education Framework · EPAM Systems</div>
+    <div>
+      <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer" class="hover:text-black underline">Live PoC ↗</a>
+      <span class="mx-2">·</span>
+      <a [href]="pocRepoUrl" target="_blank" rel="noopener noreferrer" class="hover:text-black underline">GitHub Repo ↗</a>
+      <span class="mx-2">·</span>
+      <a href="#top" class="hover:text-black underline">Back to top ↑</a>
+    </div>
+  </div>
+</footer>

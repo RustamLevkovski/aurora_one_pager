@@ -1,0 +1,12 @@
+# Dependencies
+/node_modules
+
+# Build outputs
+/dist
+/.angular
+/out-tsc
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
