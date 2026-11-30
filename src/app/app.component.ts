@@ -10,6 +10,7 @@ import {
   ROLE_PERSONAS,
   SDLC_PHASES,
   SPECIFIC_FEATURES,
+  UI_SCREEN_SHOWCASE,
   USER_STORIES,
   WEEK1_DAYS,
 } from './data/aurora-data';
@@ -34,6 +35,7 @@ export class AppComponent {
   readonly week1Days = WEEK1_DAYS;
   readonly reviewWorkshops = REVIEW_WORKSHOPS;
   readonly kcDomains = KC_DOMAINS;
+  readonly uiScreens = UI_SCREEN_SHOWCASE;
   readonly generalFeatures = GENERAL_FEATURES;
   readonly specificFeatures = SPECIFIC_FEATURES;
   readonly userStories = USER_STORIES;

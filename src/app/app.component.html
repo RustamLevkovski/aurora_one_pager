@@ -2,7 +2,14 @@
 <header class="band-main rule-b sticky top-0 z-30">
   <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
     <a href="#top" class="flex items-center gap-2.5 text-black font-extrabold text-lg tracking-tight">
-      <span class="w-8 h-8 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-sm font-mono font-bold">A</span>
+      <!-- Aurora Geometric Emblem (Replaceable with official presentation SVG/PNG) -->
+      <span class="w-9 h-9 rounded-lg bg-[#242424] flex items-center justify-center shrink-0">
+        <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 4L30 30H24.2L18 15.8L11.8 30H6L18 4Z" fill="#f3f3f2"/>
+          <path d="M11 23.5C13.5 21 22.5 21 25 23.5" stroke="#cbbda4" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="18" cy="9.5" r="1.8" fill="#1d2bff"/>
+        </svg>
+      </span>
       <span>Aurora<span class="font-normal text-muted">Playbook</span></span>
     </a>
     <nav class="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-wide text-black">
@@ -94,9 +101,16 @@
         </div>
 
         <div class="book-mockup rounded-r-xl rounded-l-sm p-8 min-h-[430px] flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="text-xs font-mono uppercase tracking-widest text-[#cbbda4]">EPAM Systems · v1.0</div>
-            <div class="text-3xl font-extrabold text-[#f3f3f2] leading-tight tracking-tight pt-2">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 4L30 30H24.2L18 15.8L11.8 30H6L18 4Z" fill="#f3f3f2"/>
+                <path d="M11 23.5C13.5 21 22.5 21 25 23.5" stroke="#cbbda4" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="18" cy="9.5" r="1.8" fill="#f0b800"/>
+              </svg>
+              <span class="text-xs font-mono uppercase tracking-widest text-[#cbbda4]">EPAM Systems · v1.0</span>
+            </div>
+            <div class="text-3xl font-extrabold text-[#f3f3f2] leading-tight tracking-tight pt-1">
               THE AURORA FRAMEWORK GUIDE
             </div>
             <div class="text-sm text-[#b5b5b2] pt-1">
@@ -109,7 +123,7 @@
             <div class="flex justify-between"><span>Expert Team</span><span class="text-[#f3f3f2]">2 Coord · 4–6 Mentors</span></div>
             <div class="flex justify-between"><span>Phase Gates</span><span class="text-[#f3f3f2]">5 Mandatory Reviews</span></div>
             <div class="flex justify-between"><span>Spiral KCs</span><span class="text-[#f3f3f2]">10 Core Domains</span></div>
-            <div class="flex justify-between"><span>Graduation Bar</span><span class="text-[#f0b800] font-bold">Avg ≥ 3.5 / 5.0</span></div>
+            <div class="flex justify-between"><span>AI Skillset</span><span class="text-[#f0b800] font-bold">CodeMie · RAG · Agents</span></div>
           </div>
 
           <div class="flex items-center justify-between text-xs font-mono text-[#9c9c99]">
@@ -209,7 +223,7 @@
           </li>
           <li class="flex items-start gap-3">
             <span class="w-5 h-5 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-            <span><strong>5 Mandatory Phase Gate Reviews:</strong> <span class="text-muted">Architecture, Cloud/DevOps, AI Augmentation, OWASP/Perf Audit, and UAT Launch sign-offs.</span></span>
+            <span><strong>5 Mandatory Phase Gate Reviews:</strong> <span class="text-muted">Architecture, Cloud/DevOps, AI Augmentation (TL + AI Mentor), OWASP/Perf Audit, and UAT Launch sign-offs.</span></span>
           </li>
           <li class="flex items-start gap-3">
             <span class="w-5 h-5 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
@@ -225,7 +239,7 @@
           </li>
           <li class="flex items-start gap-3">
             <span class="w-5 h-5 rounded-full bg-[#242424] text-[#f3f3f2] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-            <span><strong>Measurable STAR Outcomes:</strong> <span class="text-muted">Every graduate exits with Avg ≥ 3.5/5.0 and 3+ metric-backed STAR interview stories.</span></span>
+            <span><strong>AI Skillset:</strong> <span class="text-muted">Daily hands-on fluency with CodeMie Repo RAG, custom PR/test/audit Agents &amp; Skills, MCP workflows, structured prompt engineering, and OWASP LLM guardrails.</span></span>
           </li>
         </ul>
 
@@ -334,6 +348,22 @@
               <h4 class="text-base font-extrabold text-ink">{{ currentWeek1Day().day }}: {{ currentWeek1Day().title }}</h4>
               <span class="font-mono font-bold text-ink bg-[#ddd7cb] px-2.5 py-0.5 rounded-sm">{{ currentWeek1Day().duration }}</span>
             </div>
+
+            <!-- Day 1 Explicit Split Areas (SDLC vs JS/TS & Browser APIs) -->
+            @if (currentWeek1Day().splitParts; as parts) {
+              <div class="grid md:grid-cols-2 gap-4">
+                @for (part of parts; track part.label) {
+                  <div class="p-4 rounded-lg band-stone rule-soft space-y-2">
+                    <div class="font-mono font-bold uppercase text-ink">{{ part.label }}</div>
+                    <ul class="space-y-1.5 text-muted leading-relaxed">
+                      @for (topic of part.topics; track topic) {
+                        <li class="flex items-start gap-2"><span class="text-ink font-bold">•</span><span>{{ topic }}</span></li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+            }
 
             <div class="grid md:grid-cols-2 gap-4">
               <div class="p-3.5 rounded-lg band-stone space-y-1">
@@ -482,6 +512,7 @@
         <a href="#proj-1" class="hover:underline underline-offset-4">1. Vision &amp; Aims</a>
         <a href="#proj-2" class="hover:underline underline-offset-4">2. Tech Stack &amp; AWS</a>
         <a href="#proj-3" class="hover:underline underline-offset-4">3. Core Features &amp; RBAC</a>
+        <a href="#proj-ui" class="hover:underline underline-offset-4 font-bold">UI Preview</a>
         <a href="#proj-4" class="hover:underline underline-offset-4">4. Signature Wow Layers</a>
         <a href="#proj-5" class="hover:underline underline-offset-4">5. General &amp; Specific Features</a>
         <a href="#proj-6" class="hover:underline underline-offset-4">6. User Stories (US-01–08)</a>
@@ -499,49 +530,49 @@
       <div class="grid md:grid-cols-2 gap-10 text-sm text-muted leading-relaxed">
         <div class="space-y-3">
           <h4 class="text-base font-bold text-ink">Educational &amp; Interview-Readiness Aims</h4>
-          <p><strong class="text-ink">Full-Cycle Ownership:</strong> Every student ships vertical slices across Angular, NestJS, PostgreSQL, Redis, AWS, and CI/CD—never siloed into "just UI" or "just API."</p>
-          <p><strong class="text-ink">Concrete STAR Stories:</strong> Graduates leave with metric-backed engineering stories on JWT rotation, caching latency speedup, OWASP defense, and AI guardrails.</p>
+          <p><strong class="text-ink">Full-Cycle Ownership:</strong> Every student ships vertical slices across Angular, NestJS, PostgreSQL, Redis, AWS Free Tier, and CI/CD—never siloed into "just UI" or "just API."</p>
+          <p><strong class="text-ink">Practical Engineering Depth:</strong> Graduates gain hands-on experience with JWT rotation, caching latency optimization, OWASP defense, and AI guardrails.</p>
           <p><strong class="text-ink">AI-Native Engineering:</strong> Daily CodeMie workflows (Repo RAG, PR-review/test/audit agents) paired with shipping a real runtime AI feature in production.</p>
         </div>
         <div class="space-y-3">
           <h4 class="text-base font-bold text-ink">Product &amp; Demo Day Aims</h4>
           <p><strong class="text-ink">Real Dogfooding (Weeks 5–8):</strong> The cohort actively uses Aurora Arena during their weekly Knowledge Checks, populating dashboards with authentic readiness data.</p>
-          <p><strong class="text-ink">Live Engineering Theater:</strong> Transforms Demo Day from a slide deck into live voice AI grilling, audience QR Blitz, live security attacks, and zero-downtime deploys.</p>
+          <p><strong class="text-ink">Live Engineering Theater:</strong> Transforms Demo Day from a slide deck into live voice AI grilling, audience QR Blitz, live security attacks, and automated deploys.</p>
           <p><strong class="text-ink">Try It Now:</strong> The self-contained Angular 19 + Material 3 PoC is live on <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer" class="text-[#1d2bff] font-semibold underline">GitHub Pages ↗</a>.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROJECT SECTION 2 -->
+  <!-- PROJECT SECTION 2: TECH STACK & BASIC / FREE-TIER AWS ARCHITECTURE -->
   <section id="proj-2" class="band-stone py-16 rule-soft-t">
     <div class="max-w-5xl mx-auto px-6 space-y-8">
       <div>
         <span class="text-xs font-mono font-bold uppercase tracking-wider text-muted">Project Section 02</span>
-        <h3 class="text-2xl font-extrabold text-ink mt-1">Technical Stack &amp; AWS Architecture</h3>
-        <p class="text-sm text-muted mt-1">Standardized on AWS cloud infrastructure; Google OAuth 2.0 is used strictly as an external identity provider.</p>
+        <h3 class="text-2xl font-extrabold text-ink mt-1">Technical Stack &amp; AWS Architecture (Basic &amp; Free Tier)</h3>
+        <p class="text-sm text-muted mt-1">Cost-conscious cloud architecture using strictly basic and AWS Free Tier services, paired with an AI Speech-to-Text service (AWS Transcribe or GCP Speech-to-Text).</p>
       </div>
 
       <div class="band-main rule-soft rounded-xl p-5 overflow-x-auto">
-        <div class="text-xs font-mono text-muted uppercase mb-2">Production Request Flow</div>
+        <div class="text-xs font-mono text-muted uppercase mb-2">AWS Free Tier Request Flow</div>
         <div class="font-mono text-xs text-ink whitespace-nowrap">
-          <strong>Angular SPA</strong> (Web Speech + X-Ray)
+          <strong>Angular SPA</strong> (S3 + CloudFront Free Tier)
           <span class="text-[#1d2bff] font-bold mx-2">→</span>
-          <strong>CloudFront + WAF</strong>
+          <strong>AWS EC2 Free Tier</strong> (Docker: NestJS + Redis)
           <span class="text-[#1d2bff] font-bold mx-2">→</span>
-          [ S3 Static | ALB <span class="text-[#1d2bff] font-bold mx-1">→</span> <strong>ECS Fargate (NestJS)</strong> <span class="text-[#1d2bff] font-bold mx-1">→</span> RDS PostgreSQL · ElastiCache Redis · LLM Gateway · CloudWatch/X-Ray ]
+          RDS PostgreSQL (db.t4g.micro) · STT AI (AWS/GCP) · LLM Gateway · Lambda/SES/CloudWatch
         </div>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
-        <div><div class="font-bold text-ink mb-1">Frontend</div><p class="text-xs text-muted leading-relaxed">Angular 19 (Standalone + Signals), Angular Material 3, CDK, RxJS, NgRx, ngx-charts.</p></div>
-        <div><div class="font-bold text-ink mb-1">Voice &amp; Real-Time</div><p class="text-xs text-muted leading-relaxed">Web Speech API (+ Keyboard fallback), POST SSE (fetch ReadableStream) &amp; 15s ALB heartbeats.</p></div>
+        <div><div class="font-bold text-ink mb-1">Frontend</div><p class="text-xs text-muted leading-relaxed">Angular 19 (Standalone + Signals), Angular Material 3, CDK, RxJS, NgRx / Signal Store, ngx-charts.</p></div>
+        <div><div class="font-bold text-ink mb-1">Voice &amp; Real-Time</div><p class="text-xs text-muted leading-relaxed">Speech-to-Text AI service (AWS Transcribe or GCP Cloud Speech-to-Text) + Keyboard fallback, POST SSE streaming.</p></div>
         <div><div class="font-bold text-ink mb-1">Backend</div><p class="text-xs text-muted leading-relaxed">NestJS 11, TypeScript, TypeORM, Passport (Local/JWT/Google), Helmet, Sharp, Nodemailer.</p></div>
-        <div><div class="font-bold text-ink mb-1">Database &amp; Cache</div><p class="text-xs text-muted leading-relaxed">AWS RDS PostgreSQL 16 + AWS ElastiCache Redis 7 (cache-aside, rate limits, revocation, Pub/Sub).</p></div>
-        <div><div class="font-bold text-ink mb-1">AI &amp; SDLC</div><p class="text-xs text-muted leading-relaxed">Runtime LLM Gateway (RAG) isolated from CodeMie (Repo RAG, PR/Test/Audit Agents).</p></div>
-        <div><div class="font-bold text-ink mb-1">Cloud &amp; IaC</div><p class="text-xs text-muted leading-relaxed">ECS Fargate, ECR, CloudFront+WAF, S3, Lambda+EventBridge+SES, Secrets Manager, Terraform/CDK.</p></div>
-        <div><div class="font-bold text-ink mb-1">Observability</div><p class="text-xs text-muted leading-relaxed">Custom Structured JSON Logger (X-Correlation-Id), AWS CloudWatch &amp; AWS X-Ray tracing.</p></div>
-        <div><div class="font-bold text-ink mb-1">DevOps &amp; CI/CD</div><p class="text-xs text-muted leading-relaxed">Multi-stage Docker, GitLab → AWS CodeBuild → CodePipeline zero-downtime rolling ECS deploys.</p></div>
+        <div><div class="font-bold text-ink mb-1">Database &amp; Cache</div><p class="text-xs text-muted leading-relaxed">AWS RDS PostgreSQL (Free Tier db.t3/t4g.micro) + Redis (Docker on EC2 for cache-aside, rate limits, Pub/Sub).</p></div>
+        <div><div class="font-bold text-ink mb-1">AI &amp; SDLC</div><p class="text-xs text-muted leading-relaxed">Runtime LLM Gateway (RAG) + STT AI isolated from CodeMie (Repo RAG, PR/Test/Audit Agents).</p></div>
+        <div><div class="font-bold text-ink mb-1">AWS Free Tier Cloud</div><p class="text-xs text-muted leading-relaxed">AWS S3 (SPA &amp; avatars), CloudFront (CDN), EC2 t2/t3.micro (Docker), RDS micro, Lambda + EventBridge + SES.</p></div>
+        <div><div class="font-bold text-ink mb-1">Observability</div><p class="text-xs text-muted leading-relaxed">Custom Structured JSON Logger (X-Correlation-Id) &amp; AWS CloudWatch Logs (Free Tier).</p></div>
+        <div><div class="font-bold text-ink mb-1">DevOps &amp; CI/CD</div><p class="text-xs text-muted leading-relaxed">Multi-stage Docker &amp; automated GitLab CI/CD (lint, unit tests, container build &amp; deploy to EC2/S3).</p></div>
       </div>
     </div>
   </section>
@@ -592,6 +623,41 @@
     </div>
   </section>
 
+  <!-- UI PREVIEW GALLERY (ADDED AFTER PROJECT SECTION 03) -->
+  <section id="proj-ui" class="band-sand py-16 rule-soft-t">
+    <div class="max-w-5xl mx-auto px-6 space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-ink">Aurora Arena · Live UI Preview</span>
+          <h3 class="text-2xl font-extrabold text-ink mt-1">Application UI Screens</h3>
+          <p class="text-sm text-ink/75 mt-1">Captured directly from the Angular 19 + Material 3 Aurora Arena Proof of Concept.</p>
+        </div>
+        <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer"
+           class="btn-fds-dark px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wide">
+          Try Interactive PoC ↗
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        @for (screen of uiScreens; track screen.route) {
+          <figure class="band-main rule-soft rounded-xl overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 band-stone rule-soft-b flex items-center justify-between text-xs font-mono">
+              <span class="font-bold text-ink">{{ screen.title }}</span>
+              <span class="text-muted">{{ screen.route }}</span>
+            </div>
+            <div class="bg-[#242424]/5 p-2">
+              <img [src]="screen.imagePath" [alt]="screen.title" loading="lazy"
+                   class="w-full h-auto rounded-lg border border-[#242424]/15 object-cover" />
+            </div>
+            <figcaption class="px-4 py-3 text-xs text-muted leading-relaxed">
+              {{ screen.caption }}
+            </figcaption>
+          </figure>
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- PROJECT SECTION 4 -->
   <section id="proj-4" class="band-stone py-16 rule-soft-t">
     <div class="max-w-5xl mx-auto px-6 space-y-8">
@@ -603,10 +669,10 @@
         <div class="band-main rule-soft rounded-xl p-6 space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="text-lg font-bold text-ink">1. The Pressure Room</h4>
-            <span class="px-2 py-0.5 bg-[#ddd7cb] text-black text-xs font-mono font-bold rounded-sm">POST SSE · RAG</span>
+            <span class="px-2 py-0.5 bg-[#ddd7cb] text-black text-xs font-mono font-bold rounded-sm">STT AI · POST SSE</span>
           </div>
           <ul class="space-y-2 text-xs text-muted leading-relaxed">
-            <li><strong class="text-ink">✓</strong> 3-minute voice mock interview (appPressHold + Chromium Web Speech API + auto Keyboard fallback).</li>
+            <li><strong class="text-ink">✓</strong> 3-minute voice mock interview powered by a Speech-to-Text AI service (AWS Transcribe or GCP Cloud Speech-to-Text) + Keyboard fallback.</li>
             <li><strong class="text-ink">✓</strong> Streams typed SSE events (feedback_chunk, rubric_scores, followup_question, done) via fetch ReadableStream.</li>
             <li><strong class="text-ink">✓</strong> OWASP LLM guardrails: XML delimiters (&lt;candidate_answer&gt;), 2,000-char cap, Redis rate limits &amp; deterministic fallback.</li>
             <li><strong class="text-ink">✓</strong> Generates 1 dynamic Round-2 follow-up probing the weakest missed concept and animates Radar delta live.</li>
