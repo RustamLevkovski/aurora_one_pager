@@ -78,6 +78,37 @@ export interface UiScreenShowcase {
   imagePath: string;
 }
 
+export interface ScrumCeremony {
+  name: string;
+  when: string;
+  duration: string;
+  who: string;
+  goal: string;
+}
+
+export interface StoryPointRow {
+  points: string;
+  effort: string;
+  complexity: string;
+  example: string;
+  rule: string;
+}
+
+export interface BacklogStory {
+  id: string;
+  title: string;
+  points: number;
+  tasks: string[];
+}
+
+export interface BacklogEpic {
+  id: string;
+  title: string;
+  stage: string;
+  summary: string;
+  stories: BacklogStory[];
+}
+
 export const POC_LIVE_URL = 'https://aurora-arena-poc.onrender.com/';
 export const POC_REPO_URL = 'https://github.com/RustamLevkovski/aurora_arena_poc';
 
@@ -389,67 +420,284 @@ export const UI_SCREEN_SHOWCASE: UiScreenShowcase[] = [
 
 export const GENERAL_FEATURES: FeatureRow[] = [
   {
-    area: 'Repository, Tools & Logs',
-    scope: 'GitLab repository, automatic code formatting, Docker setup (PostgreSQL, Redis, test email server), CodeMie assistants, and structured request logs with tracking IDs.',
-    phaseStack: 'Stage 01 · Setup',
+    area: 'App Shell, Auth & Role Guards',
+    scope: 'Angular 19 standalone app with desktop sidebar, email/password and Google login, password reset, route guards, role-based views (Student, Mentor, Admin), and session revocation.',
+    phaseStack: 'Stage 01 · Angular / Auth',
   },
   {
-    area: 'Database Tables & Migrations',
-    scope: 'Versioned database migrations for users, refresh tokens, topics, questions, learning progress, study plans, quiz attempts, interview sessions, groups, mentor notes, and security logs.',
-    phaseStack: 'Stage 01 · PostgreSQL',
+    area: 'Cloud Database & Real-Time Sync',
+    scope: 'Per-user data stored in Cloud Firestore / PostgreSQL (profiles, questions, flashcards, quiz attempts, interview sessions, study plans, personal notes, audit logs) plus Realtime Database / Redis for live rooms and events.',
+    phaseStack: 'Stage 01 · Database',
   },
   {
-    area: 'Login, Roles & Data Ownership',
-    scope: 'Email and password login (hashed passwords), short-lived access tokens in memory, rotating refresh tokens in protected cookies, password reset, Google sign-in, and role plus ownership checks.',
-    phaseStack: 'Stage 01 · NestJS / Angular',
-  },
-  {
-    area: 'Question Bank & Practice Modes',
-    scope: 'Searchable Question Bank with Redis caching, flashcard recall practice, and a Timed Quiz with safe database grading and a live countdown timer.',
+    area: 'Question Bank & Timed Quiz',
+    scope: 'Searchable Question Bank with format filters, interactive Single and Multiple Choice checks, and a round-based Timed Quiz with a live countdown timer, auto-submit, and answer explanations.',
     phaseStack: 'Stage 02 · Full-Stack',
   },
   {
-    area: 'Free-Tier Cloud & Automated Deploys',
-    scope: 'Docker builds, static web hosting, a small cloud server running NestJS and Redis, a managed PostgreSQL database, scheduled weekly summary emails, cloud logs, and GitLab pipelines.',
+    area: 'Learning Roadmap & Personal Notes',
+    scope: '11-track Learning Roadmap that updates automatically from real topic scores, plus private user notes with create, tag filter, and delete synced to the cloud.',
+    phaseStack: 'Stage 02 · Frontend / Cloud',
+  },
+  {
+    area: 'Free-Tier Cloud Hosting & Deploys',
+    scope: 'Static frontend hosting (Render or Amazon S3 + CloudFront), Dockerized NestJS backend with Redis, managed PostgreSQL, and automated Git deployments.',
     phaseStack: 'Stage 02 · Cloud',
   },
   {
-    area: 'Security & Speed Improvements',
-    scope: 'Request rate limits in Redis, safe security headers, cross-site request protection, strict input checks, database indexes, fast Angular rendering, and load testing.',
+    area: 'Security & Speed Hardening',
+    scope: 'Input validation, AI prompt-safety tags, role and ownership checks, request rate limits, fast page loading, and structured request logs.',
     phaseStack: 'Stage 04 · Security / Speed',
   },
 ];
 
 export const SPECIFIC_FEATURES: FeatureRow[] = [
   {
-    area: 'Custom Angular Directives',
-    scope: 'Five reusable helpers: role-based display, delayed search input, keyword highlighting, press-and-hold voice button, and one-click ID copy.',
-    phaseStack: 'Stage 02 · Angular',
-  },
-  {
     area: 'The Pressure Room (Voice AI)',
-    scope: 'AI speech-to-text plus keyboard mode, live streaming feedback with accuracy, depth, and clarity scores, prompt-safety checks, and a smart Round 2 follow-up question.',
+    scope: 'Groq Whisper speech-to-text (English) plus keyboard mode, custom question support, live AI grading out of 10 with accuracy, depth, and clarity scores, prompt-safety checks, and a Round 2 follow-up question.',
     phaseStack: 'Stage 03 · AI & Voice',
   },
   {
+    area: 'Interactive Flashcards (Leitner Deck)',
+    scope: 'Dedicated flip-card deck with Space-to-flip and 1/2/3 keyboard ratings (Hard, Medium, Easy), topic and mastery filters, shuffle mode, and spaced-repetition tracking synced to the cloud.',
+    phaseStack: 'Stage 02 · Practice',
+  },
+  {
     area: 'Readiness Score & AI Study Plan',
-    scope: 'Weighted Readiness score (20% Flashcards, 35% Quiz, 45% Pressure Room), interactive skill chart, weakest areas list, saved AI study plans, and weekly summary emails.',
+    scope: 'Normalized weighted Readiness score (20% Flashcards, 35% Timed Quiz, 45% Pressure Room), 5-topic skill chart, weakest areas ranking, and a saved 3-step AI Study Plan.',
     phaseStack: 'Stage 03 · Analytics',
   },
   {
-    area: 'Live Group Quiz (QR Code)',
-    scope: 'Big-screen room with a scannable QR code so guests can join quickly with a nickname, live scores stored in Redis, synced questions, and a mobile answer screen.',
+    area: 'Live Group Quiz (Room Code)',
+    scope: 'Real-time multiplayer quiz powered by Firebase Realtime Database: host creates a 6-character room with an invite link, guests join with a nickname (no login needed), and scores update live.',
     phaseStack: 'Stage 03 · Real-Time',
   },
   {
-    area: 'Mentor & Admin Tools',
-    scope: 'Group progress dashboards filtered by assigned mentor, written interview feedback, draft-to-published question review, account unlock, and instant logout when a role changes.',
+    area: 'Mentor & Admin Workspace',
+    scope: 'Role-gated console with 4 tabs: Cohort & Mentor Feedback (1–5 Knowledge Check notes shown on Student Dashboard), Draft-to-Published Question Review, User & Role Governance (lock & session revoke), and Security Audit Logs with JSON export.',
     phaseStack: 'Stage 03 · Management',
   },
   {
-    area: 'Live Inspector (Architect Mode)',
-    scope: 'Side panel for Mentors and Admins showing live requests, cache hit vs. database speed, admin cache reset, and instant security alerts.',
+    area: 'Live Inspector (X-Ray Mode)',
+    scope: 'Side drawer showing live request waterfall, response speed, AI grading latency, security alerts (401/403/prompt injection), and an Admin button to clear the log cache.',
     phaseStack: 'Stage 03 · Live Insights',
+  },
+];
+
+export const SCRUM_CEREMONIES: ScrumCeremony[] = [
+  {
+    name: 'Daily Stand-Up',
+    when: 'Mon–Fri · 09:30',
+    duration: '15 min',
+    who: 'Students + Team Lead',
+    goal: 'Walk the task board from right to left (closest to Done first). Share what moved, what is next, and flag any blocker older than 2 hours.',
+  },
+  {
+    name: 'Sprint Planning',
+    when: 'Monday · 09:45',
+    duration: '45–60 min',
+    who: 'Students + Team Lead + Product Owner',
+    goal: 'Agree on the weekly sprint goal, pick estimated stories from the top of the backlog, and split tasks evenly so no student owns one area alone.',
+  },
+  {
+    name: 'Backlog Refinement',
+    when: 'Wednesday · 15:00',
+    duration: '45 min',
+    who: 'Students + Team Lead + Product Owner',
+    goal: 'Review upcoming stories for next week, clarify acceptance rules, estimate with Story Points, and split any story sized at 8+ points.',
+  },
+  {
+    name: 'Weekly 1:1 Mentor Check',
+    when: 'Thursday · Afternoon',
+    duration: '45–60 min',
+    who: '1 Student + 1 Mentor',
+    goal: 'Check the student’s own pull requests (10 min), ask practical questions across all 10 core topics (35–45 min), and give a 1–5 score with feedback.',
+  },
+  {
+    name: 'Sprint Demo & Stage Review',
+    when: 'Friday · 14:00',
+    duration: '45–60 min',
+    who: 'Full Team + Product Owner + Mentors',
+    goal: 'Demonstrate working features live in the cloud (never localhost after Week 3) and pass the stage checkpoint when a stage finishes.',
+  },
+  {
+    name: 'Team Retrospective',
+    when: 'Friday · 15:00',
+    duration: '30 min',
+    who: 'Students + Team Lead (no Product Owner)',
+    goal: 'Discuss what went well, what slowed the team down, and pick 1–2 concrete improvements to try in the next sprint.',
+  },
+];
+
+export const STORY_POINTS_MAP: StoryPointRow[] = [
+  { points: '1 SP', effort: '1–2 hours', complexity: 'Very Low', example: 'Fix a button style, add a validation message, or update a seed question', rule: 'Ready to start immediately' },
+  { points: '2 SP', effort: 'Half day (3–4h)', complexity: 'Low', example: 'Add a delete note button synced to Firestore or a search filter', rule: 'Good single-student task' },
+  { points: '3 SP', effort: '1 day (6–8h)', complexity: 'Medium', example: 'Build the Timed Quiz countdown timer and round selector', rule: 'Standard story size' },
+  { points: '5 SP', effort: '1.5–2 days', complexity: 'Medium-High', example: 'Build the Leitner Flashcards flip deck with keyboard shortcuts and cloud sync', rule: 'Max recommended size for 1 sprint' },
+  { points: '8 SP', effort: '3–4 days', complexity: 'High', example: 'Full Pressure Room voice recording + Groq AI grading + follow-up flow', rule: 'Must be split into 2–3 smaller stories' },
+  { points: '13 SP', effort: 'Full week+', complexity: 'Epic / Too Big', example: 'Whole Mentor & Admin Workspace with feedback, review, and audit logs', rule: 'Never pull into a sprint — split first' },
+];
+
+export const BACKLOG_EPICS: BacklogEpic[] = [
+  {
+    id: 'EPIC-01',
+    title: 'Foundation, Auth & Cloud Setup',
+    stage: 'Stage 01 · Weeks 1–2',
+    summary: 'Project shell, email/Google login, role guards, user profiles, and live cloud deployment.',
+    stories: [
+      {
+        id: 'US-01',
+        title: 'User Registration, Login & Role Guards',
+        points: 5,
+        tasks: [
+          'Build Sign In, Register, Forgot Password, and Google OAuth screens',
+          'Implement Auth Guard and Role Guard (Student, Mentor, Admin) + role directive',
+          'Store user profiles and roles in Cloud Firestore / PostgreSQL with session revocation',
+        ],
+      },
+      {
+        id: 'US-02',
+        title: 'App Shell, Navigation & Cloud Deploy Pipeline',
+        points: 3,
+        tasks: [
+          'Build responsive 232px desktop sidebar, topbar, and mobile navigation bar',
+          'Configure production build and free-tier cloud hosting (Render / Amazon S3 + CloudFront)',
+          'Verify automated deployments and clean environment variable handling',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'EPIC-02',
+    title: 'Question Bank, Flashcards & Timed Quiz',
+    stage: 'Stage 02 · Weeks 2–4',
+    summary: 'Core practice flows: searchable questions, spaced-repetition flashcards, and timed multi-round quizzes.',
+    stories: [
+      {
+        id: 'US-03',
+        title: 'Question Bank & Interactive Choice Checks',
+        points: 3,
+        tasks: [
+          'Create searchable Question Bank with format filters (Open-Ended, Single, Multiple Choice)',
+          'Add reveal reference answer and instant answer checking with explanations',
+          'Sync questions from Cloud Firestore / PostgreSQL with offline fallback',
+        ],
+      },
+      {
+        id: 'US-04',
+        title: 'Interactive Flashcards (Leitner Flip Deck)',
+        points: 5,
+        tasks: [
+          'Build flip-card UI with Space-to-flip and 1/2/3 Hard/Medium/Easy keyboard shortcuts',
+          'Add topic/mastery filters, shuffle, deck progress bar, and session completion screen',
+          'Persist flashcard mastery (New → Studying → Mastered) per user in Firestore',
+        ],
+      },
+      {
+        id: 'US-05',
+        title: 'Timed Quiz with Countdown Timer & Rounds',
+        points: 5,
+        tasks: [
+          'Build Start Lobby with Round selector (1–3) and time limit (2/3/5 min)',
+          'Implement 1-second countdown timer, auto-submit at 00:00, and End Quiz button',
+          'Grade Single & Multiple Choice deterministically and save per-topic scores',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'EPIC-03',
+    title: 'The Pressure Room (Voice & AI Grading)',
+    stage: 'Stage 03 · Weeks 4–5',
+    summary: 'Voice mock interviewer with Groq Whisper speech-to-text and live AI evaluation out of 10.',
+    stories: [
+      {
+        id: 'US-06',
+        title: 'Voice Recording & Groq Whisper Speech-to-Text',
+        points: 5,
+        tasks: [
+          'Capture microphone audio with MediaRecorder and live recording timer',
+          'Send audio to Groq Whisper (English) with technical interview vocabulary prompt',
+          'Provide editable transcript box and Keyboard-Only fallback mode',
+        ],
+      },
+      {
+        id: 'US-07',
+        title: 'AI Answer Evaluation (/10 Score) & Round 2 Follow-Up',
+        points: 5,
+        tasks: [
+          'Send question + XML-sandboxed candidate answer to Groq AI for structured JSON grading',
+          'Display Score / 10, Accuracy/Depth/Clarity breakdown, matched/missed keywords, and Round 2 question',
+          'Enforce prompt-injection guardrails, 2,000-char limit, and save session history',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'EPIC-04',
+    title: 'Readiness Analytics, Roadmap & Personal Notes',
+    stage: 'Stage 03 · Weeks 5–6',
+    summary: 'Normalized Readiness tracking, skill charts, AI Study Plan, Learning Roadmap, and private notes.',
+    stories: [
+      {
+        id: 'US-08',
+        title: 'Dashboard Readiness Formula, Analytics & AI Study Plan',
+        points: 5,
+        tasks: [
+          'Compute normalized Readiness (20% Flashcards, 35% Quiz, 45% Pressure Room) starting at 0% for new users',
+          'Build 5-topic Radar chart, weakest areas list, and real session score history chart',
+          'Generate and save personalized 3-step AI Study Plans in Firestore',
+        ],
+      },
+      {
+        id: 'US-09',
+        title: 'Learning Roadmap & Personal Notes',
+        points: 3,
+        tasks: [
+          'Build 11-track Learning Roadmap table linked to real topic scores',
+          'Build Personal Notes with create, tag filter, and delete scoped per user UID in Firestore',
+          'Display latest Mentor Feedback banner directly on the Student Dashboard',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'EPIC-05',
+    title: 'Live Group Quiz, Mentor & Admin Workspace',
+    stage: 'Stage 03–04 · Weeks 6–7',
+    summary: 'Real-time multiplayer Blitz Quiz, Mentor feedback & draft curation, Admin governance & audit logs.',
+    stories: [
+      {
+        id: 'US-10',
+        title: 'Live Audience Blitz Quiz (Realtime Database)',
+        points: 5,
+        tasks: [
+          'Build Host Room generator (6-char code + copyable invite link) and guest Join form',
+          'Sync live question state and player answers in real time via Firebase Realtime Database',
+          'Render live-sorted leaderboard for host and participants',
+        ],
+      },
+      {
+        id: 'US-11',
+        title: 'Mentor Feedback & Draft-to-Published Question Review',
+        points: 5,
+        tasks: [
+          'Show registered student roster with live Readiness scores and 1–5 Knowledge Check feedback editor',
+          'Allow Mentors to submit Draft questions hidden from students until Admin approval',
+          'Allow Admins to Publish, Unpublish, or Delete questions in Firestore',
+        ],
+      },
+      {
+        id: 'US-12',
+        title: 'Admin Role Governance, X-Ray Inspector & Audit Logs',
+        points: 5,
+        tasks: [
+          'Build User & Role Governance table (change role, lock/unlock account, revoke active session)',
+          'Build Live X-Ray Inspector drawer showing request latency, AI scores, and security alerts',
+          'Persist security Audit Logs in Firestore and add 1-click JSON export',
+        ],
+      },
+    ],
   },
 ];
 

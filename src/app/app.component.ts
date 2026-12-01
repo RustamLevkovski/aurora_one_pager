@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
+  BACKLOG_EPICS,
   GENERAL_FEATURES,
   HERO_QUOTES,
   KC_DOMAINS,
@@ -8,8 +9,10 @@ import {
   POC_REPO_URL,
   REVIEW_WORKSHOPS,
   ROLE_PERSONAS,
+  SCRUM_CEREMONIES,
   SDLC_PHASES,
   SPECIFIC_FEATURES,
+  STORY_POINTS_MAP,
   UI_SCREEN_SHOWCASE,
   USER_STORIES,
   WEEK1_DAYS,
@@ -39,11 +42,18 @@ export class AppComponent {
   readonly generalFeatures = GENERAL_FEATURES;
   readonly specificFeatures = SPECIFIC_FEATURES;
   readonly userStories = USER_STORIES;
+  readonly scrumCeremonies = SCRUM_CEREMONIES;
+  readonly storyPointsMap = STORY_POINTS_MAP;
+  readonly backlogEpics = BACKLOG_EPICS;
 
   readonly activeQuoteIdx = signal(0);
   readonly trackMode = signal<TrackMode>('8w');
   readonly activeToolTab = signal<PlaybookTab>('workshops');
   readonly activeWeek1DayIdx = signal(0);
+
+  // Expandable Backlog state (first Epic expanded by default)
+  readonly expandedEpics = signal<Record<string, boolean>>({ 'EPIC-01': true });
+  readonly expandedStories = signal<Record<string, boolean>>({ 'US-01': true });
 
   readonly currentQuote = computed(() => this.quotes[this.activeQuoteIdx()]);
   readonly currentWeek1Day = computed(() => this.week1Days[this.activeWeek1DayIdx()]);
@@ -62,5 +72,34 @@ export class AppComponent {
 
   selectWeek1Day(idx: number): void {
     this.activeWeek1DayIdx.set(idx);
+  }
+
+  toggleEpic(epicId: string): void {
+    this.expandedEpics.update((map) => ({ ...map, [epicId]: !map[epicId] }));
+  }
+
+  toggleStory(storyId: string): void {
+    this.expandedStories.update((map) => ({ ...map, [storyId]: !map[storyId] }));
+  }
+
+  expandAllBacklog(): void {
+    const epics: Record<string, boolean> = {};
+    const stories: Record<string, boolean> = {};
+    for (const e of this.backlogEpics) {
+      epics[e.id] = true;
+      for (const s of e.stories) stories[s.id] = true;
+    }
+    this.expandedEpics.set(epics);
+    this.expandedStories.set(stories);
+  }
+
+  collapseAllBacklog(): void {
+    this.expandedEpics.set({});
+    this.expandedStories.set({});
+  }
+
+  epicPoints(epicId: string): number {
+    const epic = this.backlogEpics.find((e) => e.id === epicId);
+    return epic ? epic.stories.reduce((sum, s) => sum + s.points, 0) : 0;
   }
 }

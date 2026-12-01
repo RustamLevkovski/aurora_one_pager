@@ -419,19 +419,75 @@
         </div>
       }
 
-      <!-- TAB 3: WEEKLY SCHEDULE -->
+      <!-- TAB 3: WEEKLY SCHEDULE, SCRUM CEREMONIES & STORY POINTS -->
       @if (activeToolTab() === 'agile') {
-        <div class="space-y-4 text-xs">
+        <div class="space-y-6 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 rule-soft-b pb-3">
             <h3 class="text-sm font-bold text-ink">1-Week Sprint Schedule &amp; Team Rules</h3>
-            <span class="font-mono text-muted">Cloud demos only after Week 3 · Ask for help after 2 hours stuck · Split large tasks</span>
+            <span class="font-mono text-muted">Cloud demos only after Week 3 · Ask for help after 2 hours stuck · Split 8+ SP</span>
           </div>
           <div class="grid sm:grid-cols-5 gap-3">
             <div class="p-3.5 saas-inset space-y-2"><div class="font-mono font-bold text-[#2CD3E1]">MONDAY</div><div class="text-ink"><strong>09:30</strong> Daily Stand-Up (15m)</div><div class="text-muted"><strong>09:45</strong> Sprint Planning</div></div>
             <div class="p-3.5 saas-inset space-y-2"><div class="font-mono font-bold text-[#2CD3E1]">TUESDAY</div><div class="text-ink"><strong>09:30</strong> Daily Stand-Up</div><div class="text-muted">Coding, code reviews &amp; CodeMie</div></div>
-            <div class="p-3.5 saas-inset space-y-2"><div class="font-mono font-bold text-[#2CD3E1]">WEDNESDAY</div><div class="text-ink"><strong>09:30</strong> Daily Stand-Up</div><div class="text-muted"><strong>15:00</strong> Task Sizing</div></div>
+            <div class="p-3.5 saas-inset space-y-2"><div class="font-mono font-bold text-[#2CD3E1]">WEDNESDAY</div><div class="text-ink"><strong>09:30</strong> Daily Stand-Up</div><div class="text-muted"><strong>15:00</strong> Backlog Refinement</div></div>
             <div class="p-3.5 saas-inset space-y-2"><div class="font-mono font-bold text-[#2CD3E1]">THURSDAY</div><div class="text-ink"><strong>09:30</strong> Daily Stand-Up</div><div class="font-semibold text-[#8C7CF0]">Afternoon · 1:1 Mentor Checks</div></div>
             <div class="p-3.5 saas-inset space-y-2"><div class="font-mono font-bold text-[#2CD3E1]">FRIDAY</div><div class="text-ink"><strong>12:00</strong> Cloud Deploy Cut-Off</div><div class="text-muted"><strong>14:00</strong> Live Demo / Review</div><div class="text-muted"><strong>15:00</strong> Team Retro</div></div>
+          </div>
+
+          <!-- Scrum Ceremonies Description -->
+          <div class="space-y-2.5 pt-2">
+            <div class="font-mono font-bold uppercase text-[#2CD3E1] text-[11px]">Scrum Ceremonies Description</div>
+            <div class="saas-inset overflow-x-auto">
+              <table class="w-full text-left border-collapse aurora-table">
+                <thead>
+                  <tr class="rule-b text-muted uppercase font-mono text-[10.5px]">
+                    <th class="py-2.5 px-3">Ceremony</th>
+                    <th class="py-2.5 px-3">When &amp; Length</th>
+                    <th class="py-2.5 px-3">Who Attends</th>
+                    <th class="py-2.5 px-3">Purpose</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10">
+                  @for (c of scrumCeremonies; track c.name) {
+                    <tr>
+                      <td class="py-2.5 px-3 font-semibold text-ink whitespace-nowrap">{{ c.name }}</td>
+                      <td class="py-2.5 px-3 font-mono text-muted whitespace-nowrap">{{ c.when }} · {{ c.duration }}</td>
+                      <td class="py-2.5 px-3 text-muted whitespace-nowrap">{{ c.who }}</td>
+                      <td class="py-2.5 px-3 text-ink leading-relaxed">{{ c.goal }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Story Points Mapping Table -->
+          <div class="space-y-2.5 pt-2">
+            <div class="font-mono font-bold uppercase text-[#8C7CF0] text-[11px]">Story Points Mapping Table (Estimation Guide)</div>
+            <div class="saas-inset overflow-x-auto">
+              <table class="w-full text-left border-collapse aurora-table">
+                <thead>
+                  <tr class="rule-b text-muted uppercase font-mono text-[10.5px]">
+                    <th class="py-2.5 px-3">Points</th>
+                    <th class="py-2.5 px-3">Typical Effort</th>
+                    <th class="py-2.5 px-3">Complexity</th>
+                    <th class="py-2.5 px-3">Aurora Arena Example</th>
+                    <th class="py-2.5 px-3">Sprint Rule</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10">
+                  @for (sp of storyPointsMap; track sp.points) {
+                    <tr>
+                      <td class="py-2.5 px-3 font-mono font-bold text-[#2CD3E1] whitespace-nowrap">{{ sp.points }}</td>
+                      <td class="py-2.5 px-3 text-ink whitespace-nowrap">{{ sp.effort }}</td>
+                      <td class="py-2.5 px-3 text-muted whitespace-nowrap">{{ sp.complexity }}</td>
+                      <td class="py-2.5 px-3 text-muted">{{ sp.example }}</td>
+                      <td class="py-2.5 px-3 text-ink">{{ sp.rule }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       }
@@ -502,6 +558,7 @@
         <a href="#proj-4" class="hover:text-[#2CD3E1]">4. Standout Features</a>
         <a href="#proj-5" class="hover:text-[#2CD3E1]">5. Feature List</a>
         <a href="#proj-6" class="hover:text-[#2CD3E1]">6. User Stories</a>
+        <a href="#proj-7" class="hover:text-[#2CD3E1]">7. Backlog (Epic → Tasks)</a>
       </div>
     </div>
   </section>
@@ -754,6 +811,85 @@
               <strong class="text-ink">{{ s.title }}:</strong>
               <span class="text-muted"> {{ s.summary }}</span>
             </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT SECTION 7: EXPANDABLE BACKLOG (EPIC -> STORY -> TASKS) -->
+  <section id="proj-7" class="band-stone py-14 rule-soft-t">
+    <div class="max-w-6xl mx-auto px-6 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-muted">Project Section 07</span>
+          <h3 class="text-xl font-bold text-ink mt-1">Recommended Backlog (Epic → Story → Tasks)</h3>
+          <p class="text-sm text-muted mt-1">Click any Epic or Story row to expand the recommended task breakdown for Sprint Planning.</p>
+        </div>
+        <div class="flex gap-2 text-xs">
+          <button type="button" (click)="expandAllBacklog()" class="btn-fds-outline px-3 py-1.5 font-semibold">Expand All</button>
+          <button type="button" (click)="collapseAllBacklog()" class="btn-fds-outline px-3 py-1.5 font-semibold">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="saas-panel overflow-hidden divide-y divide-white/10">
+        @for (epic of backlogEpics; track epic.id) {
+          <div>
+            <!-- Epic Row -->
+            <button
+              type="button"
+              (click)="toggleEpic(epic.id)"
+              class="w-full px-5 py-4 text-left flex flex-wrap items-center justify-between gap-3 hover:bg-white/[0.03] transition-colors"
+            >
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs text-[#2CD3E1] w-4">{{ expandedEpics()[epic.id] ? '▾' : '▸' }}</span>
+                <span class="aurora-badge aurora-badge-cyan font-mono">{{ epic.id }}</span>
+                <div>
+                  <div class="text-sm font-bold text-ink">{{ epic.title }}</div>
+                  <div class="text-xs text-muted">{{ epic.summary }}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 font-mono text-xs">
+                <span class="aurora-badge">{{ epic.stage }}</span>
+                <span class="aurora-badge aurora-badge-violet">{{ epic.stories.length }} Stories · {{ epicPoints(epic.id) }} SP</span>
+              </div>
+            </button>
+
+            <!-- Expanded Stories under Epic -->
+            @if (expandedEpics()[epic.id]) {
+              <div class="band-stone border-t border-white/10 divide-y divide-white/10">
+                @for (story of epic.stories; track story.id) {
+                  <div>
+                    <button
+                      type="button"
+                      (click)="toggleStory(story.id)"
+                      class="w-full pl-12 pr-5 py-3 text-left flex flex-wrap items-center justify-between gap-2 hover:bg-white/[0.03] transition-colors"
+                    >
+                      <div class="flex items-center gap-2.5 text-xs">
+                        <span class="font-mono text-[#8C7CF0] w-3">{{ expandedStories()[story.id] ? '▾' : '▸' }}</span>
+                        <span class="font-mono font-bold text-[#8C7CF0]">{{ story.id }}</span>
+                        <span class="font-semibold text-ink">{{ story.title }}</span>
+                      </div>
+                      <div class="flex items-center gap-2 font-mono text-[11px]">
+                        <span class="text-muted">{{ story.tasks.length }} tasks</span>
+                        <span class="aurora-badge aurora-badge-emerald">{{ story.points }} SP</span>
+                      </div>
+                    </button>
+
+                    @if (expandedStories()[story.id]) {
+                      <div class="pl-20 pr-5 pb-3.5 pt-1 space-y-1.5 text-xs text-muted">
+                        @for (task of story.tasks; track task; let ti = $index) {
+                          <div class="flex items-start gap-2">
+                            <span class="font-mono text-[#2CD3E1] shrink-0">T{{ ti + 1 }}.</span>
+                            <span>{{ task }}</span>
+                          </div>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            }
           </div>
         }
       </div>
