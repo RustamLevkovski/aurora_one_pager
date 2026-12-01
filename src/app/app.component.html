@@ -461,9 +461,12 @@
             </div>
           </div>
 
-          <!-- Story Points Mapping Table -->
+          <!-- Team Estimation Agreement (Story Points Mapping) -->
           <div class="space-y-2.5 pt-2">
-            <div class="font-mono font-bold uppercase text-[#8C7CF0] text-[11px]">Story Points Mapping Table (Estimation Guide)</div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-mono font-bold uppercase text-[#8C7CF0] text-[11px]">Team Estimation Agreement — Story Points Mapping</div>
+              <span class="text-[11px] text-muted">Agreed in Week 1 Kickoff · ~30–40 SP team capacity/week (6–8 members) · Reserve 15–20% for Bugs &amp; Spikes</span>
+            </div>
             <div class="saas-inset overflow-x-auto">
               <table class="w-full text-left border-collapse aurora-table">
                 <thead>
@@ -472,7 +475,7 @@
                     <th class="py-2.5 px-3">Typical Effort</th>
                     <th class="py-2.5 px-3">Complexity</th>
                     <th class="py-2.5 px-3">Aurora Arena Example</th>
-                    <th class="py-2.5 px-3">Sprint Rule</th>
+                    <th class="py-2.5 px-3">Team Agreement Rule</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-white/10">
@@ -488,6 +491,9 @@
                 </tbody>
               </table>
             </div>
+            <p class="text-[11.5px] text-muted leading-relaxed">
+              <strong class="text-ink">Working Agreement:</strong> Story Points measure relative team effort and risk—never individual speed. Every 1-week sprint reserves <strong>15–20% capacity</strong> for Infra, Configuration, Investigation Spikes, and Bug Fixing.
+            </p>
           </div>
         </div>
       }
@@ -824,7 +830,7 @@
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-muted">Project Section 07</span>
           <h3 class="text-xl font-bold text-ink mt-1">Recommended Backlog (Epic → Story → Tasks)</h3>
-          <p class="text-sm text-muted mt-1">Click any Epic or Story row to expand the recommended task breakdown for Sprint Planning.</p>
+          <p class="text-sm text-muted mt-1">Click any Epic or Ticket row to expand tasks. Includes Feature Stories, Infra, Configuration, Investigation Spikes, and reserved Bug-Fix capacity (~158 SP total across 5–8 sprints for a 6–8 person team).</p>
         </div>
         <div class="flex gap-2 text-xs">
           <button type="button" (click)="expandAllBacklog()" class="btn-fds-outline px-3 py-1.5 font-semibold">Expand All</button>
@@ -865,9 +871,17 @@
                       (click)="toggleStory(story.id)"
                       class="w-full pl-12 pr-5 py-3 text-left flex flex-wrap items-center justify-between gap-2 hover:bg-white/[0.03] transition-colors"
                     >
-                      <div class="flex items-center gap-2.5 text-xs">
+                      <div class="flex items-center gap-2 text-xs flex-wrap">
                         <span class="font-mono text-[#8C7CF0] w-3">{{ expandedStories()[story.id] ? '▾' : '▸' }}</span>
-                        <span class="font-mono font-bold text-[#8C7CF0]">{{ story.id }}</span>
+                        <span
+                          class="aurora-badge font-mono text-[10px]"
+                          [class.aurora-badge-cyan]="story.type === 'STORY'"
+                          [class.aurora-badge-violet]="story.type === 'INFRA' || story.type === 'CONFIG'"
+                          [class.aurora-badge-emerald]="story.type === 'SPIKE'"
+                        >
+                          {{ story.type }}
+                        </span>
+                        <span class="font-mono font-bold text-muted">{{ story.id }}</span>
                         <span class="font-semibold text-ink">{{ story.title }}</span>
                       </div>
                       <div class="flex items-center gap-2 font-mono text-[11px]">
