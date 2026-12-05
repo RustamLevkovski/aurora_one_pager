@@ -20,9 +20,8 @@ export function buildAuroraArenaPhaseModules({
             `- [Frontend (Angular) — Directives, Pipes, Modules & Routing](#fe-directives-routing)`,
             `- [Backend (NestJS) — NestJS Architecture & Request Pipeline](#be-nestjs-pipeline)`,
             ``,
-            `## SQL Database Design & Environment Setup`,
+            `## SQL Database Design & Migrations`,
             `- [Databases — SQL & PostgreSQL (Schemas, Relationships & Migrations)](#db-sql-postgresql)`,
-            `- [Cloud & DevOps — Cloud, Docker & CI/CD Foundations](#cloud-devops-foundations)`,
           ].join('\n')
         ),
         buildPhaseAdditionalMaterialsPage('phase-2-additional-materials', 'II. Foundation & Setup'),
@@ -31,11 +30,11 @@ export function buildAuroraArenaPhaseModules({
           title: 'Home Task',
           phaseBadge: 'Phase II · Foundation & Setup',
           vision:
-            'Deliver a complete, clean **full-stack architectural skeleton and live SQL database** for **Aurora Arena** before business logic begins—so every student can work in parallel across well-defined FE layouts/components, BE modular boundaries, and a deployed PostgreSQL schema seeded from the provided mock data.',
+            'Deliver a complete, clean **full-stack architectural skeleton and live SQL database** for **Aurora Arena** before feature and cloud work begins—so every student can work in parallel across well-defined FE layouts/components, BE modular boundaries, and a deployed PostgreSQL schema seeded from the provided mock data.',
           scopeBullets: [
-            '**Frontend Skeleton (Angular):** Scaffold all core pages (`/auth`, `/dashboard`, `/questions`, `/practice/flashcards`, `/practice/quiz`, `/practice/pressure-room`, `/blitz`, `/mentor`, `/admin`), responsive layouts (desktop sidebar, topbar, mobile navigation), lazy routing, and main reusable UI components & primitives (cards, badges, modals, empty states, custom directives/pipes).',
-            '**Backend Skeleton (NestJS):** Establish clean modular architecture (`AuthModule`, `QuestionsModule`, `PracticeModule`, `NotesModule`, `AnalyticsModule`, `MentorModule`, `AdminModule`), thin Controllers, Service/Repository stubs, DTO contracts, `ConfigModule`, global `ValidationPipe`, structured logging, and `/health` endpoint.',
-            '**SQL Database Schema Design, Build & Deploy:** Analyze the provided mock data to design the normalized PostgreSQL ERD (`users`, `cohorts`, `questions`, `flashcard_progress`, `quiz_attempts`, `pressure_room_sessions`, `notes`, `audit_logs`), create versioned migrations + repeatable seed scripts, and **build & deploy the PostgreSQL database** (local Docker Compose + managed cloud DB instance).',
+            '**Frontend Skeleton (Angular):** Scaffold all core pages (`/dashboard`, `/questions`, `/practice/flashcards`, `/practice/quiz`, `/practice/pressure-room`, `/blitz`, `/mentor`, `/admin`), responsive layouts (desktop sidebar, topbar, mobile navigation), lazy routing, and main reusable UI components & primitives (cards, badges, modals, empty states, custom directives/pipes).',
+            '**Backend Skeleton (NestJS):** Establish clean modular architecture (`QuestionsModule`, `PracticeModule`, `NotesModule`, `AnalyticsModule`, `MentorModule`, `AdminModule`), thin Controllers, Service/Repository stubs, DTO contracts, `ConfigModule`, global `ValidationPipe`, structured logging, and `/health` endpoint.',
+            '**SQL Database Schema Design, Build & Deploy:** Analyze the provided mock data to design the normalized PostgreSQL ERD (`users`, `cohorts`, `questions`, `flashcard_progress`, `quiz_attempts`, `pressure_room_sessions`, `notes`, `audit_logs`), create versioned migrations + repeatable seed scripts, and **build & deploy the PostgreSQL database**.',
             '**Repository & Team Standards:** Protected Git branches, PR templates, ESLint/Prettier, Husky pre-commit hooks, strict TypeScript config, and `.env.example` documentation.',
           ],
           epicSummary:
@@ -61,7 +60,7 @@ export function buildAuroraArenaPhaseModules({
               goal: 'Deliver the complete Angular navigation shell, all core route pages (wired to mock data), and shared reusable UI primitives.',
               tasks: [
                 'Build responsive 232px desktop sidebar, topbar, and mobile navigation layouts',
-                'Scaffold all core lazy-loaded pages (/auth, /dashboard, /questions, /practice/*, /blitz, /mentor, /admin)',
+                'Scaffold all core lazy-loaded pages (/dashboard, /questions, /practice/*, /blitz, /mentor, /admin)',
                 'Create main reusable components (metric cards, status badges, confirmation modal, loading/empty states, pagination)',
               ],
             },
@@ -72,7 +71,7 @@ export function buildAuroraArenaPhaseModules({
               points: 5,
               goal: 'Establish clean layered NestJS boundaries and API contracts matching the frontend pages and mock data.',
               tasks: [
-                'Scaffold NestJS feature modules (Auth, Questions, Practice, Notes, Analytics, Mentor, Admin) with Controller/Service stubs',
+                'Scaffold NestJS feature modules (Questions, Practice, Notes, Analytics, Mentor, Admin) with Controller/Service stubs',
                 'Configure ConfigModule, global ValidationPipe (whitelist, forbidNonWhitelisted), Swagger/OpenAPI docs, and /health endpoint',
                 'Add global Exception Filter and X-Correlation-Id structured request logging interceptor',
               ],
@@ -86,19 +85,8 @@ export function buildAuroraArenaPhaseModules({
               tasks: [
                 'Analyze provided mock data and design normalized PostgreSQL ERD (PKs, FKs, constraints, JSONB columns where appropriate)',
                 'Implement versioned ORM migrations (TypeORM / Prisma) and repeatable seed script loading initial mock questions',
-                'Run PostgreSQL locally via Docker Compose and deploy the managed SQL database instance (e.g., AWS RDS / Render PostgreSQL)',
-                'Verify NestJS backend connects cleanly to both local and deployed SQL databases via environment variables',
-              ],
-            },
-            {
-              id: 'SPK-01',
-              type: 'SPIKE',
-              title: 'Architecture Decision: Auth Token Strategy & RBAC Schema Rules',
-              points: 3,
-              goal: 'Finalize authentication & authorization boundaries ahead of Phase III implementation.',
-              tasks: [
-                'Design JWT Access Token + rotating HttpOnly Refresh Cookie flow and role hierarchy (Candidate, Mentor, Admin)',
-                'Document table-level ownership rules (preventing IDOR) and present 1-page ADR at Phase II Review',
+                'Build and deploy the managed SQL database instance (e.g., AWS RDS / Render PostgreSQL) and run migrations + seed data',
+                'Verify NestJS backend connects cleanly to the deployed SQL database via environment variables',
               ],
             },
             {
@@ -153,11 +141,22 @@ export function buildAuroraArenaPhaseModules({
             '**Question Bank:** Searchable, filterable Question Bank (Open-Ended, Single & Multiple Choice) backed by PostgreSQL with Reveal Reference Answer and interactive answer checks.',
             '**Flashcards:** Interactive Leitner flip-card deck (`Space` to flip, `1/2/3` recall shortcuts, topic/mastery filters, shuffle) persisting per-user progress in PostgreSQL.',
             '**Personal Notes:** Private CRUD notes (Create, Filter by tag, Edit, Delete) isolated per authenticated user with server-side ownership checks.',
-            '**Cloud Basics, EC2, Deployment & CI/CD:** AWS fundamentals (IAM least privilege, VPC & Security Groups), **EC2** instance provisioning & containerized deployment (Docker + Nginx/TLS reverse proxy), and automated **CI/CD pipeline** (lint → test → build → deploy on merge to `main`).',
+            '**Cloud Basics, Docker, EC2, Deployment & CI/CD:** Local **Docker Compose** + multi-stage non-root **Dockerfiles**, AWS fundamentals (IAM least privilege, VPC & Security Groups), **EC2** instance provisioning & containerized deployment (Docker + Nginx/TLS reverse proxy), and automated **CI/CD pipeline** (lint → test → build → deploy on merge to `main`).',
           ],
           epicSummary:
-            'Core Feature Delivery & Cloud Basics backlog combining Auth, Question Bank, Flashcards, Personal Notes, and EC2/CI-CD automation.',
+            'Core Feature Delivery, Auth/RBAC, Docker, and Cloud Basics backlog combining Authentication, Question Bank, Flashcards, Personal Notes, Dockerization, and EC2/CI-CD automation.',
           backlogItems: [
+            {
+              id: 'SPK-01',
+              type: 'SPIKE',
+              title: 'Architecture Decision: Auth Token Strategy & RBAC Ownership Rules',
+              points: 3,
+              goal: 'Finalize authentication & authorization boundaries before implementing Auth and protected endpoints.',
+              tasks: [
+                'Design JWT Access Token + rotating HttpOnly Refresh Cookie flow and role hierarchy (Candidate, Mentor, Admin)',
+                'Document table-level ownership rules (preventing IDOR) and align FE Auth/Role Guards with BE Guards',
+              ],
+            },
             {
               id: 'US-01',
               type: 'STORY',
@@ -165,7 +164,7 @@ export function buildAuroraArenaPhaseModules({
               points: 5,
               goal: 'Enable secure user onboarding, login, session refresh, and password recovery.',
               tasks: [
-                'Build Sign In, Register, Forgot Password, and Google OAuth flows (FE + BE)',
+                'Build /auth Sign In, Register, Forgot Password, and Google OAuth flows (FE + BE AuthModule)',
                 'Hash passwords with bcrypt, issue JWT Access + rotating HttpOnly Refresh Cookies, and initialize default Student role',
                 'Implement Auth Guard, Role Guard, unauthenticated returnUrl redirects, and 403 denial logging',
               ],
@@ -219,12 +218,13 @@ export function buildAuroraArenaPhaseModules({
             {
               id: 'INF-03',
               type: 'INFRA',
-              title: 'Cloud Basics, AWS EC2 Provisioning, Deployment & Automated CI/CD',
+              title: 'Dockerization, Cloud Basics, AWS EC2 Provisioning & Automated CI/CD',
               points: 5,
-              goal: 'Deploy Aurora Arena to AWS EC2 and automate build, test, and staging deployment on every merge.',
+              goal: 'Containerize the stack with Docker, deploy Aurora Arena to AWS EC2, and automate build, test, and staging deployment on every merge.',
               tasks: [
+                'Create local docker-compose.yml (PostgreSQL, Redis, local mail) and multi-stage non-root Dockerfiles for FE & BE',
                 'Configure AWS IAM least-privilege roles, VPC Security Groups (ports 80/443/SSH restricted), and EC2 instance',
-                'Prepare multi-stage non-root Dockerfiles and deploy FE + BE containers on EC2 behind Nginx/HTTPS',
+                'Deploy containerized FE + BE on EC2 behind Nginx/HTTPS',
                 'Build automated CI/CD pipeline (GitHub Actions / GitLab CI) running lint, unit tests, Docker build, and auto-deploy to EC2 on merge to main',
               ],
             },
