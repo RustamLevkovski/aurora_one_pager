@@ -181,6 +181,48 @@
   border-color: var(--eb-accent);
 }
 
+/* Book Switcher (JS Fullstack vs Universal) */
+.eb-book-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  margin-bottom: 6px;
+  border-radius: 7px;
+  background: var(--eb-surface-2);
+  border: 1px solid var(--eb-border-strong);
+}
+
+.eb-book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 6px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--eb-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.eb-book-btn:hover {
+  color: var(--eb-text-strong);
+}
+
+.eb-book-btn.is-active {
+  background: var(--eb-accent);
+  color: #0D1320;
+  border-color: transparent;
+}
+
+.eb-shell.eb-theme-light .eb-book-btn.is-active {
+  color: #FFFFFF;
+}
+
 /* Role Visibility Switcher */
 .eb-role-switch {
   display: grid;

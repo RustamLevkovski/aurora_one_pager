@@ -22,13 +22,21 @@
           ← One-Pager Playbook
         </a>
       }
-      <a href="/e-book"
-         (click)="openEbook(undefined, $event)"
+      <a href="/e-book/js-fullstack"
+         (click)="openEbook('js-fullstack', undefined, $event)"
          class="px-3 py-1.5 text-xs font-semibold rounded-md transition-colors inline-flex items-center gap-1.5"
-         [class.tab-pill-active]="activeView() === 'ebook'"
-         [class.tab-pill-idle]="activeView() !== 'ebook'">
-        <span>📘</span>
-        <span>E-Book</span>
+         [class.tab-pill-active]="activeView() === 'ebook' && ebookBookId() === 'js-fullstack'"
+         [class.tab-pill-idle]="!(activeView() === 'ebook' && ebookBookId() === 'js-fullstack')">
+        <span>⚡</span>
+        <span>JS E-Book</span>
+      </a>
+      <a href="/e-book/universal"
+         (click)="openEbook('universal', undefined, $event)"
+         class="px-3 py-1.5 text-xs font-semibold rounded-md transition-colors inline-flex items-center gap-1.5"
+         [class.tab-pill-active]="activeView() === 'ebook' && ebookBookId() === 'universal'"
+         [class.tab-pill-idle]="!(activeView() === 'ebook' && ebookBookId() === 'universal')">
+        <span>🌐</span>
+        <span>Universal E-Book</span>
       </a>
       <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer"
          class="btn-fds-primary px-3.5 py-1.5 text-xs font-semibold">
@@ -41,8 +49,9 @@
 @if (activeView() === 'ebook') {
   @defer (when activeView() === 'ebook') {
     <app-aurora-ebook
+      [initialBookId]="ebookBookId()"
       [initialPageId]="ebookPageId()"
-      (pageChanged)="onEbookPageChanged($event)" />
+      (routeChanged)="onEbookRouteChanged($event)" />
   } @placeholder {
     <div class="max-w-4xl mx-auto px-6 py-16 text-center text-sm text-muted">
       Loading Aurora E-Book...
@@ -80,10 +89,15 @@
            class="btn-fds-outline px-5 py-2.5 text-xs font-semibold inline-flex items-center gap-2">
           <span>Project Overview</span>
         </a>
-        <a href="/e-book"
-           (click)="openEbook(undefined, $event)"
+        <a href="/e-book/js-fullstack"
+           (click)="openEbook('js-fullstack', undefined, $event)"
            class="btn-fds-outline px-5 py-2.5 text-xs font-semibold inline-flex items-center gap-2 border-[#2CD3E1]/40 text-[#2CD3E1]">
-          <span>📘 Open E-Book</span>
+          <span>⚡ JS Fullstack E-Book</span>
+        </a>
+        <a href="/e-book/universal"
+           (click)="openEbook('universal', undefined, $event)"
+           class="btn-fds-outline px-5 py-2.5 text-xs font-semibold inline-flex items-center gap-2 border-[#8C7CF0]/40 text-[#B7ACF7]">
+          <span>🌐 Universal E-Book</span>
         </a>
         <a [href]="pocRepoUrl" target="_blank" rel="noopener noreferrer"
            class="text-xs font-mono text-muted hover:text-[#2CD3E1] transition-colors ml-1">
@@ -972,7 +986,9 @@
   <div class="max-w-4xl mx-auto px-6 space-y-2">
     <div class="text-ink font-semibold">Aurora — Modern Developer Education Program · EPAM Systems</div>
     <div>
-      <a href="/e-book" (click)="openEbook(undefined, $event)" class="hover:text-[#2CD3E1]">E-Book</a>
+      <a href="/e-book/js-fullstack" (click)="openEbook('js-fullstack', undefined, $event)" class="hover:text-[#2CD3E1]">JS Fullstack E-Book</a>
+      <span class="mx-2">·</span>
+      <a href="/e-book/universal" (click)="openEbook('universal', undefined, $event)" class="hover:text-[#2CD3E1]">Universal E-Book</a>
       <span class="mx-2">·</span>
       <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#2CD3E1]">Live Demo ↗</a>
       <span class="mx-2">·</span>

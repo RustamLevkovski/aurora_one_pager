@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, computed, signal } from '@angular/core';
 import { AuroraEbookComponent } from './aurora-ebook/aurora-ebook.component';
+import { EbookId } from './aurora-ebook/aurora-ebook.models';
 import {
   BACKLOG_EPICS,
   GENERAL_FEATURES,
@@ -50,6 +51,7 @@ export class AppComponent implements OnInit, OnDestroy {
   readonly backlogEpics = BACKLOG_EPICS;
 
   readonly activeView = signal<ActiveView>('one-pager');
+  readonly ebookBookId = signal<EbookId>('js-fullstack');
   readonly ebookPageId = signal<string | null>(null);
 
   readonly activeQuoteIdx = signal(0);
@@ -128,18 +130,20 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
-  openEbook(pageId?: string, event?: MouseEvent): void {
+  openEbook(bookId?: EbookId, pageId?: string, event?: MouseEvent): void {
     if (event) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-        return; // Allow native open-in-new-tab / context-click on <a href="/e-book">
+        return; // Allow native open-in-new-tab / context-click on <a href="/e-book/...">
       }
       event.preventDefault();
     }
+    const targetBook: EbookId = bookId ?? this.ebookBookId();
     this.activeView.set('ebook');
-    if (pageId) {
-      this.ebookPageId.set(pageId);
-    }
-    const targetUrl = pageId ? `/e-book#${pageId}` : '/e-book';
+    this.ebookBookId.set(targetBook);
+    this.ebookPageId.set(pageId ?? null);
+
+    const basePath = `/e-book/${targetBook}`;
+    const targetUrl = pageId ? `${basePath}#${pageId}` : basePath;
     if (typeof window !== 'undefined' && `${window.location.pathname}${window.location.hash}` !== targetUrl) {
       window.history.pushState(null, '', targetUrl);
     }
@@ -169,9 +173,10 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
-  onEbookPageChanged(pageId: string): void {
-    this.ebookPageId.set(pageId);
-    const targetUrl = `/e-book#${pageId}`;
+  onEbookRouteChanged(route: { bookId: EbookId; pageId: string }): void {
+    this.ebookBookId.set(route.bookId);
+    this.ebookPageId.set(route.pageId);
+    const targetUrl = `/e-book/${route.bookId}#${route.pageId}`;
     if (typeof window !== 'undefined' && `${window.location.pathname}${window.location.hash}` !== targetUrl) {
       window.history.replaceState(null, '', targetUrl);
     }
@@ -184,17 +189,33 @@ export class AppComponent implements OnInit, OnDestroy {
 
     if (pathname === '/e-book' || pathname.startsWith('/e-book/')) {
       this.activeView.set('ebook');
-      const pathRest = pathname.slice('/e-book'.length).replace(/^\//, '');
-      const hashRest = hash.replace(/^#\/?/, '');
-      this.ebookPageId.set(pathRest || hashRest || null);
+      const rest = pathname.slice('/e-book'.length).replace(/^\//, '');
+      const segments = rest ? rest.split('/') : [];
+      const firstSeg = segments[0];
+      let bookId: EbookId = 'js-fullstack';
+      let pathPageId: string | null = null;
+
+      if (firstSeg === 'universal' || firstSeg === 'js-fullstack') {
+        bookId = firstSeg;
+        pathPageId = segments[1] || null;
+      } else if (firstSeg) {
+        pathPageId = firstSeg;
+      }
+
+      const hashRest = hash.replace(/^#\/?/, '') || null;
+      this.ebookBookId.set(bookId);
+      this.ebookPageId.set(pathPageId || hashRest);
       return;
     }
 
     if (hash.startsWith('#/e-book') || hash.startsWith('#/ebook')) {
       this.activeView.set('ebook');
       const rest = hash.replace(/^#\/e-?book\/?/, '');
-      this.ebookPageId.set(rest || null);
-      const canonicalUrl = rest ? `/e-book#${rest}` : '/e-book';
+      const bookId: EbookId = rest.startsWith('universal') ? 'universal' : 'js-fullstack';
+      const pageRest = rest.replace(/^(universal|js-fullstack)\/?/, '') || null;
+      this.ebookBookId.set(bookId);
+      this.ebookPageId.set(pageRest);
+      const canonicalUrl = pageRest ? `/e-book/${bookId}#${pageRest}` : `/e-book/${bookId}`;
       window.history.replaceState(null, '', canonicalUrl);
       return;
     }

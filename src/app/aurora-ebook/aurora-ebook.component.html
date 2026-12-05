@@ -6,7 +6,7 @@
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
-      <span>Modules ({{ stats.moduleCount }})</span>
+      <span>Modules ({{ activeBook().stats.moduleCount }})</span>
     </button>
     <span class="text-xs font-mono truncate opacity-75">{{ currentPage().title }}</span>
     <button type="button" (click)="toggleReaderTheme()" class="eb-theme-btn" [attr.aria-label]="'Toggle reader theme'">
@@ -26,10 +26,10 @@
       <div class="eb-sidebar-top">
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="eb-book-icon">📘</span>
+            <span class="eb-book-icon">{{ activeBookId() === 'js-fullstack' ? '⚡' : '🌐' }}</span>
             <div class="min-w-0">
-              <div class="text-xs font-bold tracking-tight truncate eb-sidebar-brand">Aurora E-Book</div>
-              <div class="text-[11px] font-mono eb-muted">{{ stats.moduleCount }} modules · {{ visibleDocCount() }} lessons</div>
+              <div class="text-xs font-bold tracking-tight truncate eb-sidebar-brand">{{ activeBook().title }}</div>
+              <div class="text-[11px] font-mono eb-muted">{{ activeBook().stats.moduleCount }} modules · {{ visibleDocCount() }} lessons</div>
             </div>
           </div>
           <button type="button"
@@ -38,6 +38,21 @@
                   class="eb-theme-btn hidden lg:inline-flex">
             {{ readerTheme() === 'dark' ? '☀️ Light' : '🌙 Dark' }}
           </button>
+        </div>
+
+        <!-- Book Switcher (JS Fullstack vs Universal Guide) -->
+        <div class="eb-book-switch" role="tablist" aria-label="Select Aurora E-Book">
+          @for (book of bookList; track book.id) {
+            <button type="button"
+                    role="tab"
+                    [attr.aria-selected]="activeBookId() === book.id"
+                    (click)="selectBook(book.id)"
+                    class="eb-book-btn"
+                    [class.is-active]="activeBookId() === book.id">
+              <span>{{ book.id === 'js-fullstack' ? '⚡' : '🌐' }}</span>
+              <span>{{ book.shortLabel }}</span>
+            </button>
+          }
         </div>
 
         <!-- Role Visibility Switcher -->

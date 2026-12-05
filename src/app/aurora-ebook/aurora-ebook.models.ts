@@ -1,4 +1,5 @@
 export type EbookAudience = 'all' | 'education-team';
+export type EbookId = 'js-fullstack' | 'universal';
 
 export interface EbookBreadcrumb {
   id: string;
@@ -42,4 +43,17 @@ export interface EbookStats {
   totalPages: number;
   docPages: number;
   homeTaskPages: number;
+}
+
+export interface EbookCollection {
+  id: EbookId;
+  shortLabel: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  defaultPageId: string;
+  studentFallbackPageId: string;
+  stats: EbookStats;
+  sidebar: EbookNavItem[];
+  pages: Record<string, EbookPage>;
 }

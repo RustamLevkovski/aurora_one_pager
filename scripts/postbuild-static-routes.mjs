@@ -15,12 +15,15 @@ if (!fs.existsSync(INDEX_HTML)) {
 
 const html = fs.readFileSync(INDEX_HTML, 'utf8');
 
-// Create static /e-book/index.html so Render serves /e-book with 200 OK even without SPA rewrite rules
-const ebookDir = path.join(BROWSER_DIST, 'e-book');
-fs.mkdirSync(ebookDir, { recursive: true });
-fs.writeFileSync(path.join(ebookDir, 'index.html'), html, 'utf8');
+// Create static entrypoints so Render serves all E-Book routes with 200 OK even without SPA rewrite rules
+const staticRoutes = ['e-book', 'e-book/js-fullstack', 'e-book/universal'];
+for (const route of staticRoutes) {
+  const dir = path.join(BROWSER_DIST, route);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
+}
 
 // Also write 404.html fallback for static hosts
 fs.writeFileSync(path.join(BROWSER_DIST, '404.html'), html, 'utf8');
 
-console.log('Created static route entrypoints: /e-book/index.html and /404.html');
+console.log('Created static route entrypoints: /e-book, /e-book/js-fullstack, /e-book/universal, and /404.html');

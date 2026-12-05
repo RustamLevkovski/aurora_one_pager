@@ -35,10 +35,6 @@ function stripLeadingHash(md) {
   return md.replace(/^#\s+[^\n]+\n+/, '').trim();
 }
 
-/**
- * Split markdown by heading level (2 for ## or 3 for ###), ignoring fenced code blocks.
- * Returns array of { title, rawTitle, body }.
- */
 function splitByHeading(md, level = 3) {
   const lines = md.split('\n');
   const sections = [];
@@ -72,9 +68,6 @@ function splitByHeading(md, level = 3) {
   return sections;
 }
 
-/**
- * Extract first meaningful plain-text snippet for category index cards.
- */
 function extractSummary(md, maxLen = 140) {
   const lines = md.split('\n');
   let inCode = false;
@@ -99,9 +92,6 @@ function extractSummary(md, maxLen = 140) {
   return 'Explore detailed concepts, examples, and best practices.';
 }
 
-/**
- * Extract h2/h3 headings from page markdown for the right-hand "On this page" TOC.
- */
 function extractToc(md) {
   const lines = md.split('\n');
   const toc = [];
@@ -128,9 +118,6 @@ function extractToc(md) {
   return toc;
 }
 
-/**
- * Promote heading levels inside an extracted ### section so #### becomes ## and ##### becomes ###.
- */
 function normalizeSubHeadings(md) {
   const lines = md.split('\n');
   let inCode = false;
@@ -219,121 +206,324 @@ function buildTechTopics(filename, groups) {
   });
 }
 
-// Build complete module tree mirroring EPAM Learn E-book (Docusaurus) structure
-const MODULES = [
+// Shared Help pages used in both books
+const SHARED_HELP_ROLES = {
+  id: 'help-roles-and-responsibilities',
+  title: 'Roles and Responsibilities',
+  audience: 'education-team',
+  sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+  markdown: [
+    `> **Aurora Participant & Education Team Guide** — Clear ownership across Students, Mentors, Team Leads, Product Owners, and Coordinators.`,
+    ``,
+    `:::caution`,
+    `Please read all responsibilities carefully. Consistent attendance, timely Pull Requests, and transparent communication are required to complete the program.`,
+    `:::`,
+    ``,
+    `:::important`,
+    `Every student participates in all 6 Aurora Learning Nodes (Shared Learning Opportunities). Missing 3 milestone deadlines or skipping Weekly Knowledge Checks without prior notice to the Coordinator puts graduation at risk.`,
+    `:::`,
+    ``,
+    joinSections(fgSections, ['4. Roles & Operational Playbooks']),
+    ``,
+    `---`,
+    ``,
+    joinSections(auroraSections, ['6. Expert Roles & Responsibilities']),
+  ].join('\n'),
+};
+
+const SHARED_HELP_CHANNELS = {
+  id: 'help-communication-channels',
+  title: 'Communication Channels',
+  audience: 'all',
+  sourceFile: 'aurora.md',
+  markdown: [
+    `> **Communication Channels** — Where to ask technical, administrative, and course-material questions during the Aurora program.`,
+    ``,
+    `:::tip`,
+    `Raise technical blockers early in your team's MS Teams channel and during the Daily Stand-Up. Administrative or deadline questions (Learn access, deadlines, OOO/VAC, mentor cooperation) should be directed to the Program Coordinator at least 1 day in advance.`,
+    `:::`,
+    ``,
+    `## Where to Reach Out`,
+    ``,
+    `- **Technical implementation & architecture questions:** Post in your cohort's **MS Teams technical channel** or raise them with your **Team Lead** / **Mentor**.`,
+    `- **Administrative, deadline, or Learn portal questions:** Contact your **Program Coordinator** via **MS Teams** at least 1 day before any affected deadline.`,
+    `- **Code reviews & PR discussions:** Use **Pull Request comments** in the project repository and link the corresponding board ticket.`,
+    `- **Weekly Knowledge Checks (1:1):** Coordinate scheduling directly with your assigned **Mentor** in MS Teams.`,
+    ``,
+    `---`,
+    ``,
+    joinSections(auroraSections, ['10. Contact Information']),
+  ].join('\n'),
+};
+
+const SHARED_HELP_CEREMONIES = {
+  id: 'help-agile-ceremonies',
+  title: 'Agile Ceremonies',
+  audience: 'all',
+  sourceFile: 'aurora_agile_ceremonies.md',
+  markdown: [
+    `> **Agile & Scrum Rhythm** — Standard 1-week sprint ceremonies, ticket types, Story Points estimation, and priority standards.`,
+    ``,
+    stripLeadingHash(agileCeremonies),
+  ].join('\n'),
+};
+
+const SHARED_HELP_VISION = {
+  id: 'help-program-vision',
+  title: 'Program Vision & 6 Learning Nodes',
+  audience: 'education-team',
+  sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+  markdown: [
+    `> **Aurora** is EPAM's fast-track, project-based developer education framework training production-ready full-stack engineers who use AI tools effectively.`,
+    ``,
+    joinSections(fgSections, ['Glossary', '1. Purpose & Vision', '2. Immutable Core vs. Local Adaptation', '3. The 6 Aurora Learning Nodes']),
+  ].join('\n'),
+};
+
+const SHARED_HELP_SDLC = {
+  id: 'help-sdlc-cadence',
+  title: '5-Phase SDLC & Program Cadence',
+  audience: 'education-team',
+  sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+  markdown: [
+    joinSections(fgSections, ['5. The 5-Phase SDLC & Cadence']),
+    ``,
+    `---`,
+    ``,
+    joinSections(auroraSections, ['3. Program Specifications', '5. Program Prerequisites', '7. Program Phases: From Setup to Release']),
+  ].join('\n'),
+};
+
+const SHARED_HELP_WEEK1 = {
+  id: 'help-week1-workshops',
+  title: 'Week 1 Intensive Workshops Agenda',
+  audience: 'education-team',
+  sourceFile: 'aurora_week1_workshops_agenda.md',
+  markdown: [
+    `:::note`,
+    `Week 1 delivers a 5-day "helicopter overview" across SDLC, Programming Language Core, Frontend & Backend Frameworks, Databases/Cloud, and AI-Native Development so the entire cohort starts Phase 01 aligned.`,
+    `:::`,
+    ``,
+    stripLeadingHash(week1Agenda),
+  ].join('\n'),
+};
+
+const SHARED_HT01 = {
+  id: 'help-home-task-ht01',
+  title: 'Home Task: HT-01 Onboarding',
+  isHomeTask: true,
+  sourceFile: 'AURORA_HOME_TASKS.md',
+  markdown: buildHomeTaskMarkdown(
+    'HT-01',
+    'Complete all Week 1 workshop setups and verify your Git, runtime, Docker, and AI tooling access before Phase 01 Kickoff.'
+  ),
+};
+
+// Shared technical modules (Databases, Cloud, AI, Security, Graduation)
+function makeDatabasesModule() {
+  return {
+    id: 'module-4-databases',
+    title: 'Databases (SQL & NoSQL)',
+    description: 'Relational modeling & PostgreSQL optimization alongside NoSQL document stores, Redis caching, replication, sharding, and polyglot persistence.',
+    children: [
+      ...buildTechTopics('Databases (SQL & PostgreSQL).md', [
+        {
+          id: 'db-sql-postgresql',
+          title: 'SQL & PostgreSQL',
+          description: 'Relational schemas, CRUD, relationships, JOINs, aggregations, normalization, B-Tree/GIN indexes, EXPLAIN ANALYZE, ACID transactions, and pooling.',
+          start: 0,
+          end: 14,
+        },
+      ]),
+      ...buildTechTopics('Databases (NoSQL).md', [
+        {
+          id: 'db-nosql-redis',
+          title: 'NoSQL, MongoDB & Redis',
+          description: 'The 4 NoSQL paradigms, Document modeling (embedding vs. referencing), Redis Cache-Aside, TTL indexes, aggregation pipelines, sharding, and CAP theorem.',
+          start: 0,
+          end: 12,
+        },
+      ]),
+      {
+        id: 'db-home-task-ht02',
+        title: 'Home Task: HT-02 Schema, Migrations & Cache',
+        isHomeTask: true,
+        sourceFile: 'AURORA_HOME_TASKS.md',
+        markdown: buildHomeTaskMarkdown(
+          'HT-02',
+          'Verify your database foreign keys and composite indexes with EXPLAIN ANALYZE, and document your Redis Cache-Aside invalidation keys.'
+        ),
+      },
+    ],
+  };
+}
+
+function makeCloudModule() {
+  return {
+    id: 'module-5-cloud',
+    title: 'Cloud & DevOps (AWS)',
+    description: 'Docker containers, CI/CD pipelines, deployment strategies, networking, and production cloud services from IAM and VPC to ECS, Lambda, S3, RDS, and Terraform.',
+    children: [
+      ...buildTechTopics('Cloud & DevOps (AWS).md', [
+        {
+          id: 'cloud-devops-foundations',
+          title: 'Cloud, Docker & CI/CD Foundations',
+          description: 'Cloud & DevOps glossary, Dev/Staging/Prod parity, multi-stage Dockerfiles, CI/CD pipelines, Blue-Green/Canary deploys, scaling, and TLS/DNS.',
+          start: 0,
+          end: 8,
+        },
+        {
+          id: 'cloud-aws-services',
+          title: 'AWS Services & Infrastructure as Code',
+          description: 'AWS Regions/AZs, IAM least privilege, VPC & Security Groups, EC2, ECS/Fargate, Lambda, S3, CloudFront, RDS/DynamoDB, ElastiCache, SQS/SNS, CloudWatch, and Terraform/CDK.',
+          start: 8,
+          end: 23,
+        },
+      ]),
+      {
+        id: 'cloud-home-task-ht04',
+        title: 'Home Task: HT-04 Cloud & CI/CD Pipeline',
+        isHomeTask: true,
+        sourceFile: 'AURORA_HOME_TASKS.md',
+        markdown: buildHomeTaskMarkdown(
+          'HT-04',
+          'Use multi-stage Docker builds running as a non-root user, store all secrets in Secrets Manager / CI Secrets, and verify automated lint + test + deploy runs.'
+        ),
+      },
+    ],
+  };
+}
+
+function makeAiModule() {
+  return {
+    id: 'module-6-ai',
+    title: 'AI-Augmented Development',
+    description: 'Practical AI engineering: LLMs, prompt & context engineering, rules & skills, AI coding harnesses, spec-driven development, RAG, MCP agents, HITL, and AI security.',
+    children: [
+      ...buildTechTopics('AI-Augmented Development.md', [
+        {
+          id: 'ai-foundations-context',
+          title: 'LLM Fundamentals, Prompting & Context',
+          description: 'AI glossary, tokens/context window/temperature, prompt engineering, context engineering, project Rules, and reusable Agent Skills.',
+          start: 0,
+          end: 7,
+        },
+        {
+          id: 'ai-coding-workflows',
+          title: 'AI Coding Harnesses & Workflows',
+          description: 'Autocomplete vs. Chat vs. Agents, modern AI coding harnesses, Spec-Driven & TDD with AI, and reviewing AI code to catch hallucinations.',
+          start: 7,
+          end: 11,
+        },
+        {
+          id: 'ai-apps-agents-security',
+          title: 'AI Apps, RAG, Agents & Security',
+          description: 'Structured LLM outputs, Embeddings & RAG, Tool Use & MCP, ReAct/Multi-Agent architectures, Dark Factory, HITL, OWASP LLM Top 10, and Evals.',
+          start: 11,
+          end: 19,
+        },
+      ]),
+      {
+        id: 'ai-home-task-ht05',
+        title: 'Home Task: HT-05 Feature Delivery & AI',
+        isHomeTask: true,
+        sourceFile: 'AURORA_HOME_TASKS.md',
+        markdown: buildHomeTaskMarkdown(
+          'HT-05',
+          'Always enforce strict timeouts, schema validation, and graceful fallbacks on every LLM API call, and never trust unvalidated AI-generated code without tests.'
+        ),
+      },
+    ],
+  };
+}
+
+function makeSecurityModule() {
+  return {
+    id: 'module-7-security',
+    title: 'Security (OWASP Top 10)',
+    description: 'End-to-end web application security covering Frontend trust boundaries, XSS/CSRF/CSP and Backend IDOR, cryptography, injection, rate limiting, and SSRF.',
+    children: [
+      ...buildTechTopics('Security Frontend (OWASP Top 10).md', [
+        {
+          id: 'sec-frontend-owasp',
+          title: 'Frontend Security (OWASP Top 10)',
+          description: 'Trust boundaries, XSS sanitization, CSRF & SameSite cookies, HttpOnly vs. localStorage, CSP & clickjacking, bundle exposure, and open redirects.',
+          start: 0,
+          end: 12,
+        },
+      ]),
+      ...buildTechTopics('Security Backend (OWASP Top 10).md', [
+        {
+          id: 'sec-backend-owasp',
+          title: 'Backend Security (OWASP Top 10)',
+          description: 'A01 IDOR & RBAC, A02 hashing & TLS, A03 SQL/NoSQL injection, A04 rate limiting, A05 Helmet/CORS, A06 dependency audit, A07 JWT, A08–A10 integrity, logging & SSRF.',
+          start: 0,
+          end: 13,
+        },
+      ]),
+      {
+        id: 'sec-home-task-ht06',
+        title: 'Home Task: HT-06 Security & Perf Audit',
+        isHomeTask: true,
+        sourceFile: 'AURORA_HOME_TASKS.md',
+        markdown: buildHomeTaskMarkdown(
+          'HT-06',
+          'Run dependency security audits, verify security headers, test IDOR ownership checks across accounts, and capture before/after query & performance metrics.'
+        ),
+      },
+    ],
+  };
+}
+
+function makeGraduationModule() {
+  return {
+    id: 'module-8-graduation',
+    title: 'Release, UAT & Graduation',
+    description: 'Candidate pre-screening, graduation rubric, technical interview defense preparation, and final production launch.',
+    children: [
+      {
+        id: 'grad-rubric',
+        title: 'Pre-Screening & Graduation Rubric',
+        audience: 'education-team',
+        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+        markdown: joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']),
+      },
+      {
+        id: 'grad-interview-prep',
+        title: 'Interview Preparation Guide',
+        audience: 'education-team',
+        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+        markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors']),
+      },
+      {
+        id: 'grad-home-task-ht07',
+        title: 'Home Task: HT-07 UAT, Launch & Final Demo',
+        isHomeTask: true,
+        sourceFile: 'AURORA_HOME_TASKS.md',
+        markdown: buildHomeTaskMarkdown(
+          'HT-07',
+          'Prepare a 5-minute crisp live demo of your vertical slice, verify zero console/5xx errors in production, and be ready to explain your architectural trade-offs.'
+        ),
+      },
+    ],
+  };
+}
+
+// ============================================================
+// BOOK 1: JS FULLSTACK SPECIFIC GUIDE (Angular, NestJS, Aurora Arena)
+// ============================================================
+const JS_FULLSTACK_MODULES = [
   {
     id: 'module-0-help',
     title: 'Help module',
-    description: 'Essential onboarding, roles & responsibilities, communication channels, Agile ceremonies, Week 1 workshops, and Knowledge Check standards.',
+    description: 'Essential onboarding, roles & responsibilities, communication channels, Agile ceremonies, Week 1 workshops, and JS/TS Fullstack Knowledge Check matrix.',
     children: [
-      {
-        id: 'help-roles-and-responsibilities',
-        title: 'Roles and Responsibilities',
-        audience: 'education-team',
-        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: [
-          `> **Aurora Participant & Education Team Guide** — Clear ownership across Students, Mentors, Team Leads, Product Owners, and Coordinators.`,
-          ``,
-          `:::caution`,
-          `Please read all responsibilities carefully. Consistent attendance, timely Pull Requests, and transparent communication are required to complete the program.`,
-          `:::`,
-          ``,
-          `:::important`,
-          `Every student participates in all 6 Aurora Learning Nodes (Shared Learning Opportunities). Missing 3 milestone deadlines or skipping Weekly Knowledge Checks without prior notice to the Coordinator puts graduation at risk.`,
-          `:::`,
-          ``,
-          joinSections(fgSections, ['4. Roles & Operational Playbooks']),
-          ``,
-          `---`,
-          ``,
-          joinSections(auroraSections, ['6. Expert Roles & Responsibilities']),
-        ].join('\n'),
-      },
-      {
-        id: 'help-communication-channels',
-        title: 'Communication Channels',
-        audience: 'all',
-        sourceFile: 'aurora.md',
-        markdown: [
-          `> **Communication Channels** — Where to ask technical, administrative, and course-material questions during the Aurora program.`,
-          ``,
-          `:::tip`,
-          `Raise technical blockers early in your team's MS Teams channel and during the Daily Stand-Up. Administrative or deadline questions (Learn access, deadlines, OOO/VAC, mentor cooperation) should be directed to the Program Coordinator at least 1 day in advance.`,
-          `:::`,
-          ``,
-          `## Where to Reach Out`,
-          ``,
-          `- **Technical implementation & architecture questions:** Post in your cohort's **MS Teams technical channel** or raise them with your **Team Lead** / **Mentor**.`,
-          `- **Administrative, deadline, or Learn portal questions:** Contact your **Program Coordinator** via **MS Teams** at least 1 day before any affected deadline.`,
-          `- **Code reviews & PR discussions:** Use **Pull Request comments** in the project repository and link the corresponding board ticket.`,
-          `- **Weekly Knowledge Checks (1:1):** Coordinate scheduling directly with your assigned **Mentor** in MS Teams.`,
-          ``,
-          `---`,
-          ``,
-          joinSections(auroraSections, ['10. Contact Information']),
-        ].join('\n'),
-      },
-      {
-        id: 'help-agile-ceremonies',
-        title: 'Agile Ceremonies',
-        audience: 'all',
-        sourceFile: 'aurora_agile_ceremonies.md',
-        markdown: [
-          `> **Agile & Scrum Rhythm** — Standard 1-week sprint ceremonies, ticket types, Story Points estimation, and priority standards.`,
-          ``,
-          stripLeadingHash(agileCeremonies),
-        ].join('\n'),
-      },
-      {
-        id: 'help-program-vision',
-        title: 'Program Vision & 6 Learning Nodes',
-        audience: 'education-team',
-        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: [
-          `> **Aurora** is EPAM's fast-track, project-based developer education framework training production-ready full-stack engineers who use AI tools effectively.`,
-          ``,
-          joinSections(fgSections, ['Glossary', '1. Purpose & Vision', '2. Immutable Core vs. Local Adaptation', '3. The 6 Aurora Learning Nodes']),
-        ].join('\n'),
-      },
-      {
-        id: 'help-sdlc-cadence',
-        title: '5-Phase SDLC & Program Cadence',
-        audience: 'education-team',
-        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: [
-          joinSections(fgSections, ['5. The 5-Phase SDLC & Cadence']),
-          ``,
-          `---`,
-          ``,
-          joinSections(auroraSections, ['3. Program Specifications', '5. Program Prerequisites', '7. Program Phases: From Setup to Release']),
-        ].join('\n'),
-      },
-      {
-        id: 'help-week1-workshops',
-        title: 'Week 1 Intensive Workshops Agenda',
-        audience: 'education-team',
-        sourceFile: 'aurora_week1_workshops_agenda.md',
-        markdown: [
-          `:::note`,
-          `Week 1 delivers a 5-day "helicopter overview" across SDLC, Programming Language Core, Frontend & Backend Frameworks, Databases/Cloud, and AI-Native Development so the entire cohort starts Phase 01 aligned.`,
-          `:::`,
-          ``,
-          stripLeadingHash(week1Agenda),
-        ].join('\n'),
-      },
-      {
-        id: 'help-knowledge-checks-universal',
-        title: 'Universal Weekly Knowledge Check Matrix',
-        audience: 'education-team',
-        sourceFile: 'aurora_knowledge_check_universal.md',
-        markdown: [
-          `:::important`,
-          `Stack-agnostic Coordinator Design Blueprint applicable to any discipline (Java, .NET, Python, JS/TS, Go, Cloud/Data). Use these universal pillars as inspiration to craft your local cohort's KC Matrix.`,
-          `:::`,
-          ``,
-          stripLeadingHash(kcUniversal),
-        ].join('\n'),
-      },
+      SHARED_HELP_ROLES,
+      SHARED_HELP_CHANNELS,
+      SHARED_HELP_CEREMONIES,
+      SHARED_HELP_VISION,
+      SHARED_HELP_SDLC,
+      SHARED_HELP_WEEK1,
       {
         id: 'help-knowledge-checks',
         title: 'Weekly Knowledge Check Matrix (JS/TS Fullstack)',
@@ -341,42 +531,20 @@ const MODULES = [
         sourceFile: 'aurora_knowledge_check_template.md',
         markdown: [
           `:::important`,
-          `Every weekly 1:1 Knowledge Check follows the Spiral Checking Rule: Mentors sample across all 10 technical domains while verifying real PRs and code authored by the student.`,
+          `Every weekly 1:1 Knowledge Check follows the Spiral Checking Rule: Mentors sample across all 10 JS/TS Fullstack domains while verifying real PRs and code authored by the student.`,
           `:::`,
           ``,
           stripLeadingHash(kcTemplate),
         ].join('\n'),
       },
-      {
-        id: 'help-home-task-ht01',
-        title: 'Home Task: HT-01 Onboarding',
-        isHomeTask: true,
-        sourceFile: 'AURORA_HOME_TASKS.md',
-        markdown: buildHomeTaskMarkdown(
-          'HT-01',
-          'Complete all Week 1 workshop setups and verify your Git, Node.js, Docker, and AI tooling access before Phase 01 Kickoff.'
-        ),
-      },
+      SHARED_HT01,
     ],
   },
   {
     id: 'module-1-project',
-    title: 'Aurora Project',
-    description: 'Adaptable project design blueprint for local Coordinators alongside the complete Aurora Arena reference project specification, architecture, backlog, and UI schema.',
+    title: 'Aurora Arena Project',
+    description: 'Complete JS/TS Fullstack reference project specification, architecture, skill-distributed backlog, 8-week roadmap, and UI schema for Aurora Arena.',
     children: [
-      {
-        id: 'project-generic-overview-and-stack',
-        title: 'Aurora Generic Project Overview & Technical Stack',
-        audience: 'education-team',
-        sourceFile: 'aurora_generic_project_blueprint.md',
-        markdown: [
-          stripLeadingHash(auroraGenericProjectMd),
-          ``,
-          `---`,
-          ``,
-          joinSections(fgSections, ['6. Project Design & Skill-Distributed Backlog Pattern', '9. Educational Project Schema Design & General Backlog Breakdown']),
-        ].join('\n'),
-      },
       {
         id: 'project-overview-and-stack',
         title: 'Aurora Arena Project Overview & Technical Stack',
@@ -394,12 +562,14 @@ const MODULES = [
       {
         id: 'project-roadmap-and-stories',
         title: '8-Week Roadmap, User Stories & DoD',
+        audience: 'all',
         sourceFile: 'aurora_project.md',
         markdown: joinSections(projSections, ['7. Timelines (8-Week Roadmap)', '8. Key User Stories (End-to-End User Flows)', '9. Non-Functional Requirements, Definition of Done & Risk Matrix', '10. Summary']),
       },
       {
         id: 'project-ui-schema',
         title: 'Minimalistic UI Schema',
+        audience: 'all',
         sourceFile: 'aurora_ui_schema.md',
         markdown: stripLeadingHash(auroraUiSchemaMd),
       },
@@ -502,294 +672,237 @@ const MODULES = [
       },
     ],
   },
+  makeDatabasesModule(),
+  makeCloudModule(),
+  makeAiModule(),
+  makeSecurityModule(),
+  makeGraduationModule(),
+];
+
+// ============================================================
+// BOOK 2: UNIVERSAL / GENERIC GUIDE (Stack-Agnostic: Java/.NET/Python/JS/Go)
+// ============================================================
+const UNIVERSAL_MODULES = [
   {
-    id: 'module-4-databases',
-    title: 'Databases (SQL & NoSQL)',
-    description: 'Relational modeling & PostgreSQL optimization alongside NoSQL document stores, Redis caching, replication, sharding, and polyglot persistence.',
+    id: 'module-0-help',
+    title: 'Help module',
+    description: 'Stack-agnostic onboarding, roles & responsibilities, communication channels, Agile ceremonies, universal Week 1 workshop agenda, and Universal KC Matrix blueprint.',
     children: [
-      ...buildTechTopics('Databases (SQL & PostgreSQL).md', [
-        {
-          id: 'db-sql-postgresql',
-          title: 'SQL & PostgreSQL',
-          description: 'Relational schemas, CRUD, relationships, JOINs, aggregations, normalization, B-Tree/GIN indexes, EXPLAIN ANALYZE, ACID transactions, and pooling.',
-          start: 0,
-          end: 14,
-        },
-      ]),
-      ...buildTechTopics('Databases (NoSQL).md', [
-        {
-          id: 'db-nosql-redis',
-          title: 'NoSQL, MongoDB & Redis',
-          description: 'The 4 NoSQL paradigms, Document modeling (embedding vs. referencing), Redis Cache-Aside, TTL indexes, aggregation pipelines, sharding, and CAP theorem.',
-          start: 0,
-          end: 12,
-        },
-      ]),
+      SHARED_HELP_ROLES,
+      SHARED_HELP_CHANNELS,
+      SHARED_HELP_CEREMONIES,
+      SHARED_HELP_VISION,
+      SHARED_HELP_SDLC,
+      SHARED_HELP_WEEK1,
       {
-        id: 'db-home-task-ht02',
-        title: 'Home Task: HT-02 Schema, Migrations & Cache',
+        id: 'help-knowledge-checks-universal',
+        title: 'Universal Weekly Knowledge Check Matrix',
+        audience: 'education-team',
+        sourceFile: 'aurora_knowledge_check_universal.md',
+        markdown: [
+          `:::important`,
+          `Stack-agnostic Coordinator Design Blueprint applicable to any discipline (Java, .NET, Python, JS/TS, Go, Cloud/Data). Use these universal pillars as inspiration to craft your local cohort's KC Matrix.`,
+          `:::`,
+          ``,
+          stripLeadingHash(kcUniversal),
+        ].join('\n'),
+      },
+      SHARED_HT01,
+    ],
+  },
+  {
+    id: 'module-1-generic-project',
+    title: 'Generic Project Design & Blueprint',
+    description: 'Adaptable project design schema and Coordinator recommendations for designing local Aurora projects across any language or framework.',
+    children: [
+      {
+        id: 'project-generic-overview-and-stack',
+        title: 'Aurora Generic Project Overview & Technical Stack',
+        audience: 'education-team',
+        sourceFile: 'aurora_generic_project_blueprint.md',
+        markdown: stripLeadingHash(auroraGenericProjectMd),
+      },
+      {
+        id: 'project-skill-distributed-pattern',
+        title: 'Shared Learning Opportunities & Schema Pattern',
+        audience: 'all',
+        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+        markdown: joinSections(fgSections, ['6. Project Design & Skill-Distributed Backlog Pattern', '9. Educational Project Schema Design & General Backlog Breakdown']),
+      },
+      {
+        id: 'project-home-task-ht02',
+        title: 'Home Task: HT-02 Architecture & DB Design',
         isHomeTask: true,
         sourceFile: 'AURORA_HOME_TASKS.md',
         markdown: buildHomeTaskMarkdown(
           'HT-02',
-          'Verify your PostgreSQL foreign keys and composite indexes with EXPLAIN ANALYZE, and document your Redis Cache-Aside invalidation keys.'
+          'Prepare your repository structure, ERD diagram, initial migrations, and Docker Compose setup ahead of the Phase 01 Architecture Design Review.'
         ),
       },
-    ],
-  },
-  {
-    id: 'module-5-cloud',
-    title: 'Cloud & DevOps (AWS)',
-    description: 'Docker containers, CI/CD pipelines, deployment strategies, networking, and production AWS services from IAM and VPC to ECS, Lambda, S3, RDS, and Terraform.',
-    children: [
-      ...buildTechTopics('Cloud & DevOps (AWS).md', [
-        {
-          id: 'cloud-devops-foundations',
-          title: 'Cloud, Docker & CI/CD Foundations',
-          description: 'Cloud & DevOps glossary, Dev/Staging/Prod parity, multi-stage Dockerfiles, GitHub Actions CI/CD, Blue-Green/Canary deploys, scaling, and TLS/DNS.',
-          start: 0,
-          end: 8,
-        },
-        {
-          id: 'cloud-aws-services',
-          title: 'AWS Services & Infrastructure as Code',
-          description: 'AWS Regions/AZs, IAM least privilege, VPC & Security Groups, EC2, ECS/Fargate, Lambda, S3, CloudFront, RDS/DynamoDB, ElastiCache, SQS/SNS, CloudWatch, and Terraform/CDK.',
-          start: 8,
-          end: 23,
-        },
-      ]),
       {
-        id: 'cloud-home-task-ht04',
-        title: 'Home Task: HT-04 Cloud & CI/CD Pipeline',
+        id: 'project-home-task-ht03',
+        title: 'Home Task: HT-03 Core Dev, Auth/RBAC & Primitives',
         isHomeTask: true,
         sourceFile: 'AURORA_HOME_TASKS.md',
         markdown: buildHomeTaskMarkdown(
-          'HT-04',
-          'Use multi-stage Docker builds running as a non-root user, store all secrets in Secrets Manager / CI Secrets, and verify automated lint + test + deploy runs.'
+          'HT-03',
+          'Deliver vertical slices covering Authentication/RBAC, resource ownership checks, strict input validation, and at least one custom framework primitive.'
         ),
       },
     ],
   },
-  {
-    id: 'module-6-ai',
-    title: 'AI-Augmented Development',
-    description: 'Practical AI engineering: LLMs, prompt & context engineering, rules & skills, AI coding harnesses, spec-driven development, RAG, MCP agents, HITL, and AI security.',
-    children: [
-      ...buildTechTopics('AI-Augmented Development.md', [
-        {
-          id: 'ai-foundations-context',
-          title: 'LLM Fundamentals, Prompting & Context',
-          description: 'AI glossary, tokens/context window/temperature, prompt engineering, context engineering, project Rules, and reusable Agent Skills.',
-          start: 0,
-          end: 7,
-        },
-        {
-          id: 'ai-coding-workflows',
-          title: 'AI Coding Harnesses & Workflows',
-          description: 'Autocomplete vs. Chat vs. Agents, modern AI coding harnesses, Spec-Driven & TDD with AI, and reviewing AI code to catch hallucinations.',
-          start: 7,
-          end: 11,
-        },
-        {
-          id: 'ai-apps-agents-security',
-          title: 'AI Apps, RAG, Agents & Security',
-          description: 'Structured LLM outputs, Embeddings & RAG, Tool Use & MCP, ReAct/Multi-Agent architectures, Dark Factory, HITL, OWASP LLM Top 10, and Evals.',
-          start: 11,
-          end: 19,
-        },
-      ]),
-      {
-        id: 'ai-home-task-ht05',
-        title: 'Home Task: HT-05 Feature Delivery & AI',
-        isHomeTask: true,
-        sourceFile: 'AURORA_HOME_TASKS.md',
-        markdown: buildHomeTaskMarkdown(
-          'HT-05',
-          'Always enforce strict timeouts, schema validation, and graceful fallbacks on every LLM API call, and never trust unvalidated AI-generated code without tests.'
-        ),
-      },
-    ],
-  },
-  {
-    id: 'module-7-security',
-    title: 'Security (OWASP Top 10)',
-    description: 'End-to-end web application security covering Frontend trust boundaries, XSS/CSRF/CSP and Backend IDOR, cryptography, injection, rate limiting, and SSRF.',
-    children: [
-      ...buildTechTopics('Security Frontend (OWASP Top 10).md', [
-        {
-          id: 'sec-frontend-owasp',
-          title: 'Frontend Security (OWASP Top 10)',
-          description: 'Trust boundaries, Angular XSS sanitization, CSRF & SameSite cookies, HttpOnly vs. localStorage, CSP & clickjacking, bundle exposure, and open redirects.',
-          start: 0,
-          end: 12,
-        },
-      ]),
-      ...buildTechTopics('Security Backend (OWASP Top 10).md', [
-        {
-          id: 'sec-backend-owasp',
-          title: 'Backend Security (OWASP Top 10)',
-          description: 'A01 IDOR & RBAC, A02 hashing & TLS, A03 SQL/NoSQL injection, A04 rate limiting, A05 Helmet/CORS, A06 npm audit, A07 JWT, A08–A10 integrity, logging & SSRF.',
-          start: 0,
-          end: 13,
-        },
-      ]),
-      {
-        id: 'sec-home-task-ht06',
-        title: 'Home Task: HT-06 Security & Perf Audit',
-        isHomeTask: true,
-        sourceFile: 'AURORA_HOME_TASKS.md',
-        markdown: buildHomeTaskMarkdown(
-          'HT-06',
-          'Run npm audit, verify Helmet/CSP headers, test IDOR ownership checks across accounts, and capture before/after SQL EXPLAIN & Lighthouse metrics.'
-        ),
-      },
-    ],
-  },
-  {
-    id: 'module-8-graduation',
-    title: 'Release, UAT & Graduation',
-    description: 'Candidate pre-screening, graduation rubric, technical interview defense preparation, and final production launch.',
-    children: [
-      {
-        id: 'grad-rubric',
-        title: 'Pre-Screening & Graduation Rubric',
-        audience: 'education-team',
-        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']),
-      },
-      {
-        id: 'grad-interview-prep',
-        title: 'Interview Preparation Guide',
-        audience: 'education-team',
-        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors']),
-      },
-      {
-        id: 'grad-home-task-ht07',
-        title: 'Home Task: HT-07 UAT, Launch & Final Demo',
-        isHomeTask: true,
-        sourceFile: 'AURORA_HOME_TASKS.md',
-        markdown: buildHomeTaskMarkdown(
-          'HT-07',
-          'Prepare a 5-minute crisp live demo of your vertical slice, verify zero console/5xx errors in production, and be ready to explain your architectural trade-offs.'
-        ),
-      },
-    ],
-  },
+  makeDatabasesModule(),
+  makeCloudModule(),
+  makeAiModule(),
+  makeSecurityModule(),
+  makeGraduationModule(),
 ];
 
-// Flatten tree to build sidebar nodes, category index pages, doc pages, breadcrumbs, and prev/next order
-const pages = {};
-const orderedIds = [];
+function compileBook({ id, shortLabel, title, subtitle, badge, defaultPageId, studentFallbackPageId, modules }) {
+  const pages = {};
+  const orderedDocIds = [];
 
-function processNode(node, breadcrumbs) {
-  const isCategory = Array.isArray(node.children) && node.children.length > 0;
-  const currentTrail = [...breadcrumbs, { id: node.id, title: node.title }];
-  const audience = node.audience || 'all';
+  function processNode(node, breadcrumbs) {
+    const isCategory = Array.isArray(node.children) && node.children.length > 0;
+    const currentTrail = [...breadcrumbs, { id: node.id, title: node.title }];
+    const audience = node.audience || 'all';
 
-  if (isCategory) {
-    const childNavItems = node.children.map((child) => processNode(child, currentTrail));
-    const childIds = node.children.map((c) => c.id);
+    if (isCategory) {
+      const childNavItems = node.children.map((child) => processNode(child, currentTrail));
+      const childIds = node.children.map((c) => c.id);
 
-    pages[node.id] = {
-      id: node.id,
-      title: node.title,
-      description: node.description || `Explore all lessons in ${node.title}.`,
-      breadcrumbs: currentTrail,
-      badge: 'Version: AURORA',
-      audience,
-      isCategoryIndex: true,
-      isHomeTask: false,
-      childIds,
-      markdown: '',
-      toc: [],
-      prevId: null,
-      nextId: null,
-    };
+      pages[node.id] = {
+        id: node.id,
+        title: node.title,
+        description: node.description || `Explore all lessons in ${node.title}.`,
+        breadcrumbs: currentTrail,
+        badge,
+        audience,
+        isCategoryIndex: true,
+        isHomeTask: false,
+        childIds,
+        markdown: '',
+        toc: [],
+        prevId: null,
+        nextId: null,
+      };
 
-    return {
-      id: node.id,
-      title: node.title,
-      type: 'category',
-      audience,
-      children: childNavItems,
-    };
-  } else {
-    const description = extractSummary(node.markdown);
-    const toc = extractToc(node.markdown);
-    pages[node.id] = {
-      id: node.id,
-      title: node.title,
-      description,
-      breadcrumbs: currentTrail,
-      badge: 'Version: AURORA',
-      audience,
-      sourceFile: node.sourceFile || '',
-      isCategoryIndex: false,
-      isHomeTask: Boolean(node.isHomeTask),
-      childIds: [],
-      markdown: node.markdown,
-      toc,
-      prevId: null,
-      nextId: null,
-    };
-    orderedIds.push(node.id);
+      return {
+        id: node.id,
+        title: node.title,
+        type: 'category',
+        audience,
+        children: childNavItems,
+      };
+    } else {
+      const description = extractSummary(node.markdown);
+      const toc = extractToc(node.markdown);
+      pages[node.id] = {
+        id: node.id,
+        title: node.title,
+        description,
+        breadcrumbs: currentTrail,
+        badge,
+        audience,
+        sourceFile: node.sourceFile || '',
+        isCategoryIndex: false,
+        isHomeTask: Boolean(node.isHomeTask),
+        childIds: [],
+        markdown: node.markdown,
+        toc,
+        prevId: null,
+        nextId: null,
+      };
+      orderedDocIds.push(node.id);
 
-    return {
-      id: node.id,
-      title: node.title,
-      type: 'doc',
-      audience,
-      isHomeTask: Boolean(node.isHomeTask),
-    };
-  }
-}
-
-// Build sequential navigation order including category index pages right before their children (just like Docusaurus!)
-function collectSequentialOrder(nodes) {
-  const seq = [];
-  for (const n of nodes) {
-    seq.push(n.id);
-    if (n.children && n.children.length > 0) {
-      seq.push(...collectSequentialOrder(n.children));
+      return {
+        id: node.id,
+        title: node.title,
+        type: 'doc',
+        audience,
+        isHomeTask: Boolean(node.isHomeTask),
+      };
     }
   }
-  return seq;
+
+  function collectSequentialOrder(nodes) {
+    const seq = [];
+    for (const n of nodes) {
+      seq.push(n.id);
+      if (n.children && n.children.length > 0) {
+        seq.push(...collectSequentialOrder(n.children));
+      }
+    }
+    return seq;
+  }
+
+  const sidebar = modules.map((m) => processNode(m, []));
+  const seqOrder = collectSequentialOrder(sidebar);
+
+  for (let i = 0; i < seqOrder.length; i++) {
+    const pid = seqOrder[i];
+    pages[pid].prevId = i > 0 ? seqOrder[i - 1] : null;
+    pages[pid].nextId = i < seqOrder.length - 1 ? seqOrder[i + 1] : null;
+  }
+
+  const stats = {
+    moduleCount: modules.length,
+    totalPages: Object.keys(pages).length,
+    docPages: orderedDocIds.length,
+    homeTaskPages: orderedDocIds.filter((pid) => pages[pid].isHomeTask).length,
+  };
+
+  return {
+    id,
+    shortLabel,
+    title,
+    subtitle,
+    badge,
+    defaultPageId,
+    studentFallbackPageId,
+    stats,
+    sidebar,
+    pages,
+  };
 }
 
-const sidebar = MODULES.map((m) => processNode(m, []));
-const seqOrder = collectSequentialOrder(sidebar);
-
-for (let i = 0; i < seqOrder.length; i++) {
-  const id = seqOrder[i];
-  pages[id].prevId = i > 0 ? seqOrder[i - 1] : null;
-  pages[id].nextId = i < seqOrder.length - 1 ? seqOrder[i + 1] : null;
-}
-
-const stats = {
-  moduleCount: MODULES.length,
-  totalPages: Object.keys(pages).length,
-  docPages: orderedIds.length,
-  homeTaskPages: orderedIds.filter((id) => pages[id].isHomeTask).length,
+const books = {
+  'js-fullstack': compileBook({
+    id: 'js-fullstack',
+    shortLabel: 'JS Fullstack',
+    title: 'Aurora JS Fullstack E-Book',
+    subtitle: 'Angular, NestJS, PostgreSQL, Redis, AWS & Aurora Arena',
+    badge: 'Version: AURORA · JS FULLSTACK',
+    defaultPageId: 'help-roles-and-responsibilities',
+    studentFallbackPageId: 'help-communication-channels',
+    modules: JS_FULLSTACK_MODULES,
+  }),
+  universal: compileBook({
+    id: 'universal',
+    shortLabel: 'Universal Guide',
+    title: 'Aurora Universal E-Book',
+    subtitle: 'Stack-Agnostic Framework (Java, .NET, Python, JS, Go, Cloud)',
+    badge: 'Version: AURORA · UNIVERSAL',
+    defaultPageId: 'help-roles-and-responsibilities',
+    studentFallbackPageId: 'help-communication-channels',
+    modules: UNIVERSAL_MODULES,
+  }),
 };
 
 fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
 
 const fileContent = `/* eslint-disable */
 // AUTO-GENERATED by scripts/generate-ebook-data.mjs from Aurora markdown sources.
-// Do not edit manually — run \`node scripts/generate-ebook-data.mjs\` to regenerate.
+// Do not edit manually — run \`npm run generate:ebook\` to regenerate.
 
-import { EbookNavItem, EbookPage, EbookStats } from '../aurora-ebook.models';
+import { EbookCollection, EbookId } from '../aurora-ebook.models';
 
-export const EBOOK_STATS: EbookStats = ${JSON.stringify(stats, null, 2)};
+export const EBOOK_DEFAULT_BOOK_ID: EbookId = 'js-fullstack';
 
-export const EBOOK_DEFAULT_PAGE_ID = 'help-roles-and-responsibilities';
-
-export const EBOOK_SIDEBAR: EbookNavItem[] = ${JSON.stringify(sidebar, null, 2)};
-
-export const EBOOK_PAGES: Record<string, EbookPage> = ${JSON.stringify(pages)};
+export const EBOOK_COLLECTIONS: Record<EbookId, EbookCollection> = ${JSON.stringify(books)};
 `;
 
 fs.writeFileSync(OUTPUT_FILE, fileContent, 'utf8');
 console.log(`Generated ${OUTPUT_FILE}`);
-console.log(`Stats:`, stats);
+console.log('JS Fullstack stats:', books['js-fullstack'].stats);
+console.log('Universal stats:', books['universal'].stats);
