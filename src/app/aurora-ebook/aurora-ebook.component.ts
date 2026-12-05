@@ -36,11 +36,6 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
   @Input() initialPageId: string | null = null;
   @Output() routeChanged = new EventEmitter<{ bookId: EbookId; pageId: string }>();
 
-  readonly bookList: EbookCollection[] = [
-    EBOOK_COLLECTIONS['js-fullstack'],
-    EBOOK_COLLECTIONS['universal'],
-  ];
-
   readonly activeBookId = signal<EbookId>(EBOOK_DEFAULT_BOOK_ID);
   readonly activePageId = signal<string>(EBOOK_COLLECTIONS[EBOOK_DEFAULT_BOOK_ID].defaultPageId);
   readonly expandedNodes = signal<Record<string, boolean>>({
@@ -177,20 +172,6 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
         this.selectPage(nextPage, false);
       }
     }
-  }
-
-  selectBook(bookId: EbookId): void {
-    if (this.activeBookId() === bookId) return;
-    const book = EBOOK_COLLECTIONS[bookId];
-    if (!book) return;
-
-    this.activeBookId.set(bookId);
-    this.searchQuery.set('');
-
-    // Keep same page ID if it exists in the target book, otherwise open book's default page
-    const currentId = this.activePageId();
-    const targetPageId = book.pages[currentId] ? currentId : book.defaultPageId;
-    this.selectPage(targetPageId, true);
   }
 
   selectPage(pageId: string, emitChange = true): void {
