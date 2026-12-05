@@ -42,6 +42,7 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
   readonly expandedNodes = signal<Record<string, boolean>>({
     'module-0-help': true,
     'phase-1-intensive-workshops': true,
+    'module-1-project': true,
   });
   readonly mobileSidebarOpen = signal<boolean>(false);
   readonly activeTocId = signal<string>('');

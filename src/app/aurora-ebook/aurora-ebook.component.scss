@@ -95,18 +95,10 @@
   z-index: 20;
 }
 
-.eb-mobile-menu-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--eb-text-strong);
-  padding: 5px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--eb-border-strong);
-  background: var(--eb-surface);
-  flex-shrink: 0;
+@media (min-width: 1024px) {
+  .eb-mobile-bar {
+    display: none;
+  }
 }
 
 .eb-backdrop {

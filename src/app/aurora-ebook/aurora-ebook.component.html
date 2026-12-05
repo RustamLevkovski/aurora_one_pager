@@ -2,12 +2,6 @@
 
   <!-- Mobile Toolbar -->
   <div class="eb-mobile-bar lg:hidden">
-    <button type="button" (click)="toggleMobileSidebar()" class="eb-mobile-menu-btn">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-      <span>Modules</span>
-    </button>
     <span class="text-xs font-mono truncate opacity-75">{{ currentPage().title }}</span>
     <button type="button" (click)="toggleReaderTheme()" class="eb-theme-btn" [attr.aria-label]="'Toggle reader theme'">
       {{ readerTheme() === 'dark' ? '☀️' : '🌙' }}
