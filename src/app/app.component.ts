@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, computed, signal } from '@angular/core';
+import { AuroraEbookComponent } from './aurora-ebook/aurora-ebook.component';
 import {
   BACKLOG_EPICS,
   GENERAL_FEATURES,
@@ -20,14 +21,16 @@ import {
 
 type PlaybookTab = 'workshops' | 'reviews' | 'agile' | 'kc';
 type TrackMode = '8w' | '6w';
+type ActiveView = 'one-pager' | 'ebook';
 
 @Component({
   selector: 'app-root',
   standalone: true,
+  imports: [AuroraEbookComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AppComponent {
+export class AppComponent implements OnInit, OnDestroy {
   readonly pocLiveUrl = POC_LIVE_URL;
   readonly pocRepoUrl = POC_REPO_URL;
 
@@ -45,6 +48,9 @@ export class AppComponent {
   readonly scrumCeremonies = SCRUM_CEREMONIES;
   readonly storyPointsMap = STORY_POINTS_MAP;
   readonly backlogEpics = BACKLOG_EPICS;
+
+  readonly activeView = signal<ActiveView>('one-pager');
+  readonly ebookPageId = signal<string | null>(null);
 
   readonly activeQuoteIdx = signal(0);
   readonly trackMode = signal<TrackMode>('8w');
@@ -101,5 +107,97 @@ export class AppComponent {
   epicPoints(epicId: string): number {
     const epic = this.backlogEpics.find((e) => e.id === epicId);
     return epic ? epic.stories.reduce((sum, s) => sum + s.points, 0) : 0;
+  }
+
+  private readonly onRouteChange = (): void => {
+    this.syncViewFromLocation();
+  };
+
+  ngOnInit(): void {
+    this.syncViewFromLocation();
+    if (typeof window !== 'undefined') {
+      window.addEventListener('popstate', this.onRouteChange);
+      window.addEventListener('hashchange', this.onRouteChange);
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('popstate', this.onRouteChange);
+      window.removeEventListener('hashchange', this.onRouteChange);
+    }
+  }
+
+  openEbook(pageId?: string, event?: MouseEvent): void {
+    if (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return; // Allow native open-in-new-tab / context-click on <a href="/e-book">
+      }
+      event.preventDefault();
+    }
+    this.activeView.set('ebook');
+    if (pageId) {
+      this.ebookPageId.set(pageId);
+    }
+    const targetPath = pageId ? `/e-book/${pageId}` : '/e-book';
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  openOnePager(sectionId?: string, event?: MouseEvent): void {
+    if (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+      event.preventDefault();
+    }
+    this.activeView.set('one-pager');
+    if (typeof window !== 'undefined') {
+      const targetUrl = sectionId ? `/#${sectionId}` : '/';
+      window.history.pushState(null, '', targetUrl);
+      if (sectionId) {
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 0);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  }
+
+  onEbookPageChanged(pageId: string): void {
+    this.ebookPageId.set(pageId);
+    const targetPath = `/e-book/${pageId}`;
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.replaceState(null, '', targetPath);
+    }
+  }
+
+  private syncViewFromLocation(): void {
+    if (typeof window === 'undefined') return;
+    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    const hash = window.location.hash || '';
+
+    if (pathname === '/e-book' || pathname.startsWith('/e-book/')) {
+      this.activeView.set('ebook');
+      const rest = pathname.slice('/e-book'.length).replace(/^\//, '');
+      this.ebookPageId.set(rest || null);
+      return;
+    }
+
+    if (hash.startsWith('#/e-book') || hash.startsWith('#/ebook')) {
+      this.activeView.set('ebook');
+      const rest = hash.replace(/^#\/e-?book\/?/, '');
+      this.ebookPageId.set(rest || null);
+      const canonicalPath = rest ? `/e-book/${rest}` : '/e-book';
+      window.history.replaceState(null, '', canonicalPath);
+      return;
+    }
+
+    this.activeView.set('one-pager');
   }
 }

@@ -1,0 +1,297 @@
+<div class="eb-shell" [class.eb-theme-light]="readerTheme() === 'light'">
+
+  <!-- Mobile Toolbar -->
+  <div class="eb-mobile-bar lg:hidden">
+    <button type="button" (click)="toggleMobileSidebar()" class="eb-mobile-menu-btn">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <span>Modules ({{ stats.moduleCount }})</span>
+    </button>
+    <span class="text-xs font-mono truncate opacity-75">{{ currentPage().title }}</span>
+    <button type="button" (click)="toggleReaderTheme()" class="eb-theme-btn" [attr.aria-label]="'Toggle reader theme'">
+      {{ readerTheme() === 'dark' ? '☀️' : '🌙' }}
+    </button>
+  </div>
+
+  <!-- Mobile Drawer Backdrop -->
+  @if (mobileSidebarOpen()) {
+    <div class="eb-backdrop lg:hidden" (click)="toggleMobileSidebar()"></div>
+  }
+
+  <div class="eb-layout">
+
+    <!-- LEFT COLLAPSIBLE SIDEBAR (Docusaurus E-Book Structure) -->
+    <aside class="eb-sidebar" [class.is-open]="mobileSidebarOpen()">
+      <div class="eb-sidebar-top">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="eb-book-icon">📘</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold tracking-tight truncate eb-sidebar-brand">Aurora E-Book</div>
+              <div class="text-[11px] font-mono eb-muted">{{ stats.moduleCount }} modules · {{ stats.docPages }} lessons</div>
+            </div>
+          </div>
+          <button type="button"
+                  (click)="toggleReaderTheme()"
+                  title="Switch Light / Dark reader theme"
+                  class="eb-theme-btn hidden lg:inline-flex">
+            {{ readerTheme() === 'dark' ? '☀️ Light' : '🌙 Dark' }}
+          </button>
+        </div>
+
+        <!-- Search input -->
+        <div class="eb-search-wrap">
+          <svg class="eb-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="9" r="6" />
+            <path stroke-linecap="round" d="M13.5 13.5L17 17" />
+          </svg>
+          <input type="text"
+                 [value]="searchQuery()"
+                 (input)="onSearchInput($event)"
+                 placeholder="Filter lessons & tasks..."
+                 class="eb-search-input" />
+          @if (searchQuery()) {
+            <button type="button" (click)="clearSearch()" class="eb-search-clear" aria-label="Clear search">×</button>
+          }
+        </div>
+
+        <!-- Reading Progress -->
+        <div class="mt-2.5">
+          <div class="flex items-center justify-between text-[11px] font-mono eb-muted mb-1">
+            <span>Reading progress</span>
+            <span>{{ visitedDocCount() }}/{{ stats.docPages }} ({{ progressPercent() }}%)</span>
+          </div>
+          <div class="eb-progress-track">
+            <div class="eb-progress-fill" [style.width.%]="progressPercent()"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nested Module Navigation Tree -->
+      <nav class="eb-nav" aria-label="Aurora E-Book modules">
+        @if (filteredSidebar().length === 0) {
+          <div class="px-3 py-6 text-center text-xs eb-muted">
+            No lessons match "{{ searchQuery() }}".
+          </div>
+        }
+
+        <ul class="eb-nav-list">
+          @for (mod of filteredSidebar(); track mod.id) {
+            <li class="eb-nav-item">
+              <div class="eb-nav-row eb-level-0"
+                   [class.is-active]="activePageId() === mod.id"
+                   [class.is-ancestor]="isActiveOrAncestor(mod.id) && activePageId() !== mod.id">
+                <button type="button"
+                        (click)="selectPage(mod.id)"
+                        class="eb-nav-label">
+                  <span>{{ mod.title }}</span>
+                </button>
+                @if (mod.children?.length) {
+                  <button type="button"
+                          (click)="toggleCategory(mod.id, $event)"
+                          [attr.aria-expanded]="isExpanded(mod.id)"
+                          [attr.aria-label]="'Toggle ' + mod.title"
+                          class="eb-chevron-btn">
+                    <svg class="eb-chevron" [class.is-expanded]="isExpanded(mod.id)" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 5l5 5-5 5" />
+                    </svg>
+                  </button>
+                }
+              </div>
+
+              <!-- Level 1 children (Sub-categories or Docs) -->
+              @if (mod.children?.length && isExpanded(mod.id)) {
+                <ul class="eb-nav-sublist">
+                  @for (sub of mod.children; track sub.id) {
+                    <li class="eb-nav-item">
+                      @if (sub.type === 'category') {
+                        <div class="eb-nav-row eb-level-1"
+                             [class.is-active]="activePageId() === sub.id"
+                             [class.is-ancestor]="isActiveOrAncestor(sub.id) && activePageId() !== sub.id">
+                          <button type="button"
+                                  (click)="selectPage(sub.id)"
+                                  class="eb-nav-label">
+                            <span>{{ sub.title }}</span>
+                          </button>
+                          <button type="button"
+                                  (click)="toggleCategory(sub.id, $event)"
+                                  [attr.aria-expanded]="isExpanded(sub.id)"
+                                  [attr.aria-label]="'Toggle ' + sub.title"
+                                  class="eb-chevron-btn">
+                            <svg class="eb-chevron" [class.is-expanded]="isExpanded(sub.id)" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M7 5l5 5-5 5" />
+                            </svg>
+                          </button>
+                        </div>
+
+                        <!-- Level 2 leaf docs -->
+                        @if (sub.children?.length && isExpanded(sub.id)) {
+                          <ul class="eb-nav-sublist eb-sublist-deep">
+                            @for (leaf of sub.children; track leaf.id) {
+                              <li class="eb-nav-item">
+                                <button type="button"
+                                        (click)="selectPage(leaf.id)"
+                                        class="eb-nav-row eb-level-2 eb-nav-leaf"
+                                        [class.is-active]="activePageId() === leaf.id">
+                                  <span class="eb-leaf-text">
+                                    @if (leaf.isHomeTask) {
+                                      <span class="mr-1.5">📚</span>
+                                    }
+                                    {{ leaf.title }}
+                                  </span>
+                                  @if (isVisited(leaf.id)) {
+                                    <span class="eb-visited-dot" title="Visited"></span>
+                                  }
+                                </button>
+                              </li>
+                            }
+                          </ul>
+                        }
+                      } @else {
+                        <button type="button"
+                                (click)="selectPage(sub.id)"
+                                class="eb-nav-row eb-level-1 eb-nav-leaf"
+                                [class.is-active]="activePageId() === sub.id"
+                                [class.is-home-task]="sub.isHomeTask">
+                          <span class="eb-leaf-text">
+                            @if (sub.isHomeTask) {
+                              <span class="mr-1.5">📚</span>
+                            }
+                            {{ sub.title }}
+                          </span>
+                          @if (isVisited(sub.id)) {
+                            <span class="eb-visited-dot" title="Visited"></span>
+                          }
+                        </button>
+                      }
+                    </li>
+                  }
+                </ul>
+              }
+            </li>
+          }
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- CENTER MAIN ARTICLE COLUMN -->
+    <main class="eb-main">
+      <div class="eb-article-container">
+
+        <!-- Breadcrumbs (🏠 > Module > Category > Page) -->
+        <nav class="eb-breadcrumbs" aria-label="Breadcrumb">
+          <button type="button"
+                  (click)="selectPage('module-0-help')"
+                  class="eb-crumb-home"
+                  title="Aurora E-Book Home">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+          </button>
+          @for (crumb of currentPage().breadcrumbs; track crumb.id; let last = $last) {
+            <span class="eb-crumb-sep">›</span>
+            @if (last) {
+              <span class="eb-crumb-current">{{ crumb.title }}</span>
+            } @else {
+              <button type="button" (click)="selectPage(crumb.id)" class="eb-crumb-link">
+                {{ crumb.title }}
+              </button>
+            }
+          }
+        </nav>
+
+        <!-- Version & Meta Badges (Matching e-book screenshot) -->
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="eb-version-badge">{{ currentPage().badge }}</span>
+          @if (currentPage().isHomeTask) {
+            <span class="eb-task-badge">📚 Milestone Home Task</span>
+          }
+          @if (currentPage().sourceFile) {
+            <span class="eb-source-badge font-mono">{{ currentPage().sourceFile }}</span>
+          }
+        </div>
+
+        <!-- Page Title -->
+        <header class="mb-6">
+          <h1 class="eb-page-title">
+            @if (currentPage().isHomeTask) {
+              <span class="mr-2">📚</span>
+            }
+            {{ currentPage().title }}
+          </h1>
+          @if (currentPage().isCategoryIndex && currentPage().description) {
+            <p class="eb-category-desc">{{ currentPage().description }}</p>
+          }
+        </header>
+
+        <!-- CATEGORY INDEX VIEW (Docusaurus generated-index cards) -->
+        @if (currentPage().isCategoryIndex) {
+          <div class="eb-card-grid">
+            @for (child of childPages(); track child.id) {
+              <button type="button" (click)="selectPage(child.id)" class="eb-index-card">
+                <div class="eb-index-card-title">
+                  <span class="mr-2">{{ child.isCategoryIndex ? '🗂️' : (child.isHomeTask ? '📚' : '📄️') }}</span>
+                  <span>{{ child.title }}</span>
+                </div>
+                <p class="eb-index-card-desc">
+                  @if (child.isCategoryIndex) {
+                    {{ child.childIds.length }} items · {{ child.description }}
+                  } @else {
+                    {{ child.description }}
+                  }
+                </p>
+              </button>
+            }
+          </div>
+        } @else {
+          <!-- DOCUMENT MARKDOWN CONTENT -->
+          <article class="eb-prose" [innerHTML]="renderedHtml()"></article>
+        }
+
+        <!-- BOTTOM PAGINATION (Previous / Next) -->
+        <nav class="eb-pagination" aria-label="Docs pages navigation">
+          @if (prevPage(); as prev) {
+            <button type="button" (click)="selectPage(prev.id)" class="eb-page-btn eb-page-prev">
+              <span class="eb-page-btn-sub">Previous</span>
+              <span class="eb-page-btn-label">« {{ prev.title }}</span>
+            </button>
+          } @else {
+            <div></div>
+          }
+
+          @if (nextPage(); as next) {
+            <button type="button" (click)="selectPage(next.id)" class="eb-page-btn eb-page-next">
+              <span class="eb-page-btn-sub">Next</span>
+              <span class="eb-page-btn-label">{{ next.title }} »</span>
+            </button>
+          }
+        </nav>
+
+      </div>
+    </main>
+
+    <!-- RIGHT "ON THIS PAGE" TOC SIDEBAR -->
+    <aside class="eb-toc">
+      @if (currentPage().toc.length > 0) {
+        <div class="eb-toc-inner">
+          <div class="eb-toc-header">On this page</div>
+          <ul class="eb-toc-list">
+            @for (item of currentPage().toc; track item.id) {
+              <li>
+                <a [href]="'#' + item.id"
+                   (click)="scrollToHeading(item.id, $event)"
+                   class="eb-toc-link"
+                   [class.eb-toc-h3]="item.level === 3"
+                   [class.is-active]="activeTocId() === item.id">
+                  {{ item.text }}
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </aside>
+
+  </div>
+</div>

@@ -1,21 +1,35 @@
 <!-- AURORA SAAS HEADER -->
 <header class="band-stone rule-b sticky top-0 z-30">
   <div class="max-w-6xl mx-auto px-6 h-14 flex flex-wrap items-center justify-between gap-4">
-    <a href="#top" class="flex items-center gap-2.5 text-ink font-bold text-sm tracking-tight">
+    <a href="/" (click)="openOnePager(undefined, $event)" class="flex items-center gap-2.5 text-ink font-bold text-sm tracking-tight">
       <span class="w-8 h-8 rounded-md bg-[#20283B] border border-white/15 flex items-center justify-center shrink-0">
         <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M18 5L29 29H23.6L18 16.4L12.4 29H7L18 5Z" fill="#2CD3E1"/>
           <path d="M11 23C14 20.8 22 20.8 25 23" stroke="#8C7CF0" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
       </span>
-      <span>Aurora<span class="font-normal text-muted ml-1">Playbook</span></span>
+      <span>Aurora<span class="font-normal text-muted ml-1">{{ activeView() === 'ebook' ? 'E-Book' : 'Playbook' }}</span></span>
     </a>
-    <nav class="flex flex-wrap items-center gap-5 text-xs font-medium text-muted">
-      <a href="#nodes" class="hover:text-[#F4F7FC] transition-colors">Overview</a>
-      <a href="#included" class="hover:text-[#F4F7FC] transition-colors">5 Stages</a>
-      <a href="#audience" class="hover:text-[#F4F7FC] transition-colors">Team Roles</a>
-      <a href="#playbook" class="hover:text-[#F4F7FC] transition-colors">Playbook</a>
-      <a href="#aurora-project" class="text-ink font-semibold hover:text-[#2CD3E1] transition-colors">Aurora Project</a>
+    <nav class="flex flex-wrap items-center gap-4 text-xs font-medium text-muted">
+      @if (activeView() === 'one-pager') {
+        <a href="#nodes" class="hover:text-[#F4F7FC] transition-colors">Overview</a>
+        <a href="#included" class="hover:text-[#F4F7FC] transition-colors">5 Stages</a>
+        <a href="#audience" class="hover:text-[#F4F7FC] transition-colors">Team Roles</a>
+        <a href="#playbook" class="hover:text-[#F4F7FC] transition-colors">Playbook</a>
+        <a href="#aurora-project" class="text-ink font-semibold hover:text-[#2CD3E1] transition-colors">Aurora Project</a>
+      } @else {
+        <a href="/" (click)="openOnePager(undefined, $event)" class="hover:text-[#F4F7FC] transition-colors">
+          ← One-Pager Playbook
+        </a>
+      }
+      <a href="/e-book"
+         (click)="openEbook(undefined, $event)"
+         class="px-3 py-1.5 text-xs font-semibold rounded-md transition-colors inline-flex items-center gap-1.5"
+         [class.tab-pill-active]="activeView() === 'ebook'"
+         [class.tab-pill-idle]="activeView() !== 'ebook'">
+        <span>📘</span>
+        <span>E-Book</span>
+      </a>
       <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer"
          class="btn-fds-primary px-3.5 py-1.5 text-xs font-semibold">
         Live Demo ↗
@@ -23,6 +37,18 @@
     </nav>
   </div>
 </header>
+
+@if (activeView() === 'ebook') {
+  @defer (when activeView() === 'ebook') {
+    <app-aurora-ebook
+      [initialPageId]="ebookPageId()"
+      (pageChanged)="onEbookPageChanged($event)" />
+  } @placeholder {
+    <div class="max-w-4xl mx-auto px-6 py-16 text-center text-sm text-muted">
+      Loading Aurora E-Book...
+    </div>
+  }
+} @else {
 
 <!-- HERO SECTION -->
 <section id="top" class="band-main py-14 sm:py-20">
@@ -53,6 +79,11 @@
         <a href="#aurora-project"
            class="btn-fds-outline px-5 py-2.5 text-xs font-semibold inline-flex items-center gap-2">
           <span>Project Overview</span>
+        </a>
+        <a href="/e-book"
+           (click)="openEbook(undefined, $event)"
+           class="btn-fds-outline px-5 py-2.5 text-xs font-semibold inline-flex items-center gap-2 border-[#2CD3E1]/40 text-[#2CD3E1]">
+          <span>📘 Open E-Book</span>
         </a>
         <a [href]="pocRepoUrl" target="_blank" rel="noopener noreferrer"
            class="text-xs font-mono text-muted hover:text-[#2CD3E1] transition-colors ml-1">
@@ -941,6 +972,8 @@
   <div class="max-w-4xl mx-auto px-6 space-y-2">
     <div class="text-ink font-semibold">Aurora — Modern Developer Education Program · EPAM Systems</div>
     <div>
+      <a href="/e-book" (click)="openEbook(undefined, $event)" class="hover:text-[#2CD3E1]">E-Book</a>
+      <span class="mx-2">·</span>
       <a [href]="pocLiveUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#2CD3E1]">Live Demo ↗</a>
       <span class="mx-2">·</span>
       <a [href]="pocRepoUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#2CD3E1]">GitHub Code ↗</a>
@@ -949,3 +982,4 @@
     </div>
   </div>
 </footer>
+}
