@@ -54,149 +54,72 @@
             🧭 Education Team
           </button>
         </div>
-
-        <!-- Search input -->
-        <div class="eb-search-wrap">
-          <svg class="eb-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="9" cy="9" r="6" />
-            <path stroke-linecap="round" d="M13.5 13.5L17 17" />
-          </svg>
-          <input type="text"
-                 [value]="searchQuery()"
-                 (input)="onSearchInput($event)"
-                 placeholder="Filter lessons & tasks..."
-                 class="eb-search-input" />
-          @if (searchQuery()) {
-            <button type="button" (click)="clearSearch()" class="eb-search-clear" aria-label="Clear search">×</button>
-          }
-        </div>
-
-        <!-- Reading Progress + Reset Progress Button -->
-        <div class="mt-2.5">
-          <div class="flex items-center justify-between gap-2 text-[11px] font-mono eb-muted mb-1">
-            <span>Progress: {{ progressPercent() }}%</span>
-            <button type="button"
-                    (click)="resetProgress()"
-                    [disabled]="visitedDocCount() === 0"
-                    title="Reset reading progress"
-                    class="eb-reset-btn">
-              Reset Progress
-            </button>
-          </div>
-          <div class="eb-progress-track">
-            <div class="eb-progress-fill" [style.width.%]="progressPercent()"></div>
-          </div>
-        </div>
       </div>
 
-      <!-- Nested Module Navigation Tree -->
+      <!-- Recursive Nested Module Navigation Tree -->
       <nav class="eb-nav" aria-label="Aurora E-Book modules">
-        @if (filteredSidebar().length === 0) {
-          <div class="px-3 py-6 text-center text-xs eb-muted">
-            No lessons match "{{ searchQuery() }}".
-          </div>
-        }
+        <ng-container
+          [ngTemplateOutlet]="navTree"
+          [ngTemplateOutletContext]="{ items: visibleSidebar(), depth: 0 }">
+        </ng-container>
+      </nav>
 
-        <ul class="eb-nav-list">
-          @for (mod of filteredSidebar(); track mod.id) {
+      <ng-template #navTree let-items="items" let-depth="depth">
+        <ul [class]="depth === 0 ? 'eb-nav-list' : 'eb-nav-sublist'">
+          @for (item of items; track item.id) {
             <li class="eb-nav-item">
-              <div class="eb-nav-row eb-level-0"
-                   [class.is-active]="activePageId() === mod.id"
-                   [class.is-ancestor]="isActiveOrAncestor(mod.id) && activePageId() !== mod.id">
-                <button type="button"
-                        (click)="selectPage(mod.id)"
-                        class="eb-nav-label">
-                  <span>{{ mod.title }}</span>
-                </button>
-                @if (mod.children?.length) {
+              @if (item.type === 'category' && item.children?.length) {
+                <div class="eb-nav-row"
+                     [class.eb-level-0]="depth === 0"
+                     [class.eb-level-1]="depth === 1"
+                     [class.eb-level-2]="depth >= 2"
+                     [class.is-active]="activePageId() === item.id"
+                     [class.is-ancestor]="isActiveOrAncestor(item.id) && activePageId() !== item.id">
                   <button type="button"
-                          (click)="toggleCategory(mod.id, $event)"
-                          [attr.aria-expanded]="isExpanded(mod.id)"
-                          [attr.aria-label]="'Toggle ' + mod.title"
+                          (click)="selectPage(item.id)"
+                          class="eb-nav-label">
+                    <span>{{ item.title }}</span>
+                  </button>
+                  <button type="button"
+                          (click)="toggleCategory(item.id, $event)"
+                          [attr.aria-expanded]="isExpanded(item.id)"
+                          [attr.aria-label]="'Toggle ' + item.title"
                           class="eb-chevron-btn">
-                    <svg class="eb-chevron" [class.is-expanded]="isExpanded(mod.id)" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg class="eb-chevron" [class.is-expanded]="isExpanded(item.id)" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M7 5l5 5-5 5" />
                     </svg>
                   </button>
+                </div>
+
+                @if (isExpanded(item.id)) {
+                  <ng-container
+                    [ngTemplateOutlet]="navTree"
+                    [ngTemplateOutletContext]="{ items: item.children, depth: depth + 1 }">
+                  </ng-container>
                 }
-              </div>
-
-              <!-- Level 1 children (Sub-categories or Docs) -->
-              @if (mod.children?.length && isExpanded(mod.id)) {
-                <ul class="eb-nav-sublist">
-                  @for (sub of mod.children; track sub.id) {
-                    <li class="eb-nav-item">
-                      @if (sub.type === 'category') {
-                        <div class="eb-nav-row eb-level-1"
-                             [class.is-active]="activePageId() === sub.id"
-                             [class.is-ancestor]="isActiveOrAncestor(sub.id) && activePageId() !== sub.id">
-                          <button type="button"
-                                  (click)="selectPage(sub.id)"
-                                  class="eb-nav-label">
-                            <span>{{ sub.title }}</span>
-                          </button>
-                          <button type="button"
-                                  (click)="toggleCategory(sub.id, $event)"
-                                  [attr.aria-expanded]="isExpanded(sub.id)"
-                                  [attr.aria-label]="'Toggle ' + sub.title"
-                                  class="eb-chevron-btn">
-                            <svg class="eb-chevron" [class.is-expanded]="isExpanded(sub.id)" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M7 5l5 5-5 5" />
-                            </svg>
-                          </button>
-                        </div>
-
-                        <!-- Level 2 leaf docs -->
-                        @if (sub.children?.length && isExpanded(sub.id)) {
-                          <ul class="eb-nav-sublist eb-sublist-deep">
-                            @for (leaf of sub.children; track leaf.id) {
-                              <li class="eb-nav-item">
-                                <button type="button"
-                                        (click)="selectPage(leaf.id)"
-                                        class="eb-nav-row eb-level-2 eb-nav-leaf"
-                                        [class.is-active]="activePageId() === leaf.id">
-                                  <span class="eb-leaf-text">
-                                    @if (leaf.isHomeTask) {
-                                      <span class="mr-1.5">📚</span>
-                                    }
-                                    {{ leaf.title }}
-                                  </span>
-                                  @if (isVisited(leaf.id)) {
-                                    <span class="eb-visited-dot" title="Visited"></span>
-                                  }
-                                </button>
-                              </li>
-                            }
-                          </ul>
-                        }
-                      } @else {
-                        <button type="button"
-                                (click)="selectPage(sub.id)"
-                                class="eb-nav-row eb-level-1 eb-nav-leaf"
-                                [class.is-active]="activePageId() === sub.id"
-                                [class.is-home-task]="sub.isHomeTask">
-                          <span class="eb-leaf-text">
-                            @if (sub.isHomeTask) {
-                              <span class="mr-1.5">📚</span>
-                            }
-                            {{ sub.title }}
-                          </span>
-                          @if (sub.audience === 'education-team') {
-                            <span class="eb-edu-pill" title="Coordinator & Education Team only">Edu</span>
-                          }
-                          @if (isVisited(sub.id)) {
-                            <span class="eb-visited-dot" title="Visited"></span>
-                          }
-                        </button>
-                      }
-                    </li>
+              } @else {
+                <button type="button"
+                        (click)="selectPage(item.id)"
+                        class="eb-nav-row eb-nav-leaf"
+                        [class.eb-level-1]="depth <= 1"
+                        [class.eb-level-2]="depth >= 2"
+                        [class.is-active]="activePageId() === item.id"
+                        [class.is-home-task]="item.isHomeTask">
+                  <span class="eb-leaf-text">
+                    @if (item.isHomeTask) {
+                      <span class="mr-1.5">📚</span>
+                    }
+                    {{ item.title }}
+                  </span>
+                  @if (item.audience === 'education-team') {
+                    <span class="eb-edu-pill" title="Coordinator & Education Team only">Edu</span>
                   }
-                </ul>
+                </button>
               }
             </li>
           }
         </ul>
-      </nav>
+      </ng-template>
     </aside>
 
     <!-- CENTER MAIN ARTICLE COLUMN -->
@@ -269,7 +192,7 @@
           </div>
         } @else {
           <!-- DOCUMENT MARKDOWN CONTENT -->
-          <article class="eb-prose" [innerHTML]="renderedHtml()"></article>
+          <article class="eb-prose" [innerHTML]="renderedHtml()" (click)="onProseClick($event)"></article>
         }
 
         <!-- BOTTOM PAGINATION (Previous / Next) -->

@@ -509,8 +509,92 @@ function makeGraduationModule() {
   };
 }
 
+function buildTechFlatTopics(filename) {
+  const md = readMd(filename);
+  const topics = splitByHeading(md, 3);
+  const prefix = slugify(filename.replace(/\.md$/i, '')).slice(0, 18);
+  return topics.map((t, idx) => ({
+    id: `${prefix}-${idx + 1}-${slugify(t.title).slice(0, 38)}`,
+    title: t.title,
+    sourceFile: filename,
+    markdown: normalizeSubHeadings(t.body),
+  }));
+}
+
+function buildPhaseMaterialsPage(id, phaseTitle, intro, linksMarkdown) {
+  return {
+    id,
+    title: 'Materials',
+    audience: 'all',
+    markdown: [
+      `> **${phaseTitle} — Core Educational Materials**`,
+      ``,
+      intro,
+      ``,
+      linksMarkdown,
+      ``,
+      `:::tip`,
+      `All topic guides above are also browsable anytime under the **Educational Materials** section in the left sidebar.`,
+      `:::`,
+    ].join('\n'),
+  };
+}
+
+function buildPhaseAdditionalMaterialsPage(id, phaseTitle) {
+  return {
+    id,
+    title: 'Additional materials',
+    audience: 'all',
+    markdown: [
+      `> **${phaseTitle} — EPAM Learn Self-Paced Courses**`,
+      ``,
+      `:::note`,
+      `Curated links to **EPAM Learn** self-paced courses and supplementary deep-dive modules for **${phaseTitle}** will be added here by the Program Coordinator.`,
+      `:::`,
+      ``,
+      `## Planned Self-Paced Courses`,
+      ``,
+      `- *EPAM Learn course links will be provided later.*`,
+    ].join('\n'),
+  };
+}
+
+function buildAuroraArenaPhaseHomeTask(id, title, phaseScopeIntro, htPrefixes, extraTip) {
+  const blocks = htPrefixes
+    .map((p) => {
+      const s = findSection(htSections, p);
+      return s ? `## ${s.title}\n\n${normalizeSubHeadings(s.body.replace(/^### /gm, '### '))}` : '';
+    })
+    .filter(Boolean)
+    .join('\n\n---\n\n');
+
+  return {
+    id,
+    title,
+    isHomeTask: true,
+    audience: 'all',
+    sourceFile: 'AURORA_HOME_TASKS.md',
+    markdown: [
+      `> **Aurora Arena Milestone Deliverable** — What the team develops and delivers for this phase.`,
+      ``,
+      `:::caution`,
+      `Review all milestone deliverables and Definition of Done criteria before your Phase Gate Review.`,
+      `:::`,
+      ``,
+      phaseScopeIntro,
+      ``,
+      `---`,
+      ``,
+      blocks,
+      extraTip ? `\n:::tip\n${extraTip}\n:::` : '',
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  };
+}
+
 // ============================================================
-// BOOK 1: JS FULLSTACK SPECIFIC GUIDE (Angular, NestJS, Aurora Arena)
+// BOOK 1: JS FULLSTACK SPECIFIC GUIDE (Phases I-V + Educational Materials)
 // ============================================================
 const JS_FULLSTACK_MODULES = [
   {
@@ -537,7 +621,6 @@ const JS_FULLSTACK_MODULES = [
           stripLeadingHash(kcTemplate),
         ].join('\n'),
       },
-      SHARED_HT01,
     ],
   },
   {
@@ -573,110 +656,383 @@ const JS_FULLSTACK_MODULES = [
         sourceFile: 'aurora_ui_schema.md',
         markdown: stripLeadingHash(auroraUiSchemaMd),
       },
+    ],
+  },
+  {
+    id: 'phase-1-intensive-workshops',
+    title: 'I. Intensive Workshops',
+    description: 'Week 1 helicopter-level intensive workshops covering SDLC/Scrum, JS/TS Core, Angular, NestJS, Databases, AWS, AI-Native Dev, and Security fundamentals.',
+    children: [
+      buildPhaseMaterialsPage(
+        'phase-1-materials',
+        'I. Intensive Workshops',
+        'Use the topic guides below to build your full-stack mental model during Week 1:',
+        [
+          `## Core Topic Guides`,
+          `- [Frontend (Angular) — Getting Started & Components](#fe-getting-started)`,
+          `- [Backend (NestJS) — Node.js Core & REST APIs](#be-nodejs-core)`,
+          `- [Databases — SQL & PostgreSQL](#db-sql-postgresql)`,
+          `- [Databases — NoSQL, MongoDB & Redis](#db-nosql-redis)`,
+          `- [Cloud & DevOps — Cloud, Docker & CI/CD Foundations](#cloud-devops-foundations)`,
+          `- [AI-Augmented Development — LLM Fundamentals, Prompting & Context](#ai-foundations-context)`,
+          `- [Security — Frontend OWASP Top 10](#sec-frontend-owasp)`,
+          `- [Security — Backend OWASP Top 10](#sec-backend-owasp)`,
+        ].join('\n')
+      ),
+      buildPhaseAdditionalMaterialsPage('phase-1-additional-materials', 'I. Intensive Workshops'),
+      buildAuroraArenaPhaseHomeTask(
+        'phase-1-home-task',
+        'Home Task',
+        [
+          `## Aurora Arena Milestone Scope (Week 1)`,
+          `During **I. Intensive Workshops**, the team aligns on engineering standards, completes local workstation setup (Node.js LTS, Git, Docker, Angular CLI, NestJS CLI, and approved AI tooling), reviews the **Aurora Arena** architecture and UI schema, and prepares for Sprint 1 Wave 1 execution.`,
+        ].join('\n'),
+        ['HT-01'],
+        'Verify your local Git SSH/HTTPS access, Docker Desktop, and approved AI tooling before Phase II Kickoff.'
+      ),
+    ],
+  },
+  {
+    id: 'phase-2-foundation-setup',
+    title: 'II. Foundation & Setup',
+    description: 'Phase 01 delivery: shared repository, Angular & NestJS skeletons, PostgreSQL ERD & migrations, local Docker Compose, and AI tooling onboarding.',
+    children: [
+      buildPhaseMaterialsPage(
+        'phase-2-materials',
+        'II. Foundation & Setup',
+        'Study these architecture, framework foundation, and database design guides as you build the Aurora Arena skeleton:',
+        [
+          `## Frontend & Backend Foundations`,
+          `- [Frontend (Angular) — Getting Started & Components](#fe-getting-started)`,
+          `- [Frontend (Angular) — Directives, Pipes, Modules & Routing](#fe-directives-routing)`,
+          `- [Backend (NestJS) — NestJS Architecture & Request Pipeline](#be-nestjs-pipeline)`,
+          ``,
+          `## Database & Environment Setup`,
+          `- [Databases — SQL & PostgreSQL (Schemas, Relationships & Migrations)](#db-sql-postgresql)`,
+          `- [Cloud & DevOps — Cloud, Docker & CI/CD Foundations](#cloud-devops-foundations)`,
+          `- [AI-Augmented Development — AI Coding Harnesses & Workflows](#ai-coding-workflows)`,
+        ].join('\n')
+      ),
+      buildPhaseAdditionalMaterialsPage('phase-2-additional-materials', 'II. Foundation & Setup'),
+      buildAuroraArenaPhaseHomeTask(
+        'phase-2-home-task',
+        'Home Task',
+        [
+          `## Aurora Arena Milestone Scope (Phase 01 — Architecture Design Review)`,
+          `The team establishes the complete technical foundation of **Aurora Arena**:`,
+          `- **Repository & Tooling:** Monorepo/repo layout, ESLint/Prettier, Conventional Commits, branch protection, and \`docker-compose.yml\` (PostgreSQL + Redis).`,
+          `- **Frontend Skeleton:** Angular 19+ standalone app shell, lazy-loaded route map (\`/auth\`, \`/dashboard\`, \`/questions\`, \`/practice/*\`, \`/blitz\`, \`/mentor\`, \`/admin\`), and core layout components.`,
+          `- **Backend Skeleton:** NestJS modular structure, \`ConfigModule\`, global \`ValidationPipe\`, structured logging, and \`/health\` endpoint.`,
+          `- **Database Design:** PostgreSQL ERD, versioned TypeORM/Prisma migrations for Users, Cohorts, Questions, Quiz Attempts, and seed scripts.`,
+          `- **AI Onboarding:** Repository indexed in approved AI tooling with project rules and PR review workflow.`,
+        ].join('\n'),
+        ['HT-02'],
+        'Bring your live local Docker Compose stack, ERD diagram, and migration history to the Phase 01 Architecture Design Review.'
+      ),
+    ],
+  },
+  {
+    id: 'phase-3-core-dev-clouds',
+    title: 'III. Core dev & clouds',
+    description: 'Phases 02–03 delivery: Auth/RBAC, core Aurora Arena features, custom Angular/NestJS primitives, AWS infrastructure, CI/CD pipelines, and AI augmentation.',
+    children: [
+      buildPhaseMaterialsPage(
+        'phase-3-materials',
+        'III. Core dev & clouds',
+        'Reference these deep-dive guides while implementing core full-stack features, cloud infrastructure, and AI workflows:',
+        [
+          `## Full-Stack Core Development`,
+          `- [Frontend (Angular) — Signals, Forms & RxJS](#fe-signals-rxjs-forms)`,
+          `- [Frontend (Angular) — Architecture, State & Performance](#fe-architecture-perf)`,
+          `- [Backend (NestJS) — DI, Security, Data & Performance](#be-production-patterns)`,
+          `- [Databases — NoSQL, MongoDB & Redis (Cache-Aside & Pub/Sub)](#db-nosql-redis)`,
+          ``,
+          `## Cloud, CI/CD & AI Augmentation`,
+          `- [Cloud & DevOps — AWS Services & Infrastructure as Code](#cloud-aws-services)`,
+          `- [AI-Augmented Development — AI Apps, RAG, Agents & Security](#ai-apps-agents-security)`,
+        ].join('\n')
+      ),
+      buildPhaseAdditionalMaterialsPage('phase-3-additional-materials', 'III. Core dev & clouds'),
+      buildAuroraArenaPhaseHomeTask(
+        'phase-3-home-task',
+        'Home Task',
+        [
+          `## Aurora Arena Milestone Scope (Phases 02 & 03 — Core Dev, Cloud & AI)`,
+          `Under the **Shared Learning Opportunities** backlog model, the team delivers the core vertical slices of **Aurora Arena** and deploys them to AWS:`,
+          `- **Auth & RBAC:** JWT Access + rotating \`HttpOnly\` Refresh Tokens, Google OAuth, role guards (\`CANDIDATE\`, \`MENTOR\`, \`ADMIN\`), and service-level IDOR ownership checks.`,
+          `- **Core Features & Primitives:** Question Bank CRUD, Flashcards, Timed Quiz Engine (ACID PG transaction grading), custom Angular directives/pipes, and NestJS interceptors/guards.`,
+          `- **Cloud & CI/CD:** Multi-stage non-root Dockerfiles, AWS provisioning (CloudFront + S3, ALB + ECS Fargate, RDS, ElastiCache, Secrets Manager, Lambda), and automated CI/CD pipeline.`,
+          `- **AI Augmentation & Real-Time:** *The Pressure Room* (grounded RAG + \`POST\` SSE streaming + fallback guardrails), *Live Blitz Quiz*, Redis Cache-Aside invalidation, and *X-Ray* telemetry drawer.`,
+        ].join('\n'),
+        ['HT-03', 'HT-04', 'HT-05'],
+        'Ensure every PR passes automated CI checks and deploys cleanly to the live staging environment before Gate 2 & Gate 3 reviews.'
+      ),
+    ],
+  },
+  {
+    id: 'phase-4-audit-optimization',
+    title: 'IV. Audit & optimization',
+    description: 'Phase 04 delivery: OWASP Top 10 & OWASP LLM security hardening, SQL EXPLAIN & Redis profiling, Angular bundle/Lighthouse optimization, and load testing.',
+    children: [
+      buildPhaseMaterialsPage(
+        'phase-4-materials',
+        'IV. Audit & optimization',
+        'Use these security and performance checklists to harden and benchmark Aurora Arena:',
+        [
+          `## Security (OWASP Top 10 & LLM Security)`,
+          `- [Security — Frontend Security (OWASP Top 10)](#sec-frontend-owasp)`,
+          `- [Security — Backend Security (OWASP Top 10)](#sec-backend-owasp)`,
+          `- [AI-Augmented Development — AI Apps, RAG, Agents & Security](#ai-apps-agents-security)`,
+          ``,
+          `## Performance & Profiling`,
+          `- [Frontend (Angular) — Architecture, State & Performance](#fe-architecture-perf)`,
+          `- [Backend (NestJS) — DI, Security, Data & Performance](#be-production-patterns)`,
+          `- [Databases — SQL & PostgreSQL (Indexes & EXPLAIN ANALYZE)](#db-sql-postgresql)`,
+        ].join('\n')
+      ),
+      buildPhaseAdditionalMaterialsPage('phase-4-additional-materials', 'IV. Audit & optimization'),
+      buildAuroraArenaPhaseHomeTask(
+        'phase-4-home-task',
+        'Home Task',
+        [
+          `## Aurora Arena Milestone Scope (Phase 04 — Security & Performance Audit)`,
+          `The team hardens **Aurora Arena** against production attacks and captures measurable before/after performance improvements:`,
+          `- **OWASP Top 10 Hardening:** Verify Helmet CSP/HSTS headers, strict CORS, CSRF Double-Submit cookies, Redis brute-force rate limiting on \`/auth/login\`, IDOR negative tests, and clean \`npm audit\`.`,
+          `- **Database & Cache Tuning:** Profile slow queries with \`EXPLAIN ANALYZE\`, add composite/GIN indexes to eliminate sequential scans, and verify Redis cache hit ratio.`,
+          `- **Frontend & Load Testing:** Optimize Angular bundle size (\`@defer\`, \`OnPush\`, \`NgOptimizedImage\`) to hit Lighthouse \`>90\`, and run \`k6\` load tests recording p95 latency.`,
+          `- **AI-Assisted Audit:** Run an AI security/code review pass and remediate all high/critical findings.`,
+        ].join('\n'),
+        ['HT-06'],
+        'Save your before/after SQL EXPLAIN plans, Lighthouse scores, and k6 p95 latency metrics—they make outstanding STAR interview stories.'
+      ),
+    ],
+  },
+  {
+    id: 'phase-5-uat-launch',
+    title: 'V. UAT & Launch',
+    description: 'Phase 05 delivery: automated unit/integration/E2E test coverage, Product Owner UAT sign-off, zero-downtime production launch, and Final Demo Day.',
+    children: [
+      buildPhaseMaterialsPage(
+        'phase-5-materials',
+        'V. UAT & Launch',
+        'Review these testing, deployment, and observability guides ahead of UAT and Final Demo Day:',
+        [
+          `## Testing & Quality Assurance`,
+          `- [Frontend (Angular) — Architecture, State & Performance (Unit Testing)](#fe-architecture-perf)`,
+          `- [Backend (NestJS) — DI, Security, Data & Performance (Unit & E2E Testing)](#be-production-patterns)`,
+          ``,
+          `## Production Release & Observability`,
+          `- [Cloud & DevOps — Cloud, Docker & CI/CD Foundations (Deployment Strategies)](#cloud-devops-foundations)`,
+          `- [Cloud & DevOps — AWS Services & Infrastructure as Code (CloudWatch)](#cloud-aws-services)`,
+        ].join('\n')
+      ),
+      buildPhaseAdditionalMaterialsPage('phase-5-additional-materials', 'V. UAT & Launch'),
+      buildAuroraArenaPhaseHomeTask(
+        'phase-5-home-task',
+        'Home Task',
+        [
+          `## Aurora Arena Milestone Scope (Phase 05 — UAT, Launch & Final Demo)`,
+          `The team validates end-to-end production quality and ships **Aurora Arena** for Final Demo Day:`,
+          `- **Automated Quality Gates:** Complete unit, integration, and E2E happy-path tests with a green CI/CD pipeline.`,
+          `- **PO UAT & Bug Fixing:** Resolve all P0/P1 defects logged during Product Owner UAT and verify zero console/5xx errors in production logs.`,
+          `- **Production Launch & Release Tag:** Ship zero-downtime release to production with verified \`/health\` probes and monitoring alerts.`,
+          `- **Final Demo & Technical Defense:** Run live **Aurora Arena** demo (including *Live Blitz Quiz* with stakeholders) and defend your full-stack architectural decisions.`,
+        ].join('\n'),
+        ['HT-07'],
+        'Rehearse your 5-minute vertical-slice demo on the live production URL—never on localhost.'
+      ),
+    ],
+  },
+  {
+    id: 'module-educational-materials',
+    title: 'Educational Materials',
+    description: 'Complete self-contained JS Fullstack technical reference library: Frontend (Angular), Backend (NestJS), Databases (SQL & NoSQL), Cloud & DevOps (AWS), AI-Augmented Development, and Security (OWASP Top 10).',
+    children: [
       {
-        id: 'project-home-task-ht02',
-        title: 'Home Task: HT-02 Architecture & DB Design',
-        isHomeTask: true,
-        sourceFile: 'AURORA_HOME_TASKS.md',
-        markdown: buildHomeTaskMarkdown(
-          'HT-02',
-          'Prepare your repository structure, ERD diagram, initial migrations, and Docker Compose setup ahead of the Phase 01 Architecture Design Review.'
-        ),
+        id: 'edu-frontend-angular',
+        title: 'Frontend (Angular)',
+        description: 'Complete Angular 19+ curriculum: components, templates, signals, RxJS, forms, DI, state management, testing, and performance.',
+        children: buildTechTopics('Frontend (Angular).md', [
+          {
+            id: 'fe-getting-started',
+            title: 'Getting Started & Components',
+            description: 'Angular glossary, framework overview, standalone components, smart vs. dumb architecture, templates, control flow, events, and lifecycle hooks.',
+            start: 0,
+            end: 8,
+          },
+          {
+            id: 'fe-directives-routing',
+            title: 'Directives, Pipes, Modules & Routing',
+            description: 'Attribute/structural directives, NgOptimizedImage, pure vs. impure pipes, AsyncPipe, NgModule legacy context, routing guards, and services.',
+            start: 8,
+            end: 15,
+          },
+          {
+            id: 'fe-signals-rxjs-forms',
+            title: 'Signals, Forms & RxJS',
+            description: 'Fine-grained reactivity with Signals & linkedSignal, Reactive/Signal forms, RxJS streams, operators, Subjects, and HttpClient.',
+            start: 15,
+            end: 23,
+          },
+          {
+            id: 'fe-architecture-perf',
+            title: 'Architecture, State & Performance',
+            description: 'DI internals, OnPush & Zoneless change detection, NgRx & SignalStore, SOLID/GoF patterns, TestBed unit testing, Ivy, and optimization.',
+            start: 23,
+            end: 33,
+          },
+        ]),
+      },
+      {
+        id: 'edu-backend-nestjs',
+        title: 'Backend (NestJS)',
+        description: 'Node.js runtime fundamentals, REST API design, NestJS modular architecture, request lifecycle, DI, auth, TypeORM/Prisma, testing, and performance.',
+        children: buildTechTopics('Backend (NestJS).md', [
+          {
+            id: 'be-nodejs-core',
+            title: 'Node.js Core & REST APIs',
+            description: 'V8 runtime, Event Loop & non-blocking I/O, CommonJS vs. ESM, Streams & Buffers, and RESTful HTTP conventions.',
+            start: 0,
+            end: 6,
+          },
+          {
+            id: 'be-nestjs-pipeline',
+            title: 'NestJS Architecture & Request Pipeline',
+            description: 'Modules, Controllers, Providers, DTO validation, Pipes, Middleware, Guards, Interceptors, Exception Filters, and the full request lifecycle.',
+            start: 6,
+            end: 17,
+          },
+          {
+            id: 'be-production-patterns',
+            title: 'DI, Security, Data & Performance',
+            description: 'IoC container scopes, lifecycle hooks, ConfigModule, JWT/CORS/Rate Limiting, Repository pattern, SOLID/GoF, Supertest, and optimization.',
+            start: 17,
+            end: 26,
+          },
+        ]),
+      },
+      {
+        id: 'edu-databases',
+        title: 'Databases (SQL & NoSQL)',
+        description: 'Relational modeling & PostgreSQL optimization alongside NoSQL document stores, Redis caching, replication, sharding, and polyglot persistence.',
+        children: [
+          ...buildTechTopics('Databases (SQL & PostgreSQL).md', [
+            {
+              id: 'db-sql-postgresql',
+              title: 'SQL & PostgreSQL',
+              description: 'Relational schemas, CRUD, relationships, JOINs, aggregations, normalization, B-Tree/GIN indexes, EXPLAIN ANALYZE, ACID transactions, and pooling.',
+              start: 0,
+              end: 14,
+            },
+          ]),
+          ...buildTechTopics('Databases (NoSQL).md', [
+            {
+              id: 'db-nosql-redis',
+              title: 'NoSQL, MongoDB & Redis',
+              description: 'The 4 NoSQL paradigms, Document modeling (embedding vs. referencing), Redis Cache-Aside, TTL indexes, aggregation pipelines, sharding, and CAP theorem.',
+              start: 0,
+              end: 12,
+            },
+          ]),
+        ],
+      },
+      {
+        id: 'edu-cloud-devops',
+        title: 'Cloud & DevOps (AWS)',
+        description: 'Docker containers, CI/CD pipelines, deployment strategies, networking, and production AWS services from IAM and VPC to ECS, Lambda, S3, RDS, and Terraform.',
+        children: buildTechTopics('Cloud & DevOps (AWS).md', [
+          {
+            id: 'cloud-devops-foundations',
+            title: 'Cloud, Docker & CI/CD Foundations',
+            description: 'Cloud & DevOps glossary, Dev/Staging/Prod parity, multi-stage Dockerfiles, CI/CD pipelines, Blue-Green/Canary deploys, scaling, and TLS/DNS.',
+            start: 0,
+            end: 8,
+          },
+          {
+            id: 'cloud-aws-services',
+            title: 'AWS Services & Infrastructure as Code',
+            description: 'AWS Regions/AZs, IAM least privilege, VPC & Security Groups, EC2, ECS/Fargate, Lambda, S3, CloudFront, RDS/DynamoDB, ElastiCache, SQS/SNS, CloudWatch, and Terraform/CDK.',
+            start: 8,
+            end: 23,
+          },
+        ]),
+      },
+      {
+        id: 'edu-ai-augmented',
+        title: 'AI-Augmented Development',
+        description: 'Practical AI engineering: LLMs, prompt & context engineering, rules & skills, AI coding harnesses, spec-driven development, RAG, MCP agents, HITL, and AI security.',
+        children: buildTechTopics('AI-Augmented Development.md', [
+          {
+            id: 'ai-foundations-context',
+            title: 'LLM Fundamentals, Prompting & Context',
+            description: 'AI glossary, tokens/context window/temperature, prompt engineering, context engineering, project Rules, and reusable Agent Skills.',
+            start: 0,
+            end: 7,
+          },
+          {
+            id: 'ai-coding-workflows',
+            title: 'AI Coding Harnesses & Workflows',
+            description: 'Autocomplete vs. Chat vs. Agents, modern AI coding harnesses, Spec-Driven & TDD with AI, and reviewing AI code to catch hallucinations.',
+            start: 7,
+            end: 11,
+          },
+          {
+            id: 'ai-apps-agents-security',
+            title: 'AI Apps, RAG, Agents & Security',
+            description: 'Structured LLM outputs, Embeddings & RAG, Tool Use & MCP, ReAct/Multi-Agent architectures, Dark Factory, HITL, OWASP LLM Top 10, and Evals.',
+            start: 11,
+            end: 19,
+          },
+        ]),
+      },
+      {
+        id: 'edu-security-owasp',
+        title: 'Security (OWASP Top 10)',
+        description: 'End-to-end web application security covering Frontend trust boundaries, XSS/CSRF/CSP and Backend IDOR, cryptography, injection, rate limiting, and SSRF.',
+        children: [
+          ...buildTechTopics('Security Frontend (OWASP Top 10).md', [
+            {
+              id: 'sec-frontend-owasp',
+              title: 'Frontend Security (OWASP Top 10)',
+              description: 'Trust boundaries, XSS sanitization, CSRF & SameSite cookies, HttpOnly vs. localStorage, CSP & clickjacking, bundle exposure, and open redirects.',
+              start: 0,
+              end: 12,
+            },
+          ]),
+          ...buildTechTopics('Security Backend (OWASP Top 10).md', [
+            {
+              id: 'sec-backend-owasp',
+              title: 'Backend Security (OWASP Top 10)',
+              description: 'A01 IDOR & RBAC, A02 hashing & TLS, A03 SQL/NoSQL injection, A04 rate limiting, A05 Helmet/CORS, A06 dependency audit, A07 JWT, A08–A10 integrity, logging & SSRF.',
+              start: 0,
+              end: 13,
+            },
+          ]),
+        ],
       },
     ],
   },
   {
-    id: 'module-2-frontend',
-    title: 'Frontend (Angular)',
-    description: 'Complete Angular 19+ curriculum: components, templates, signals, RxJS, forms, DI, state management, testing, and performance.',
+    id: 'module-8-graduation',
+    title: 'Release, UAT & Graduation',
+    description: 'Candidate pre-screening, graduation rubric, and mentor interview preparation guide.',
     children: [
-      ...buildTechTopics('Frontend (Angular).md', [
-        {
-          id: 'fe-getting-started',
-          title: 'Getting Started & Components',
-          description: 'Angular glossary, framework overview, standalone components, smart vs. dumb architecture, templates, control flow, events, and lifecycle hooks.',
-          start: 0,
-          end: 8,
-        },
-        {
-          id: 'fe-directives-routing',
-          title: 'Directives, Pipes, Modules & Routing',
-          description: 'Attribute/structural directives, NgOptimizedImage, pure vs. impure pipes, AsyncPipe, NgModule legacy context, routing guards, and services.',
-          start: 8,
-          end: 15,
-        },
-        {
-          id: 'fe-signals-rxjs-forms',
-          title: 'Signals, Forms & RxJS',
-          description: 'Fine-grained reactivity with Signals & linkedSignal, Reactive/Signal forms, RxJS streams, operators, Subjects, and HttpClient.',
-          start: 15,
-          end: 23,
-        },
-        {
-          id: 'fe-architecture-perf',
-          title: 'Architecture, State & Performance',
-          description: 'DI internals, OnPush & Zoneless change detection, NgRx & SignalStore, SOLID/GoF patterns, TestBed unit testing, Ivy, and optimization.',
-          start: 23,
-          end: 33,
-        },
-      ]),
       {
-        id: 'fe-home-task-ht03',
-        title: 'Home Task: HT-03 Core Dev & Primitives',
-        isHomeTask: true,
-        sourceFile: 'AURORA_HOME_TASKS.md',
-        markdown: buildHomeTaskMarkdown(
-          'HT-03',
-          'Ensure every Angular component uses standalone syntax, OnPush change detection, typed Signals/RxJS streams, and at least one custom directive or pipe.'
-        ),
+        id: 'grad-rubric',
+        title: 'Pre-Screening & Graduation Rubric',
+        audience: 'education-team',
+        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+        markdown: joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']),
+      },
+      {
+        id: 'grad-interview-prep',
+        title: 'Interview Preparation Guide',
+        audience: 'education-team',
+        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+        markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors']),
       },
     ],
   },
-  {
-    id: 'module-3-backend',
-    title: 'Backend (NestJS)',
-    description: 'Node.js runtime fundamentals, REST API design, NestJS modular architecture, request lifecycle, DI, auth, TypeORM/Prisma, testing, and performance.',
-    children: [
-      ...buildTechTopics('Backend (NestJS).md', [
-        {
-          id: 'be-nodejs-core',
-          title: 'Node.js Core & REST APIs',
-          description: 'V8 runtime, Event Loop & non-blocking I/O, CommonJS vs. ESM, Streams & Buffers, and RESTful HTTP conventions.',
-          start: 0,
-          end: 6,
-        },
-        {
-          id: 'be-nestjs-pipeline',
-          title: 'NestJS Architecture & Request Pipeline',
-          description: 'Modules, Controllers, Providers, DTO validation, Pipes, Middleware, Guards, Interceptors, Exception Filters, and the full request lifecycle.',
-          start: 6,
-          end: 17,
-        },
-        {
-          id: 'be-production-patterns',
-          title: 'DI, Security, Data & Performance',
-          description: 'IoC container scopes, lifecycle hooks, ConfigModule, JWT/CORS/Rate Limiting, Repository pattern, SOLID/GoF, Supertest, and optimization.',
-          start: 17,
-          end: 26,
-        },
-      ]),
-      {
-        id: 'be-home-task-ht03',
-        title: 'Home Task: HT-03 Backend API & Auth',
-        isHomeTask: true,
-        sourceFile: 'AURORA_HOME_TASKS.md',
-        markdown: buildHomeTaskMarkdown(
-          'HT-03',
-          'Validate every incoming payload with class-validator DTOs, enforce RBAC Guards with ownership checks, and cover endpoints with unit/E2E tests.'
-        ),
-      },
-    ],
-  },
-  makeDatabasesModule(),
-  makeCloudModule(),
-  makeAiModule(),
-  makeSecurityModule(),
-  makeGraduationModule(),
 ];
 
 // ============================================================
