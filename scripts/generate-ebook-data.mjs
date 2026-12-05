@@ -158,6 +158,7 @@ const kcTemplate = readMd('aurora_knowledge_check_template.md');
 const kcUniversal = readMd('aurora_knowledge_check_universal.md');
 const homeTasksMd = readMd('AURORA_HOME_TASKS.md');
 const auroraProjectMd = readMd('aurora_project.md');
+const auroraGenericProjectMd = readMd('aurora_generic_project_blueprint.md');
 const auroraUiSchemaMd = readMd('aurora_ui_schema.md');
 
 const fgSections = splitByHeading(frameworkGuide, 2);
@@ -310,7 +311,7 @@ const MODULES = [
       {
         id: 'help-week1-workshops',
         title: 'Week 1 Intensive Workshops Agenda',
-        audience: 'all',
+        audience: 'education-team',
         sourceFile: 'aurora_week1_workshops_agenda.md',
         markdown: [
           `:::note`,
@@ -323,11 +324,11 @@ const MODULES = [
       {
         id: 'help-knowledge-checks-universal',
         title: 'Universal Weekly Knowledge Check Matrix',
-        audience: 'all',
+        audience: 'education-team',
         sourceFile: 'aurora_knowledge_check_universal.md',
         markdown: [
           `:::important`,
-          `Stack-agnostic Weekly Knowledge Check template adaptable to any Programming Language, Frontend/Backend Framework, Database Engine, and Cloud Provider.`,
+          `Stack-agnostic Coordinator Design Blueprint applicable to any discipline (Java, .NET, Python, JS/TS, Go, Cloud/Data). Use these universal pillars as inspiration to craft your local cohort's KC Matrix.`,
           `:::`,
           ``,
           stripLeadingHash(kcUniversal),
@@ -336,7 +337,7 @@ const MODULES = [
       {
         id: 'help-knowledge-checks',
         title: 'Weekly Knowledge Check Matrix (JS/TS Fullstack)',
-        audience: 'all',
+        audience: 'education-team',
         sourceFile: 'aurora_knowledge_check_template.md',
         markdown: [
           `:::important`,
@@ -360,26 +361,35 @@ const MODULES = [
   },
   {
     id: 'module-1-project',
-    title: 'Aurora Arena Project',
-    description: 'Reference project specification, system architecture, skill-distributed backlog, 8-week roadmap, and UI wireframes for Aurora Arena.',
+    title: 'Aurora Project',
+    description: 'Adaptable project design blueprint for local Coordinators alongside the complete Aurora Arena reference project specification, architecture, backlog, and UI schema.',
     children: [
       {
+        id: 'project-generic-overview-and-stack',
+        title: 'Aurora Generic Project Overview & Technical Stack',
+        audience: 'education-team',
+        sourceFile: 'aurora_generic_project_blueprint.md',
+        markdown: [
+          stripLeadingHash(auroraGenericProjectMd),
+          ``,
+          `---`,
+          ``,
+          joinSections(fgSections, ['6. Project Design & Skill-Distributed Backlog Pattern', '9. Educational Project Schema Design & General Backlog Breakdown']),
+        ].join('\n'),
+      },
+      {
         id: 'project-overview-and-stack',
-        title: 'Project Overview & Technical Stack',
+        title: 'Aurora Arena Project Overview & Technical Stack',
+        audience: 'education-team',
         sourceFile: 'aurora_project.md',
         markdown: joinSections(projSections, ['1. Introduction', '2. Aims', '3. Technical Stack', '4. Features']),
       },
       {
         id: 'project-architecture-and-backlog',
         title: 'Architecture & Skill-Distributed Backlog',
+        audience: 'all',
         sourceFile: 'aurora_project.md',
-        markdown: [
-          joinSections(projSections, ['5. Architecture', '6. Implementation Plan (Skill-Distributed Ticket Backlog)']),
-          ``,
-          `---`,
-          ``,
-          joinSections(fgSections, ['6. Project Design & Skill-Distributed Backlog Pattern', '9. Educational Project Schema Design & General Backlog Breakdown']),
-        ].join('\n'),
+        markdown: joinSections(projSections, ['5. Architecture', '6. Implementation Plan (Skill-Distributed Ticket Backlog)']),
       },
       {
         id: 'project-roadmap-and-stories',
@@ -643,12 +653,14 @@ const MODULES = [
       {
         id: 'grad-rubric',
         title: 'Pre-Screening & Graduation Rubric',
+        audience: 'education-team',
         sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
         markdown: joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']),
       },
       {
         id: 'grad-interview-prep',
         title: 'Interview Preparation Guide',
+        audience: 'education-team',
         sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
         markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors']),
       },
