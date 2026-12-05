@@ -29,7 +29,7 @@
             <span class="eb-book-icon">📘</span>
             <div class="min-w-0">
               <div class="text-xs font-bold tracking-tight truncate eb-sidebar-brand">Aurora E-Book</div>
-              <div class="text-[11px] font-mono eb-muted">{{ stats.moduleCount }} modules · {{ stats.docPages }} lessons</div>
+              <div class="text-[11px] font-mono eb-muted">{{ stats.moduleCount }} modules · {{ visibleDocCount() }} lessons</div>
             </div>
           </div>
           <button type="button"
@@ -37,6 +37,22 @@
                   title="Switch Light / Dark reader theme"
                   class="eb-theme-btn hidden lg:inline-flex">
             {{ readerTheme() === 'dark' ? '☀️ Light' : '🌙 Dark' }}
+          </button>
+        </div>
+
+        <!-- Role Visibility Switcher -->
+        <div class="eb-role-switch" role="group" aria-label="Content visibility">
+          <button type="button"
+                  (click)="setViewerRole('student')"
+                  class="eb-role-btn"
+                  [class.is-active]="viewerRole() === 'student'">
+            🎓 Student
+          </button>
+          <button type="button"
+                  (click)="setViewerRole('education-team')"
+                  class="eb-role-btn"
+                  [class.is-active]="viewerRole() === 'education-team'">
+            🧭 Education Team
           </button>
         </div>
 
@@ -56,11 +72,17 @@
           }
         </div>
 
-        <!-- Reading Progress -->
+        <!-- Reading Progress + Reset Progress Button -->
         <div class="mt-2.5">
-          <div class="flex items-center justify-between text-[11px] font-mono eb-muted mb-1">
-            <span>Reading progress</span>
-            <span>{{ visitedDocCount() }}/{{ stats.docPages }} ({{ progressPercent() }}%)</span>
+          <div class="flex items-center justify-between gap-2 text-[11px] font-mono eb-muted mb-1">
+            <span>Progress: {{ visitedDocCount() }}/{{ visibleDocCount() }} ({{ progressPercent() }}%)</span>
+            <button type="button"
+                    (click)="resetProgress()"
+                    [disabled]="visitedDocCount() === 0"
+                    title="Reset reading progress"
+                    class="eb-reset-btn">
+              Reset Progress
+            </button>
           </div>
           <div class="eb-progress-track">
             <div class="eb-progress-fill" [style.width.%]="progressPercent()"></div>
@@ -160,6 +182,9 @@
                             }
                             {{ sub.title }}
                           </span>
+                          @if (sub.audience === 'education-team') {
+                            <span class="eb-edu-pill" title="Coordinator & Education Team only">Edu</span>
+                          }
                           @if (isVisited(sub.id)) {
                             <span class="eb-visited-dot" title="Visited"></span>
                           }
@@ -204,6 +229,9 @@
         <!-- Version & Meta Badges (Matching e-book screenshot) -->
         <div class="flex flex-wrap items-center gap-2 mb-4">
           <span class="eb-version-badge">{{ currentPage().badge }}</span>
+          @if (currentPage().audience === 'education-team') {
+            <span class="eb-edu-badge">🧭 Coordinator &amp; Education Team Only</span>
+          }
           @if (currentPage().isHomeTask) {
             <span class="eb-task-badge">📚 Milestone Home Task</span>
           }

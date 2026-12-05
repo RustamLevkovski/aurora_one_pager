@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -155,6 +155,7 @@ const auroraOverview = readMd('aurora.md');
 const agileCeremonies = readMd('aurora_agile_ceremonies.md');
 const week1Agenda = readMd('aurora_week1_workshops_agenda.md');
 const kcTemplate = readMd('aurora_knowledge_check_template.md');
+const kcUniversal = readMd('aurora_knowledge_check_universal.md');
 const homeTasksMd = readMd('AURORA_HOME_TASKS.md');
 const auroraProjectMd = readMd('aurora_project.md');
 const auroraUiSchemaMd = readMd('aurora_ui_schema.md');
@@ -227,6 +228,7 @@ const MODULES = [
       {
         id: 'help-roles-and-responsibilities',
         title: 'Roles and Responsibilities',
+        audience: 'education-team',
         sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
         markdown: [
           `> **Aurora Participant & Education Team Guide** — Clear ownership across Students, Mentors, Team Leads, Product Owners, and Coordinators.`,
@@ -236,7 +238,7 @@ const MODULES = [
           `:::`,
           ``,
           `:::important`,
-          `Every student participates in all 6 Aurora Learning Nodes (Zero-Siloing). Missing 3 milestone deadlines or skipping Weekly Knowledge Checks without prior notice to the Coordinator puts graduation at risk.`,
+          `Every student participates in all 6 Aurora Learning Nodes (Shared Learning Opportunities). Missing 3 milestone deadlines or skipping Weekly Knowledge Checks without prior notice to the Coordinator puts graduation at risk.`,
           `:::`,
           ``,
           joinSections(fgSections, ['4. Roles & Operational Playbooks']),
@@ -248,16 +250,22 @@ const MODULES = [
       },
       {
         id: 'help-communication-channels',
-        title: 'Communication Channels & Ceremonies',
-        sourceFile: 'aurora_agile_ceremonies.md',
+        title: 'Communication Channels',
+        audience: 'all',
+        sourceFile: 'aurora.md',
         markdown: [
-          `> **Communication & Agile Rhythm** — How Aurora teams collaborate daily in MS Teams, Git, and Jira/GitHub Projects.`,
+          `> **Communication Channels** — Where to ask technical, administrative, and course-material questions during the Aurora program.`,
           ``,
           `:::tip`,
-          `Raise technical blockers early in your team's MS Teams channel and during the Daily Stand-Up. Administrative or deadline questions should be directed to the Program Coordinator at least 1 day in advance.`,
+          `Raise technical blockers early in your team's MS Teams channel and during the Daily Stand-Up. Administrative or deadline questions (Learn access, deadlines, OOO/VAC, mentor cooperation) should be directed to the Program Coordinator at least 1 day in advance.`,
           `:::`,
           ``,
-          stripLeadingHash(agileCeremonies),
+          `## Where to Reach Out`,
+          ``,
+          `- **Technical implementation & architecture questions:** Post in your cohort's **MS Teams technical channel** or raise them with your **Team Lead** / **Mentor**.`,
+          `- **Administrative, deadline, or Learn portal questions:** Contact your **Program Coordinator** via **MS Teams** at least 1 day before any affected deadline.`,
+          `- **Code reviews & PR discussions:** Use **Pull Request comments** in the project repository and link the corresponding board ticket.`,
+          `- **Weekly Knowledge Checks (1:1):** Coordinate scheduling directly with your assigned **Mentor** in MS Teams.`,
           ``,
           `---`,
           ``,
@@ -265,11 +273,23 @@ const MODULES = [
         ].join('\n'),
       },
       {
+        id: 'help-agile-ceremonies',
+        title: 'Agile Ceremonies',
+        audience: 'all',
+        sourceFile: 'aurora_agile_ceremonies.md',
+        markdown: [
+          `> **Agile & Scrum Rhythm** — Standard 1-week sprint ceremonies, ticket types, Story Points estimation, and priority standards.`,
+          ``,
+          stripLeadingHash(agileCeremonies),
+        ].join('\n'),
+      },
+      {
         id: 'help-program-vision',
         title: 'Program Vision & 6 Learning Nodes',
+        audience: 'education-team',
         sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
         markdown: [
-          `> **Aurora** is EPAM's fast-track, project-based developer education framework training production-ready full-stack JavaScript engineers who use AI tools effectively.`,
+          `> **Aurora** is EPAM's fast-track, project-based developer education framework training production-ready full-stack engineers who use AI tools effectively.`,
           ``,
           joinSections(fgSections, ['Glossary', '1. Purpose & Vision', '2. Immutable Core vs. Local Adaptation', '3. The 6 Aurora Learning Nodes']),
         ].join('\n'),
@@ -277,6 +297,7 @@ const MODULES = [
       {
         id: 'help-sdlc-cadence',
         title: '5-Phase SDLC & Program Cadence',
+        audience: 'education-team',
         sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
         markdown: [
           joinSections(fgSections, ['5. The 5-Phase SDLC & Cadence']),
@@ -289,18 +310,33 @@ const MODULES = [
       {
         id: 'help-week1-workshops',
         title: 'Week 1 Intensive Workshops Agenda',
+        audience: 'all',
         sourceFile: 'aurora_week1_workshops_agenda.md',
         markdown: [
           `:::note`,
-          `Week 1 delivers a 5-day "helicopter overview" across SDLC, Angular, NestJS, Databases/AWS, and AI-Native Development so the entire cohort starts Phase 01 aligned.`,
+          `Week 1 delivers a 5-day "helicopter overview" across SDLC, Programming Language Core, Frontend & Backend Frameworks, Databases/Cloud, and AI-Native Development so the entire cohort starts Phase 01 aligned.`,
           `:::`,
           ``,
           stripLeadingHash(week1Agenda),
         ].join('\n'),
       },
       {
+        id: 'help-knowledge-checks-universal',
+        title: 'Universal Weekly Knowledge Check Matrix',
+        audience: 'all',
+        sourceFile: 'aurora_knowledge_check_universal.md',
+        markdown: [
+          `:::important`,
+          `Stack-agnostic Weekly Knowledge Check template adaptable to any Programming Language, Frontend/Backend Framework, Database Engine, and Cloud Provider.`,
+          `:::`,
+          ``,
+          stripLeadingHash(kcUniversal),
+        ].join('\n'),
+      },
+      {
         id: 'help-knowledge-checks',
-        title: 'Weekly Knowledge Check Matrix',
+        title: 'Weekly Knowledge Check Matrix (JS/TS Fullstack)',
+        audience: 'all',
         sourceFile: 'aurora_knowledge_check_template.md',
         markdown: [
           `:::important`,
@@ -637,6 +673,7 @@ const orderedIds = [];
 function processNode(node, breadcrumbs) {
   const isCategory = Array.isArray(node.children) && node.children.length > 0;
   const currentTrail = [...breadcrumbs, { id: node.id, title: node.title }];
+  const audience = node.audience || 'all';
 
   if (isCategory) {
     const childNavItems = node.children.map((child) => processNode(child, currentTrail));
@@ -648,6 +685,7 @@ function processNode(node, breadcrumbs) {
       description: node.description || `Explore all lessons in ${node.title}.`,
       breadcrumbs: currentTrail,
       badge: 'Version: AURORA',
+      audience,
       isCategoryIndex: true,
       isHomeTask: false,
       childIds,
@@ -661,6 +699,7 @@ function processNode(node, breadcrumbs) {
       id: node.id,
       title: node.title,
       type: 'category',
+      audience,
       children: childNavItems,
     };
   } else {
@@ -672,6 +711,7 @@ function processNode(node, breadcrumbs) {
       description,
       breadcrumbs: currentTrail,
       badge: 'Version: AURORA',
+      audience,
       sourceFile: node.sourceFile || '',
       isCategoryIndex: false,
       isHomeTask: Boolean(node.isHomeTask),
@@ -687,6 +727,7 @@ function processNode(node, breadcrumbs) {
       id: node.id,
       title: node.title,
       type: 'doc',
+      audience,
       isHomeTask: Boolean(node.isHomeTask),
     };
   }

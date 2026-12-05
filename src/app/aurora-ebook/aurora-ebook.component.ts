@@ -23,6 +23,10 @@ import { renderEbookMarkdown } from './markdown-renderer';
 
 const VISITED_STORAGE_KEY = 'aurora_ebook_visited_v1';
 const THEME_STORAGE_KEY = 'aurora_ebook_theme_v1';
+const ROLE_STORAGE_KEY = 'aurora_ebook_role_v1';
+const STUDENT_FALLBACK_PAGE_ID = 'help-communication-channels';
+
+export type EbookViewerRole = 'student' | 'education-team';
 
 @Component({
   selector: 'app-aurora-ebook',
@@ -51,10 +55,15 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
   readonly mobileSidebarOpen = signal<boolean>(false);
   readonly activeTocId = signal<string>('');
   readonly readerTheme = signal<'dark' | 'light'>('dark');
+  readonly viewerRole = signal<EbookViewerRole>('education-team');
   readonly visitedIds = signal<Set<string>>(new Set());
 
   readonly currentPage = computed<EbookPage>(() => {
-    return this.pages[this.activePageId()] ?? this.pages[EBOOK_DEFAULT_PAGE_ID];
+    const page = this.pages[this.activePageId()] ?? this.pages[EBOOK_DEFAULT_PAGE_ID];
+    if (!this.isPageVisible(page)) {
+      return this.pages[STUDENT_FALLBACK_PAGE_ID] ?? page;
+    }
+    return page;
   });
 
   readonly renderedHtml = computed<SafeHtml>(() => {
@@ -64,24 +73,41 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
   });
 
   readonly prevPage = computed<EbookPage | null>(() => {
-    const prevId = this.currentPage().prevId;
-    return prevId ? this.pages[prevId] ?? null : null;
+    let id = this.currentPage().prevId;
+    while (id) {
+      const candidate = this.pages[id];
+      if (candidate && this.isPageVisible(candidate)) return candidate;
+      id = candidate?.prevId ?? null;
+    }
+    return null;
   });
 
   readonly nextPage = computed<EbookPage | null>(() => {
-    const nextId = this.currentPage().nextId;
-    return nextId ? this.pages[nextId] ?? null : null;
+    let id = this.currentPage().nextId;
+    while (id) {
+      const candidate = this.pages[id];
+      if (candidate && this.isPageVisible(candidate)) return candidate;
+      id = candidate?.nextId ?? null;
+    }
+    return null;
   });
 
   readonly childPages = computed<EbookPage[]>(() => {
     const page = this.currentPage();
-    return page.childIds.map((id) => this.pages[id]).filter((p): p is EbookPage => Boolean(p));
+    return page.childIds
+      .map((id) => this.pages[id])
+      .filter((p): p is EbookPage => Boolean(p) && this.isPageVisible(p));
   });
 
   readonly filteredSidebar = computed<EbookNavItem[]>(() => {
     const q = this.searchQuery().trim().toLowerCase();
-    if (!q) return this.sidebarTree;
-    return this.filterNavTree(this.sidebarTree, q);
+    const visibleTree = this.filterByAudience(this.sidebarTree);
+    if (!q) return visibleTree;
+    return this.filterNavTree(visibleTree, q);
+  });
+
+  readonly visibleDocCount = computed<number>(() => {
+    return Object.values(this.pages).filter((p) => !p.isCategoryIndex && this.isPageVisible(p)).length;
   });
 
   readonly visitedDocCount = computed<number>(() => {
@@ -89,14 +115,15 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
     let count = 0;
     for (const id of visited) {
       const p = this.pages[id];
-      if (p && !p.isCategoryIndex) count++;
+      if (p && !p.isCategoryIndex && this.isPageVisible(p)) count++;
     }
     return count;
   });
 
   readonly progressPercent = computed<number>(() => {
-    if (this.stats.docPages === 0) return 0;
-    return Math.min(100, Math.round((this.visitedDocCount() / this.stats.docPages) * 100));
+    const total = this.visibleDocCount();
+    if (total === 0) return 0;
+    return Math.min(100, Math.round((this.visitedDocCount() / total) * 100));
   });
 
   ngOnInit(): void {
@@ -118,8 +145,12 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
   }
 
   selectPage(pageId: string, emitChange = true): void {
-    const target = this.pages[pageId];
+    let target = this.pages[pageId];
     if (!target) return;
+    if (!this.isPageVisible(target)) {
+      target = this.pages[STUDENT_FALLBACK_PAGE_ID] ?? target;
+      pageId = target.id;
+    }
 
     this.activePageId.set(pageId);
     this.activeTocId.set(target.toc[0]?.id ?? '');
@@ -206,8 +237,52 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
     }
   }
 
+  setViewerRole(role: EbookViewerRole): void {
+    if (this.viewerRole() === role) return;
+    this.viewerRole.set(role);
+    try {
+      localStorage.setItem(ROLE_STORAGE_KEY, role);
+    } catch {
+      // Ignore storage errors
+    }
+    const active = this.pages[this.activePageId()];
+    if (active && !this.isPageVisible(active)) {
+      this.selectPage(STUDENT_FALLBACK_PAGE_ID, true);
+    }
+  }
+
+  resetProgress(): void {
+    this.visitedIds.set(new Set());
+    try {
+      localStorage.removeItem(VISITED_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  isPageVisible(page: EbookPage): boolean {
+    return this.viewerRole() === 'education-team' || page.audience === 'all';
+  }
+
   isVisited(pageId: string): boolean {
     return this.visitedIds().has(pageId);
+  }
+
+  private filterByAudience(items: EbookNavItem[]): EbookNavItem[] {
+    if (this.viewerRole() === 'education-team') return items;
+    const result: EbookNavItem[] = [];
+    for (const item of items) {
+      if (item.audience === 'education-team') continue;
+      if (item.children && item.children.length > 0) {
+        const visibleChildren = this.filterByAudience(item.children);
+        if (visibleChildren.length > 0) {
+          result.push({ ...item, children: visibleChildren });
+        }
+      } else {
+        result.push(item);
+      }
+    }
+    return result;
   }
 
   private filterNavTree(items: EbookNavItem[], query: string): EbookNavItem[] {
@@ -238,6 +313,10 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
       const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
       if (savedTheme === 'light' || savedTheme === 'dark') {
         this.readerTheme.set(savedTheme);
+      }
+      const savedRole = localStorage.getItem(ROLE_STORAGE_KEY);
+      if (savedRole === 'student' || savedRole === 'education-team') {
+        this.viewerRole.set(savedRole);
       }
       const savedVisited = localStorage.getItem(VISITED_STORAGE_KEY);
       if (savedVisited) {

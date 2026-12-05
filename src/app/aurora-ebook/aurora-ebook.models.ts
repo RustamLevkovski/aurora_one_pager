@@ -1,3 +1,5 @@
+export type EbookAudience = 'all' | 'education-team';
+
 export interface EbookBreadcrumb {
   id: string;
   title: string;
@@ -13,6 +15,7 @@ export interface EbookNavItem {
   id: string;
   title: string;
   type: 'category' | 'doc';
+  audience: EbookAudience;
   isHomeTask?: boolean;
   children?: EbookNavItem[];
 }
@@ -23,6 +26,7 @@ export interface EbookPage {
   description: string;
   breadcrumbs: EbookBreadcrumb[];
   badge: string;
+  audience: EbookAudience;
   sourceFile?: string;
   isCategoryIndex: boolean;
   isHomeTask: boolean;
