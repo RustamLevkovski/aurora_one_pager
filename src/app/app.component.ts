@@ -139,9 +139,9 @@ export class AppComponent implements OnInit, OnDestroy {
     if (pageId) {
       this.ebookPageId.set(pageId);
     }
-    const targetPath = pageId ? `/e-book/${pageId}` : '/e-book';
-    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
-      window.history.pushState(null, '', targetPath);
+    const targetUrl = pageId ? `/e-book#${pageId}` : '/e-book';
+    if (typeof window !== 'undefined' && `${window.location.pathname}${window.location.hash}` !== targetUrl) {
+      window.history.pushState(null, '', targetUrl);
     }
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -171,9 +171,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
   onEbookPageChanged(pageId: string): void {
     this.ebookPageId.set(pageId);
-    const targetPath = `/e-book/${pageId}`;
-    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
-      window.history.replaceState(null, '', targetPath);
+    const targetUrl = `/e-book#${pageId}`;
+    if (typeof window !== 'undefined' && `${window.location.pathname}${window.location.hash}` !== targetUrl) {
+      window.history.replaceState(null, '', targetUrl);
     }
   }
 
@@ -184,8 +184,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
     if (pathname === '/e-book' || pathname.startsWith('/e-book/')) {
       this.activeView.set('ebook');
-      const rest = pathname.slice('/e-book'.length).replace(/^\//, '');
-      this.ebookPageId.set(rest || null);
+      const pathRest = pathname.slice('/e-book'.length).replace(/^\//, '');
+      const hashRest = hash.replace(/^#\/?/, '');
+      this.ebookPageId.set(pathRest || hashRest || null);
       return;
     }
 
@@ -193,8 +194,8 @@ export class AppComponent implements OnInit, OnDestroy {
       this.activeView.set('ebook');
       const rest = hash.replace(/^#\/e-?book\/?/, '');
       this.ebookPageId.set(rest || null);
-      const canonicalPath = rest ? `/e-book/${rest}` : '/e-book';
-      window.history.replaceState(null, '', canonicalPath);
+      const canonicalUrl = rest ? `/e-book#${rest}` : '/e-book';
+      window.history.replaceState(null, '', canonicalUrl);
       return;
     }
 

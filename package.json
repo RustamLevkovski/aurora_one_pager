@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "ng serve --port 4200",
-    "build": "ng build --configuration production",
+    "build": "ng build --configuration production && node scripts/postbuild-static-routes.mjs",
     "watch": "ng build --watch --configuration development",
     "generate:ebook": "node scripts/generate-ebook-data.mjs"
   },
