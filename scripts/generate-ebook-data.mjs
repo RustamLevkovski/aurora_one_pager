@@ -192,7 +192,10 @@ function buildTechTopics(filename, groups, headingLevel = 3) {
   const topics = splitByHeading(md, headingLevel);
 
   return groups.map((group) => {
-    const matched = topics.slice(group.start, group.end);
+    const exclude = group.exclude || [];
+    const matched = topics
+      .slice(group.start, group.end)
+      .filter((t) => !exclude.some((ex) => t.title.toLowerCase().includes(ex.toLowerCase())));
     return {
       id: group.id,
       title: group.title,
@@ -452,17 +455,19 @@ function makeCodeMieModule() {
             id: 'codemie-assistants-skills',
             title: 'Getting Started, Assistants & Skills',
             description:
-              'CodeMie overview, UI navigation, pre-built and custom coding assistants, system instructions, dynamic prompt variables, group chats, and reusable Skills.',
+              'CodeMie overview, UI navigation, custom coding assistants, system instructions, dynamic prompt variables, group chats, and reusable Skills.',
             start: 1,
             end: 9,
+            exclude: ['Starting with Pre-Built Assistants'],
           },
           {
             id: 'codemie-rag-workflows-mcp',
             title: 'Multi-Agents, RAG, Workflows & MCP',
             description:
-              'Multi-assistant orchestrators, tools & integrations, RAG data sources, YAML & UI pipelines, real-world blueprints, MCP servers, and student coding playbook.',
+              'Multi-assistant orchestrators, tools & integrations, RAG data sources, YAML & UI pipelines, MCP servers, and student coding playbook.',
             start: 9,
             end: 17,
+            exclude: ['Real-World Coding Workflow Blueprints'],
           },
         ],
         2
