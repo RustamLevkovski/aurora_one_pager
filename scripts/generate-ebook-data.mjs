@@ -149,6 +149,7 @@ const auroraProjectMd = readMd('aurora_project.md');
 const auroraGenericProjectMd = readMd('aurora_generic_project_blueprint.md');
 const auroraUiSchemaMd = readMd('aurora_ui_schema.md');
 const codeReviewGuideMd = readMd('aurora_code_review_golden_standards.md');
+const gitlabReleaseGuideMd = readMd('aurora_gitlab_monorepo_release_guide.md');
 
 const codeReviewGeneralMd = codeReviewGuideMd.split('\n## 4. Angular-Specific Golden Rules')[0].trim();
 
@@ -289,6 +290,14 @@ const HELP_CODE_REVIEW_UNIVERSAL = {
   audience: 'all',
   sourceFile: 'aurora_code_review_golden_standards.md',
   markdown: stripLeadingHash(codeReviewGeneralMd),
+};
+
+const SHARED_HELP_GITLAB_RELEASE = {
+  id: 'help-gitlab-monorepo-release',
+  title: 'GitLab Monorepo Setup & Weekly Release Guide',
+  audience: 'all',
+  sourceFile: 'aurora_gitlab_monorepo_release_guide.md',
+  markdown: stripLeadingHash(gitlabReleaseGuideMd),
 };
 
 const SHARED_HELP_VISION = {
@@ -732,6 +741,7 @@ const JS_FULLSTACK_MODULES = [
       SHARED_HELP_CHANNELS,
       SHARED_HELP_CEREMONIES,
       HELP_CODE_REVIEW_FULLSTACK,
+      SHARED_HELP_GITLAB_RELEASE,
       SHARED_HELP_VISION,
       SHARED_HELP_SDLC,
       SHARED_HELP_WEEK1,
@@ -802,16 +812,37 @@ const JS_FULLSTACK_MODULES = [
         title: 'Home Task',
         phaseBadge: 'Week 1 · I. Intensive Workshops',
         vision:
-          'Align the entire squad on shared engineering vocabulary, Agile delivery rhythm, full-stack architecture mental models, and AI-native workflows before writing the first line of Aurora Arena code.',
+          'Align the entire squad on shared engineering vocabulary, Agile delivery rhythm, full-stack architecture mental models, and personal AI-native mentoring workflows in **EPAM CodeMie** before writing the first line of Aurora Arena code.',
         scopeBullets: [
-          '**Workstation & Tooling Readiness:** Configure Node.js LTS, Git SSH/HTTPS, Docker Desktop, Angular CLI, NestJS CLI, and approved AI tooling (CodeMie / IDE harness).',
-          '**Architecture & UI Walkthrough:** Review the Aurora Arena specification, 6 Learning Nodes, 5-Phase SDLC, and Minimalistic UI Schema.',
-          '**Sprint 1 Preparation:** Confirm Scrum ceremonies, Shared Learning Opportunities rules, and Definition of Done.',
+          '**Workstation & Tooling Readiness:** Configure Node.js LTS, Git SSH/HTTPS, Angular CLI, NestJS CLI, and EPAM CodeMie access.',
+          '**Create 4 Plain CodeMie Mentor Assistants:** Every student creates 4 personal plain Assistants in CodeMie (see [EPAM CodeMie Guide](#codemie-assistants-skills)):',
+          '  1. **Angular Mentor** — guides on Angular 19+, standalone components, Signals, RxJS, `OnPush`, directives, routing, and `TestBed` unit testing.',
+          '  2. **Frontend & Web Dev Mentor** — guides on HTML/CSS/Tailwind, TypeScript, Browser APIs, Event Loop, Core Web Vitals, accessibility, and Frontend OWASP.',
+          '  3. **NestJS & Backend Mentor** — guides on Node.js runtime, NestJS modules/controllers/services/guards/pipes/interceptors, `class-validator` DTOs, JWT/RBAC, and Supertest.',
+          '  4. **Backend Architecture & SQL DB Interaction Mentor** — guides on layered architecture, PostgreSQL ERD normalization, TypeORM/Prisma migrations, ACID transactions, indexing, `EXPLAIN ANALYZE`, and preventing N+1 queries.',
+          '**Engineering Standards & Repo Prep:** Review [Code Review, Code Smells & Golden Standards](#help-code-review-golden-standards), [GitLab Monorepo Setup & Weekly Release Guide](#help-gitlab-monorepo-release), and the Aurora Arena UI Schema.',
         ],
-        epicSummary: '',
-        backlogItems: [],
+        epicSummary:
+          'Week 1 onboarding & CodeMie personal mentor setup tasks (every student completes these individually before Phase II Kickoff).',
+        backlogItems: [
+          {
+            id: 'ONB-01',
+            type: 'STORY',
+            title: 'Create 4 Personal Plain Mentor Assistants in EPAM CodeMie',
+            points: 2,
+            goal: 'Equip every student with domain-focused CodeMie mentors that explain concepts, review architecture, and coach—instead of blindly pasting code.',
+            tasks: [
+              'Create Plain Assistant #1: Angular Mentor (configure System Instructions to enforce Standalone, OnPush, Signals, and ask guiding questions)',
+              'Create Plain Assistant #2: Frontend & Web Dev Mentor (TypeScript, Browser APIs, Event Loop, Web Vitals, Accessibility, FE OWASP)',
+              'Create Plain Assistant #3: NestJS & Backend Mentor (Node.js, NestJS Request Lifecycle, DTO ValidationPipe, Auth/RBAC, unit & E2E testing)',
+              'Create Plain Assistant #4: Backend Architecture & SQL DB Interaction Mentor (layered architecture, PostgreSQL ERD, migrations, ACID transactions, indexing & EXPLAIN ANALYZE)',
+              'Test each assistant with 1 realistic question from Week 1 workshops and verify helpful, concise explanations',
+            ],
+          },
+        ],
         htPrefixes: ['HT-01'],
-        extraTip: 'Verify your local Git SSH/HTTPS access, Docker Desktop, and approved AI tooling before Phase II Kickoff.',
+        extraTip:
+          'Write System Instructions for your 4 CodeMie Mentors telling them: "Explain the why and trade-offs first, point out pitfalls, and help me write the code myself rather than dumping large unverified blocks."',
       }),
     ],
   },
@@ -1061,6 +1092,7 @@ const UNIVERSAL_MODULES = [
       SHARED_HELP_CHANNELS,
       SHARED_HELP_CEREMONIES,
       HELP_CODE_REVIEW_UNIVERSAL,
+      SHARED_HELP_GITLAB_RELEASE,
       SHARED_HELP_VISION,
       SHARED_HELP_SDLC,
       SHARED_HELP_WEEK1,

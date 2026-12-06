@@ -15,6 +15,10 @@ export function buildAuroraArenaPhaseModules({
           'II. Foundation & Setup',
           'Study these architecture, framework foundation, and SQL database design guides as you build the Aurora Arena skeletons and deploy the database:',
           [
+            `## Repository, Standards & Weekly Releases`,
+            `- [GitLab Monorepo Setup & Weekly Release Guide](#help-gitlab-monorepo-release)`,
+            `- [Code Review, Code Smells & Golden Standards](#help-code-review-golden-standards)`,
+            ``,
             `## Frontend & Backend Skeletons`,
             `- [Frontend (Angular) — Getting Started & Components](#fe-getting-started)`,
             `- [Frontend (Angular) — Directives, Pipes, Modules & Routing](#fe-directives-routing)`,
