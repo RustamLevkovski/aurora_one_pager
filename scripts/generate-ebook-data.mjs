@@ -187,9 +187,9 @@ function buildHomeTaskMarkdown(htPrefix, extraTip) {
     .join('\n');
 }
 
-function buildTechTopics(filename, groups) {
+function buildTechTopics(filename, groups, headingLevel = 3) {
   const md = readMd(filename);
-  const topics = splitByHeading(md, 3);
+  const topics = splitByHeading(md, headingLevel);
 
   return groups.map((group) => {
     const matched = topics.slice(group.start, group.end);
@@ -434,6 +434,53 @@ function makeAiModule() {
           'Always enforce strict timeouts, schema validation, and graceful fallbacks on every LLM API call, and never trust unvalidated AI-generated code without tests.'
         ),
       },
+    ],
+  };
+}
+
+function makeCodeMieModule() {
+  return {
+    id: 'edu-codemie-guide',
+    title: 'EPAM CodeMie Guide',
+    description:
+      'Complete hands-on EPAM AI/Run CodeMie guide: Assistants, System Instructions, Skills, Multi-Assistant Orchestrators, RAG Data Sources, YAML/UI Workflows, MCP Servers, and Aurora GitLab Cloud Workflow.',
+    children: [
+      ...buildTechTopics(
+        'EPAM_CODEMIE_STUDENT_GUIDE.md',
+        [
+          {
+            id: 'codemie-assistants-skills',
+            title: 'Getting Started, Assistants & Skills',
+            description:
+              'CodeMie overview, UI navigation, pre-built and custom coding assistants, system instructions, dynamic prompt variables, group chats, and reusable Skills.',
+            start: 1,
+            end: 9,
+          },
+          {
+            id: 'codemie-rag-workflows-mcp',
+            title: 'Multi-Agents, RAG, Workflows & MCP',
+            description:
+              'Multi-assistant orchestrators, tools & integrations, RAG data sources, YAML & UI pipelines, real-world blueprints, MCP servers, and student coding playbook.',
+            start: 9,
+            end: 17,
+          },
+        ],
+        2
+      ),
+      ...buildTechTopics(
+        'AURORA_CODEMIE_GITLAB_WORKFLOW_GUIDE.md',
+        [
+          {
+            id: 'codemie-gitlab-workflow',
+            title: 'Aurora GitLab Cloud Workflow Guide',
+            description:
+              'End-to-end cloud-only CodeMie + GitLab setup: connecting your repository, building a 5-assistant Aurora squad, running features, and troubleshooting.',
+            start: 0,
+            end: 6,
+          },
+        ],
+        2
+      ),
     ],
   };
 }
@@ -925,6 +972,7 @@ const JS_FULLSTACK_MODULES = [
           },
         ]),
       },
+      makeCodeMieModule(),
       {
         id: 'edu-security-owasp',
         title: 'Security (OWASP Top 10)',
@@ -1050,6 +1098,7 @@ const UNIVERSAL_MODULES = [
   makeDatabasesModule(),
   makeCloudModule(),
   makeAiModule(),
+  makeCodeMieModule(),
   makeSecurityModule(),
   makeGraduationModule(),
 ];

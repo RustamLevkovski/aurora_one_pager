@@ -444,6 +444,9 @@ export function buildAuroraArenaPhaseModules({
           'Study these AI engineering, CodeMie workflow, extended AWS services, and real-time streaming guides for Phase IV:',
           [
             `## AI Integration & CodeMie Workflows`,
+            `- [EPAM CodeMie Guide — Getting Started, Assistants & Skills](#codemie-assistants-skills)`,
+            `- [EPAM CodeMie Guide — Multi-Agents, RAG, Workflows & MCP](#codemie-rag-workflows-mcp)`,
+            `- [EPAM CodeMie Guide — Aurora GitLab Cloud Workflow](#codemie-gitlab-workflow)`,
             `- [AI-Augmented Development — LLM Fundamentals, Prompting & Context](#ai-foundations-context)`,
             `- [AI-Augmented Development — AI Coding Harnesses & Workflows](#ai-coding-workflows)`,
             `- [AI-Augmented Development — AI Apps, RAG, Agents & Security](#ai-apps-agents-security)`,
