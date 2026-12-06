@@ -148,6 +148,9 @@ const homeTasksMd = readMd('AURORA_HOME_TASKS.md');
 const auroraProjectMd = readMd('aurora_project.md');
 const auroraGenericProjectMd = readMd('aurora_generic_project_blueprint.md');
 const auroraUiSchemaMd = readMd('aurora_ui_schema.md');
+const codeReviewGuideMd = readMd('aurora_code_review_golden_standards.md');
+
+const codeReviewGeneralMd = codeReviewGuideMd.split('\n## 4. Angular-Specific Golden Rules')[0].trim();
 
 const fgSections = splitByHeading(frameworkGuide, 2);
 const auroraSections = splitByHeading(auroraOverview, 2);
@@ -270,6 +273,22 @@ const SHARED_HELP_CEREMONIES = {
     ``,
     stripLeadingHash(agileCeremonies),
   ].join('\n'),
+};
+
+const HELP_CODE_REVIEW_FULLSTACK = {
+  id: 'help-code-review-golden-standards',
+  title: 'Code Review, Code Smells & Golden Standards',
+  audience: 'all',
+  sourceFile: 'aurora_code_review_golden_standards.md',
+  markdown: stripLeadingHash(codeReviewGuideMd),
+};
+
+const HELP_CODE_REVIEW_UNIVERSAL = {
+  id: 'help-code-review-golden-standards',
+  title: 'Code Review, Code Smells & Golden Standards',
+  audience: 'all',
+  sourceFile: 'aurora_code_review_golden_standards.md',
+  markdown: stripLeadingHash(codeReviewGeneralMd),
 };
 
 const SHARED_HELP_VISION = {
@@ -712,6 +731,7 @@ const JS_FULLSTACK_MODULES = [
       SHARED_HELP_ROLES,
       SHARED_HELP_CHANNELS,
       SHARED_HELP_CEREMONIES,
+      HELP_CODE_REVIEW_FULLSTACK,
       SHARED_HELP_VISION,
       SHARED_HELP_SDLC,
       SHARED_HELP_WEEK1,
@@ -1040,6 +1060,7 @@ const UNIVERSAL_MODULES = [
       SHARED_HELP_ROLES,
       SHARED_HELP_CHANNELS,
       SHARED_HELP_CEREMONIES,
+      HELP_CODE_REVIEW_UNIVERSAL,
       SHARED_HELP_VISION,
       SHARED_HELP_SDLC,
       SHARED_HELP_WEEK1,
