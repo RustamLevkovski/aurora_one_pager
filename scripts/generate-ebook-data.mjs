@@ -221,16 +221,6 @@ const SHARED_HELP_ROLES = {
   audience: 'education-team',
   sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
   markdown: [
-    `> **Aurora Participant & Education Team Guide** — Clear ownership across Students, Mentors, Team Leads, Product Owners, and Coordinators.`,
-    ``,
-    `:::caution`,
-    `Please read all responsibilities carefully. Consistent attendance, timely Pull Requests, and transparent communication are required to complete the program.`,
-    `:::`,
-    ``,
-    `:::important`,
-    `Every student participates in all 6 Aurora Learning Nodes (Shared Learning Opportunities). Missing 3 milestone deadlines or skipping Weekly Knowledge Checks without prior notice to the Coordinator puts graduation at risk.`,
-    `:::`,
-    ``,
     joinSections(fgSections, ['4. Roles & Operational Playbooks']),
     ``,
     `---`,
@@ -308,7 +298,7 @@ const SHARED_HELP_VISION = {
   markdown: [
     `> **Aurora** is EPAM's fast-track, project-based developer education framework training production-ready full-stack engineers who use AI tools effectively.`,
     ``,
-    joinSections(fgSections, ['Glossary', '1. Purpose & Vision', '2. Immutable Core vs. Local Adaptation', '3. The 6 Aurora Learning Nodes']),
+    joinSections(fgSections, ['1. Purpose & Vision', '2. Immutable Core vs. Local Adaptation', '3. The 6 Aurora Learning Nodes']),
   ].join('\n'),
 };
 
@@ -673,6 +663,8 @@ function buildBacklogTasksMarkdown(epicSummary, backlogItems) {
   return `${summaryTable}\n${ticketDetails}`;
 }
 
+const COLLECTED_HOME_TASK_BACKLOGS = [];
+
 function buildAuroraArenaPhaseHomeTask({
   id,
   title,
@@ -684,6 +676,9 @@ function buildAuroraArenaPhaseHomeTask({
   htPrefixes,
   extraTip,
 }) {
+  if (backlogItems && backlogItems.length > 0) {
+    COLLECTED_HOME_TASK_BACKLOGS.push({ id, phaseBadge, vision, backlogItems });
+  }
   const blocks = htPrefixes
     .map((p) => {
       const s = findSection(htSections, p);
@@ -728,9 +723,101 @@ function buildAuroraArenaPhaseHomeTask({
   };
 }
 
+const AURORA_PHASE_MODULES = buildAuroraArenaPhaseModules({
+  buildPhaseMaterialsPage,
+  buildPhaseAdditionalMaterialsPage,
+  buildAuroraArenaPhaseHomeTask,
+});
+
+function buildSyncedBacklogMarkdown() {
+  const totalTickets = COLLECTED_HOME_TASK_BACKLOGS.reduce((s, p) => s + p.backlogItems.length, 0);
+  const totalSp = COLLECTED_HOME_TASK_BACKLOGS.reduce(
+    (s, p) => s + p.backlogItems.reduce((ps, item) => ps + (item.points || 0), 0),
+    0
+  );
+
+  const overviewRows = COLLECTED_HOME_TASK_BACKLOGS.map((p) => {
+    const sp = p.backlogItems.reduce((sum, item) => sum + (item.points || 0), 0);
+    return `| [${p.phaseBadge}](#${p.id}) | ${p.backlogItems.length} tickets | **${sp} SP** |`;
+  }).join('\n');
+
+  const phaseTables = COLLECTED_HOME_TASK_BACKLOGS.map((p) => {
+    const sp = p.backlogItems.reduce((sum, item) => sum + (item.points || 0), 0);
+    const rows = p.backlogItems
+      .map((item) => `| **${item.id}** | \`${item.type}\` | ${item.title} | ${item.goal} | **${item.points} SP** |`)
+      .join('\n');
+    return [
+      `### ${p.phaseBadge} (${p.backlogItems.length} Tickets · ${sp} SP)`,
+      ``,
+      `> ${p.vision}`,
+      ``,
+      `| Ticket | Type | Title | Goal | Estimate |`,
+      `|:---:|:---:|---|---|:---:|`,
+      rows,
+    ].join('\n');
+  }).join('\n\n---\n\n');
+
+  return [
+    `## 6. Skill-Distributed Ticket Backlog (Synced from Home Tasks I–VI)`,
+    ``,
+    `> **Source of Truth:** Automatically synchronized from the **Home Tasks** in Phases **I – VI** (**${totalTickets} tickets · ${totalSp} SP total**) following the *Shared Learning Opportunities* rule.`,
+    ``,
+    `| Delivery Phase (Home Task) | Ticket Count | Total Estimate |`,
+    `|---|:---:|:---:|`,
+    overviewRows,
+    `| **Total (Weeks 1–6)** | **${totalTickets} tickets** | **${totalSp} SP** |`,
+    ``,
+    phaseTables,
+  ].join('\n');
+}
+
 // ============================================================
 // BOOK 1: JS FULLSTACK SPECIFIC GUIDE (Help -> I. Workshops -> II-VI Aurora Arena Project -> Educational Materials)
 // ============================================================
+const PHASE_1_HOME_TASK = buildAuroraArenaPhaseHomeTask({
+  id: 'phase-1-home-task',
+  title: 'Home Task',
+  phaseBadge: 'Week 1 · I. Intensive Workshops',
+  vision:
+    'Align the entire squad on shared engineering vocabulary, Agile delivery rhythm, full-stack architecture mental models, and personal AI-native mentoring workflows in **EPAM CodeMie** before writing the first line of Aurora Arena code.',
+  scopeBullets: [
+    '**Workstation & Tooling Readiness:** Configure Node.js LTS, Git SSH/HTTPS, Angular CLI, NestJS CLI, and EPAM CodeMie access.',
+    '**Create 4 Plain CodeMie Mentor Assistants:** Every student creates 4 personal plain Assistants in CodeMie (see [EPAM CodeMie Guide](#codemie-assistants-skills)):',
+    '  1. **Angular Mentor** — guides on Angular 19+, standalone components, Signals, RxJS, `OnPush`, directives, routing, and `TestBed` unit testing.',
+    '  2. **Frontend & Web Dev Mentor** — guides on HTML/CSS/Tailwind, TypeScript, Browser APIs, Event Loop, Core Web Vitals, accessibility, and Frontend OWASP.',
+    '  3. **NestJS & Backend Mentor** — guides on Node.js runtime, NestJS modules/controllers/services/guards/pipes/interceptors, `class-validator` DTOs, JWT/RBAC, and Supertest.',
+    '  4. **Backend Architecture & SQL DB Interaction Mentor** — guides on layered architecture, PostgreSQL ERD normalization, TypeORM/Prisma migrations, ACID transactions, indexing, `EXPLAIN ANALYZE`, and preventing N+1 queries.',
+    '**Engineering Standards & Repo Prep:** Review [Code Review, Code Smells & Golden Standards](#help-code-review-golden-standards), [GitLab Monorepo Setup & Weekly Release Guide](#help-gitlab-monorepo-release), and the Aurora Arena UI Schema.',
+  ],
+  epicSummary:
+    'Week 1 onboarding & CodeMie personal mentor setup tasks (every student completes these individually before Phase II Kickoff).',
+  backlogItems: [
+    {
+      id: 'ONB-01',
+      type: 'STORY',
+      title: 'Create 4 Personal Plain Mentor Assistants in EPAM CodeMie',
+      points: 2,
+      goal: 'Equip every student with domain-focused CodeMie mentors that explain concepts, review architecture, and coach—instead of blindly pasting code.',
+      tasks: [
+        'Create Plain Assistant #1: Angular Mentor (configure System Instructions to enforce Standalone, OnPush, Signals, and ask guiding questions)',
+        'Create Plain Assistant #2: Frontend & Web Dev Mentor (TypeScript, Browser APIs, Event Loop, Web Vitals, Accessibility, FE OWASP)',
+        'Create Plain Assistant #3: NestJS & Backend Mentor (Node.js, NestJS Request Lifecycle, DTO ValidationPipe, Auth/RBAC, unit & E2E testing)',
+        'Create Plain Assistant #4: Backend Architecture & SQL DB Interaction Mentor (layered architecture, PostgreSQL ERD, migrations, ACID transactions, indexing & EXPLAIN ANALYZE)',
+        'Test each assistant with 1 realistic question from Week 1 workshops and verify helpful, concise explanations',
+      ],
+    },
+  ],
+  htPrefixes: ['HT-01'],
+  extraTip:
+    'Write System Instructions for your 4 CodeMie Mentors telling them: "Explain the why and trade-offs first, point out pitfalls, and help me write the code myself rather than dumping large unverified blocks."',
+});
+
+// Keep Week 1 at index 0 in the synced backlog order (Phase I -> II -> III -> IV -> V -> VI)
+if (COLLECTED_HOME_TASK_BACKLOGS.length > 1) {
+  const week1Entry = COLLECTED_HOME_TASK_BACKLOGS.pop();
+  COLLECTED_HOME_TASK_BACKLOGS.unshift(week1Entry);
+}
+
 const JS_FULLSTACK_MODULES = [
   {
     id: 'module-0-help',
@@ -807,43 +894,7 @@ const JS_FULLSTACK_MODULES = [
           `- [AWS Cloud Documentation — aws.amazon.com](https://aws.amazon.com/)`,
         ].join('\n'),
       },
-      buildAuroraArenaPhaseHomeTask({
-        id: 'phase-1-home-task',
-        title: 'Home Task',
-        phaseBadge: 'Week 1 · I. Intensive Workshops',
-        vision:
-          'Align the entire squad on shared engineering vocabulary, Agile delivery rhythm, full-stack architecture mental models, and personal AI-native mentoring workflows in **EPAM CodeMie** before writing the first line of Aurora Arena code.',
-        scopeBullets: [
-          '**Workstation & Tooling Readiness:** Configure Node.js LTS, Git SSH/HTTPS, Angular CLI, NestJS CLI, and EPAM CodeMie access.',
-          '**Create 4 Plain CodeMie Mentor Assistants:** Every student creates 4 personal plain Assistants in CodeMie (see [EPAM CodeMie Guide](#codemie-assistants-skills)):',
-          '  1. **Angular Mentor** — guides on Angular 19+, standalone components, Signals, RxJS, `OnPush`, directives, routing, and `TestBed` unit testing.',
-          '  2. **Frontend & Web Dev Mentor** — guides on HTML/CSS/Tailwind, TypeScript, Browser APIs, Event Loop, Core Web Vitals, accessibility, and Frontend OWASP.',
-          '  3. **NestJS & Backend Mentor** — guides on Node.js runtime, NestJS modules/controllers/services/guards/pipes/interceptors, `class-validator` DTOs, JWT/RBAC, and Supertest.',
-          '  4. **Backend Architecture & SQL DB Interaction Mentor** — guides on layered architecture, PostgreSQL ERD normalization, TypeORM/Prisma migrations, ACID transactions, indexing, `EXPLAIN ANALYZE`, and preventing N+1 queries.',
-          '**Engineering Standards & Repo Prep:** Review [Code Review, Code Smells & Golden Standards](#help-code-review-golden-standards), [GitLab Monorepo Setup & Weekly Release Guide](#help-gitlab-monorepo-release), and the Aurora Arena UI Schema.',
-        ],
-        epicSummary:
-          'Week 1 onboarding & CodeMie personal mentor setup tasks (every student completes these individually before Phase II Kickoff).',
-        backlogItems: [
-          {
-            id: 'ONB-01',
-            type: 'STORY',
-            title: 'Create 4 Personal Plain Mentor Assistants in EPAM CodeMie',
-            points: 2,
-            goal: 'Equip every student with domain-focused CodeMie mentors that explain concepts, review architecture, and coach—instead of blindly pasting code.',
-            tasks: [
-              'Create Plain Assistant #1: Angular Mentor (configure System Instructions to enforce Standalone, OnPush, Signals, and ask guiding questions)',
-              'Create Plain Assistant #2: Frontend & Web Dev Mentor (TypeScript, Browser APIs, Event Loop, Web Vitals, Accessibility, FE OWASP)',
-              'Create Plain Assistant #3: NestJS & Backend Mentor (Node.js, NestJS Request Lifecycle, DTO ValidationPipe, Auth/RBAC, unit & E2E testing)',
-              'Create Plain Assistant #4: Backend Architecture & SQL DB Interaction Mentor (layered architecture, PostgreSQL ERD, migrations, ACID transactions, indexing & EXPLAIN ANALYZE)',
-              'Test each assistant with 1 realistic question from Week 1 workshops and verify helpful, concise explanations',
-            ],
-          },
-        ],
-        htPrefixes: ['HT-01'],
-        extraTip:
-          'Write System Instructions for your 4 CodeMie Mentors telling them: "Explain the why and trade-offs first, point out pitfalls, and help me write the code myself rather than dumping large unverified blocks."',
-      }),
+      PHASE_1_HOME_TASK,
     ],
   },
   {
@@ -862,8 +913,14 @@ const JS_FULLSTACK_MODULES = [
         id: 'project-architecture-and-backlog',
         title: 'Architecture & Skill-Distributed Backlog',
         audience: 'education-team',
-        sourceFile: 'aurora_project.md',
-        markdown: joinSections(projSections, ['5. Architecture', '6. Implementation Plan (Skill-Distributed Ticket Backlog)']),
+        sourceFile: 'aurora_project.md · Home Tasks I–VI',
+        markdown: [
+          joinSections(projSections, ['5. Architecture']),
+          ``,
+          `---`,
+          ``,
+          buildSyncedBacklogMarkdown(),
+        ].join('\n'),
       },
       {
         id: 'project-roadmap-and-stories',
@@ -879,11 +936,7 @@ const JS_FULLSTACK_MODULES = [
         sourceFile: 'aurora_ui_schema.md',
         markdown: stripLeadingHash(auroraUiSchemaMd),
       },
-      ...buildAuroraArenaPhaseModules({
-        buildPhaseMaterialsPage,
-        buildPhaseAdditionalMaterialsPage,
-        buildAuroraArenaPhaseHomeTask,
-      }),
+      ...AURORA_PHASE_MODULES,
     ],
   },
   {
