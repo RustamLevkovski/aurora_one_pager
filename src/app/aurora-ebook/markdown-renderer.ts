@@ -80,6 +80,140 @@ function splitTableRow(line: string): string[] {
   return trimmed.split('|').map((c) => c.trim());
 }
 
+function renderVisualDiagram(mermaidCode: string): string {
+  // 1. Aurora Arena System Architecture Diagram
+  if (mermaidCode.includes('AWS_VPC') && mermaidCode.includes('RDS')) {
+    return `
+<div class="eb-diagram">
+  <div class="eb-diagram-title">Aurora Arena — End-to-End AWS System Architecture</div>
+  <div class="eb-diagram-stack">
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">1. Client</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-accent"><strong>User Browser</strong><span>Angular SPA · MediaRecorder · X-Ray Drawer</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ HTTPS</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">2. Edge &amp; Routing</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node"><strong>AWS CloudFront + WAF</strong><span>TLS, CDN &amp; Edge Firewall</span></div>
+        <div class="eb-diag-node"><strong>AWS S3 (SPA)</strong><span>Static Angular Assets</span></div>
+        <div class="eb-diag-node"><strong>Nginx / ALB</strong><span>Routes <code>/api/*</code> to Backend</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ /api/*</div>
+    <div class="eb-diag-layer is-highlight">
+      <span class="eb-diag-tag">3. Application Tier (AWS EC2 / ECS Fargate · NestJS)</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node"><strong>Security Layer</strong><span>Helmet · CORS · JWT · RBAC · Rate Limit</span></div>
+        <div class="eb-diag-node"><strong>REST &amp; Auth API</strong><span>Questions · Flashcards · Notes · Profile</span></div>
+        <div class="eb-diag-node"><strong>SSE Gateway</strong><span>Pressure Room · Live Blitz · X-Ray</span></div>
+        <div class="eb-diag-node"><strong>Structured Logger</strong><span>Correlation IDs &amp; Telemetry</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Data · AI · Async</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">4. Data, AI &amp; Cloud Services</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-emerald"><strong>AWS RDS PostgreSQL</strong><span>Primary Relational DB (TLS)</span></div>
+        <div class="eb-diag-node is-emerald"><strong>Redis / ElastiCache</strong><span>Cache-Aside · Revocation · Pub/Sub</span></div>
+        <div class="eb-diag-node is-violet"><strong>Groq API</strong><span>Whisper v3 Turbo STT + LLM /10 Grading</span></div>
+        <div class="eb-diag-node"><strong>S3 · Secrets · Lambda · SES · CloudWatch</strong><span>Avatars · Secrets · Weekly Digest · Logs</span></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+  }
+
+  // 2. Aurora Arena Page Navigation Map
+  if (mermaidCode.includes('Candidate Dashboard') && mermaidCode.includes('Question Bank')) {
+    return `
+<div class="eb-diagram">
+  <div class="eb-diagram-title">Aurora Arena — Page Navigation &amp; Role Map</div>
+  <div class="eb-diagram-stack">
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Entry Points</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-accent"><strong>1. Auth (<code>/auth</code>)</strong><span>Email/Password + Google OAuth</span></div>
+        <div class="eb-diag-node"><strong>Guest QR Scan</strong><span>Nickname only → Live Blitz</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Authenticated Session</div>
+    <div class="eb-diag-layer is-highlight">
+      <span class="eb-diag-tag">Core Hub</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-accent"><strong>2. Candidate Dashboard (<code>/dashboard</code>)</strong><span>Readiness Score · Skill Radar · Learning Roadmap · Profile</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Practice &amp; Role Workspaces</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Candidate Practice</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node"><strong>3. Question Bank</strong><span><code>/questions</code></span></div>
+        <div class="eb-diag-node"><strong>4. Flashcards</strong><span><code>/practice/flashcards</code></span></div>
+        <div class="eb-diag-node"><strong>5. Timed Quiz</strong><span><code>/practice/quiz</code></span></div>
+        <div class="eb-diag-node is-violet"><strong>6. Pressure Room</strong><span><code>/practice/pressure-room</code></span></div>
+        <div class="eb-diag-node"><strong>7. Live Blitz</strong><span><code>/blitz</code></span></div>
+      </div>
+    </div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Role-Gated Workspaces</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-emerald"><strong>8. Mentor Cohort</strong><span><code>/mentor</code> · MENTOR</span></div>
+        <div class="eb-diag-node is-emerald"><strong>9. Admin &amp; Audit</strong><span><code>/admin</code> · ADMIN</span></div>
+        <div class="eb-diag-node"><strong>10. X-Ray Drawer</strong><span>Slide-Over · MENTOR / ADMIN</span></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+  }
+
+  // 3. Generic Educational Project Schema
+  if (mermaidCode.includes('Client / UI Layer') && mermaidCode.includes('AI Augmentation Layer')) {
+    return `
+<div class="eb-diagram">
+  <div class="eb-diagram-title">Aurora — Universal 6-Layer Educational Project Schema</div>
+  <div class="eb-diagram-stack">
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">1. Client / UI</span>
+      <div class="eb-diag-nodes"><div class="eb-diag-node is-accent"><strong>Client / UI Layer</strong><span>SPA · Forms · State · Custom Primitives · Analytics Views</span></div></div>
+    </div>
+    <div class="eb-diag-arrow">↓</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">2. Edge &amp; Security</span>
+      <div class="eb-diag-nodes"><div class="eb-diag-node"><strong>Edge &amp; Security Layer</strong><span>CDN · WAF · HTTPS/TLS · CORS · Rate Limiting</span></div></div>
+    </div>
+    <div class="eb-diag-arrow">↓</div>
+    <div class="eb-diag-layer is-highlight">
+      <span class="eb-diag-tag">3. Application &amp; API</span>
+      <div class="eb-diag-nodes"><div class="eb-diag-node is-accent"><strong>Application &amp; API Layer</strong><span>REST + Real-Time/SSE · Auth &amp; RBAC · Strict Validation</span></div></div>
+    </div>
+    <div class="eb-diag-arrow">↓</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">4. Persistence, AI &amp; Ops</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-emerald"><strong>Data &amp; Storage</strong><span>SQL/NoSQL DB · Cache · Object Storage · Secrets</span></div>
+        <div class="eb-diag-node is-violet"><strong>AI Augmentation</strong><span>Approved AI Gateway · RAG · Streaming · Workflows</span></div>
+        <div class="eb-diag-node"><strong>Observability &amp; CI/CD</strong><span>Structured JSON Logs · Tracing · Automated Pipeline</span></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+  }
+
+  // Fallback for any other mermaid block: parse labeled nodes cleanly
+  const nodeMatches = [...mermaidCode.matchAll(/([A-Za-z0-9_]+)\s*[\[(]+["']?([^"'\])]+)["']?[\])]+/g)];
+  if (nodeMatches.length > 0) {
+    const cards = nodeMatches
+      .map((m) => `<div class="eb-diag-node"><strong>${escapeHtml(m[2])}</strong></div>`)
+      .join('');
+    return `<div class="eb-diagram"><div class="eb-diag-nodes">${cards}</div></div>`;
+  }
+
+  return `<div class="eb-code-block"><div class="eb-code-header"><span class="eb-code-lang">diagram</span></div><pre><code>${escapeHtml(mermaidCode)}</code></pre></div>`;
+}
+
 export function renderEbookMarkdown(markdown: string): string {
   if (!markdown) return '';
   const lines = markdown.replace(/\r\n/g, '\n').split('\n');
@@ -108,7 +242,12 @@ export function renderEbookMarkdown(markdown: string): string {
         i++;
       }
       if (i < lines.length) i++; // consume closing ```
-      const codeHtml = escapeHtml(codeLines.join('\n'));
+      const rawCode = codeLines.join('\n');
+      if (lang.toLowerCase() === 'mermaid') {
+        out.push(renderVisualDiagram(rawCode));
+        continue;
+      }
+      const codeHtml = escapeHtml(rawCode);
       out.push(
         `<div class="eb-code-block"><div class="eb-code-header"><span class="eb-code-lang">${escapeHtml(lang)}</span></div><pre><code>${codeHtml}</code></pre></div>`
       );
