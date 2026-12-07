@@ -115,6 +115,24 @@ export function renderEbookMarkdown(markdown: string): string {
       continue;
     }
 
+    // Collapsible expand panel :::details <Title>
+    const detailsMatch = /^:::details\s+(.+)$/i.exec(trimmed);
+    if (detailsMatch) {
+      const summaryTitle = detailsMatch[1].trim();
+      const bodyLines: string[] = [];
+      i++;
+      while (i < lines.length && lines[i].trim() !== ':::') {
+        bodyLines.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++; // consume :::
+      const innerHtml = renderEbookMarkdown(bodyLines.join('\n'));
+      out.push(
+        `<details class="eb-details"><summary class="eb-details-summary"><span class="eb-details-chevron">▸</span><span>${renderInline(summaryTitle)}</span></summary><div class="eb-details-body">${innerHtml}</div></details>`
+      );
+      continue;
+    }
+
     // Docusaurus admonition :::caution / :::important / :::tip / :::note
     const admMatch = /^:::(caution|important|tip|note|info)(?:\s+(.*))?$/i.exec(trimmed);
     if (admMatch) {

@@ -697,6 +697,66 @@
     .eb-admonition-title { color: var(--eb-note-title); }
   }
 
+  /* Collapsible Expand Panels (:::details) */
+  .eb-details {
+    margin: 0.75rem 0;
+    border-radius: 8px;
+    border: 1px solid var(--eb-border);
+    background: var(--eb-surface);
+    overflow: hidden;
+    transition: border-color 140ms ease;
+
+    &[open] {
+      border-color: var(--eb-border-strong);
+
+      .eb-details-chevron {
+        transform: rotate(90deg);
+        color: var(--eb-accent);
+      }
+    }
+  }
+
+  .eb-details-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--eb-text-strong);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--eb-hover);
+    }
+  }
+
+  .eb-details-chevron {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--eb-muted);
+    transition: transform 160ms ease, color 160ms ease;
+    flex-shrink: 0;
+  }
+
+  .eb-details-body {
+    padding: 4px 18px 14px 36px;
+    border-top: 1px solid var(--eb-border);
+    font-size: 14px;
+
+    .eb-p:last-child,
+    .eb-ul:last-child,
+    .eb-ol:last-child {
+      margin-bottom: 0;
+    }
+  }
+
   .eb-ul {
     list-style: disc;
     padding-left: 1.5rem;

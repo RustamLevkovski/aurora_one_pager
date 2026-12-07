@@ -162,11 +162,23 @@ function findSection(sections, startsWith) {
   return sections.find((s) => s.title.toLowerCase().startsWith(startsWith.toLowerCase()));
 }
 
-function joinSections(sections, prefixes) {
+function joinSections(sections, prefixes, renumber = false) {
+  let idx = 0;
   return prefixes
     .map((p) => {
       const s = findSection(sections, p);
-      return s ? `## ${s.title}\n\n${s.body}` : '';
+      if (!s) return '';
+      if (!renumber) return `## ${s.title}\n\n${s.body}`;
+      idx++;
+      const oldNumMatch = /^(\d+)\.\s+(.*)$/.exec(s.title);
+      if (!oldNumMatch) return `## ${s.title}\n\n${s.body}`;
+      const oldNum = oldNumMatch[1];
+      const newTitle = `${idx}. ${oldNumMatch[2]}`;
+      const renumberedBody = s.body.replace(
+        new RegExp(`^(###\\s+)${oldNum}\\.(\\d+)`, 'gm'),
+        `$1${idx}.$2`
+      );
+      return `## ${newTitle}\n\n${renumberedBody}`;
     })
     .filter(Boolean)
     .join('\n\n---\n\n');
@@ -611,21 +623,96 @@ function buildPhaseMaterialsPage(id, phaseTitle, intro, linksMarkdown) {
   };
 }
 
+const EPAM_SELF_PACED = {
+  ts: `- [TypeScript Learning Journey (EPAM Learn)](https://learn.epam.com/catalog/detailsPage?id=d5e343cc-f5a2-43f1-9696-7acbaa0d34f5)`,
+  angular: `- [Angular Fundamentals Self-Paced (EPAM Learn)](https://learn.epam.com/catalog/detailsPage?id=3d84ce72-efc5-426d-838b-ff1e1ab95809)`,
+  node: `- [Node.js (EPAM Learn)](https://learn.epam.com/catalog/detailsPage?id=f6759197-cdf4-4bc5-a79f-987b12ae327c)`,
+  aws: `- [CloudX Associate: AWS Developer Self-Paced (EPAM Learn)](https://learn.epam.com/catalog/detailsPage?id=3b5840a6-f71e-4d19-b494-baaf1e8c2d3d)`,
+  sql: `- [SQL Learning Path (EPAM Learn)](https://learn.epam.com/myLearning/path?rootId=48723740)`,
+  nosql: `- [NoSQL Course (EPAM eLearn)](https://elearn.epam.com/courses/course-v1:EPAM+DEMP_NoSQL+0521/jump_to/block-v1:EPAM+DEMP_NoSQL+0521+type@sequential+block@118e71956a3d4abaa22829f2f59a9b45)`,
+  ai: `- [AI for SDLC Self-Study (EPAM Learn)](https://learn.epam.com/catalog/detailsPage?id=f8faf520-90cd-4ea7-9b63-bc07b41d307a)`,
+};
+
+const PHASE_ADDITIONAL_MATERIALS = {
+  'phase-2-additional-materials': {
+    courses: [EPAM_SELF_PACED.ts, EPAM_SELF_PACED.angular, EPAM_SELF_PACED.node, EPAM_SELF_PACED.sql],
+    resources: [
+      `- [Angular Official Docs — Architecture & Standalone Components](https://angular.dev/)`,
+      `- [NestJS Official Docs — Modules, Controllers & Providers](https://docs.nestjs.com/)`,
+      `- [PostgreSQL Official Documentation](https://www.postgresql.org/docs/current/)`,
+      `- [Refactoring Guru — Software Design Patterns & SOLID](https://refactoring.guru/design-patterns)`,
+      `- [The Twelve-Factor App](https://12factor.net/)`,
+    ],
+  },
+  'phase-3-additional-materials': {
+    courses: [EPAM_SELF_PACED.node, EPAM_SELF_PACED.aws, EPAM_SELF_PACED.nosql, EPAM_SELF_PACED.sql],
+    resources: [
+      `- [Docker Official Docs — Multi-Stage Builds & Best Practices](https://docs.docker.com/build/building/best-practices/)`,
+      `- [AWS Documentation — EC2, IAM, VPC & RDS](https://docs.aws.amazon.com/)`,
+      `- [NGINX Reverse Proxy Documentation](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)`,
+      `- [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)`,
+      `- [GitLab CI/CD Official Documentation](https://docs.gitlab.com/ee/ci/)`,
+    ],
+  },
+  'phase-4-ai-additional-materials': {
+    courses: [EPAM_SELF_PACED.ai, EPAM_SELF_PACED.angular, EPAM_SELF_PACED.node, EPAM_SELF_PACED.sql],
+    resources: [
+      `- [Angular Official Docs — Signals, Forms & Route Guards](https://angular.dev/guide/signals)`,
+      `- [NestJS Official Docs — Guards, RBAC & Validation](https://docs.nestjs.com/security/authorization)`,
+      `- [OWASP Broken Object Level Authorization (IDOR)](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)`,
+      `- [Conventional Comments — Constructive Code Reviews](https://conventionalcomments.org/)`,
+      `- [Prompt Engineering Guide](https://www.promptingguide.ai/)`,
+    ],
+  },
+  'phase-5-audit-additional-materials': {
+    courses: [EPAM_SELF_PACED.ai, EPAM_SELF_PACED.nosql, EPAM_SELF_PACED.sql, EPAM_SELF_PACED.aws],
+    resources: [
+      `- [Groq API & Whisper Speech-to-Text Documentation](https://console.groq.com/docs/overview)`,
+      `- [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)`,
+      `- [Use The Index, Luke! — SQL Indexing & Query Tuning](https://use-the-index-luke.com/)`,
+      `- [Redis Docs — Cache-Aside Pattern](https://redis.io/glossary/cache-aside/)`,
+      `- [Chrome Developers — Lighthouse Performance Auditing](https://developer.chrome.com/docs/lighthouse/overview/)`,
+    ],
+  },
+  'phase-6-uat-additional-materials': {
+    courses: [EPAM_SELF_PACED.ai, EPAM_SELF_PACED.aws, EPAM_SELF_PACED.angular, EPAM_SELF_PACED.node],
+    resources: [
+      `- [OWASP Top 10 Web Application Security Risks](https://owasp.org/www-project-top-10/)`,
+      `- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)`,
+      `- [Grafana k6 — Load Testing Documentation](https://grafana.com/docs/k6/latest/)`,
+      `- [Martin Fowler — Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)`,
+      `- [AWS CloudWatch Documentation](https://docs.aws.amazon.com/cloudwatch/)`,
+    ],
+  },
+};
+
 function buildPhaseAdditionalMaterialsPage(id, phaseTitle) {
+  const curated = PHASE_ADDITIONAL_MATERIALS[id];
+  const coursesList = curated ? curated.courses : Object.values(EPAM_SELF_PACED);
+  const resourcesList = curated
+    ? curated.resources
+    : [
+        `- [Angular Official Documentation](https://angular.dev/)`,
+        `- [NestJS Official Documentation](https://docs.nestjs.com/)`,
+        `- [AWS Documentation](https://aws.amazon.com/)`,
+      ];
+
   return {
     id,
     title: 'Additional materials',
     audience: 'all',
     markdown: [
-      `> **${phaseTitle} — EPAM Learn Self-Paced Courses**`,
+      `> **${phaseTitle} — EPAM Self-Paced Courses & Official Documentation**`,
       ``,
-      `:::note`,
-      `Curated links to **EPAM Learn** self-paced courses and supplementary deep-dive modules for **${phaseTitle}** will be added here by the Program Coordinator.`,
-      `:::`,
+      `## EPAM Self-Paced Courses`,
       ``,
-      `## Planned Self-Paced Courses`,
+      ...coursesList,
       ``,
-      `- *EPAM Learn course links will be provided later.*`,
+      `---`,
+      ``,
+      `## Official Documentation & Useful Resources`,
+      ``,
+      ...resourcesList,
     ].join('\n'),
   };
 }
@@ -758,7 +845,11 @@ function buildSyncedBacklogMarkdown() {
   }).join('\n\n---\n\n');
 
   return [
-    `## 6. Skill-Distributed Ticket Backlog (Synced from Home Tasks I–VI)`,
+    `## 2. Skill-Distributed Ticket Backlog (Synced from Home Tasks I–VI)`,
+    ``,
+    `:::note`,
+    `**Recommended Estimations:** Story Points and ticket splits below are recommended baselines and may be adjusted based on the real project situation, squad velocity, and Sprint Retrospective feedback.`,
+    `:::`,
     ``,
     `> **Source of Truth:** Automatically synchronized from the **Home Tasks** in Phases **I – VI** (**${totalTickets} tickets · ${totalSp} SP total**) following the *Shared Learning Opportunities* rule.`,
     ``,
@@ -915,7 +1006,7 @@ const JS_FULLSTACK_MODULES = [
         audience: 'education-team',
         sourceFile: 'aurora_project.md · Home Tasks I–VI',
         markdown: [
-          joinSections(projSections, ['5. Architecture']),
+          joinSections(projSections, ['5. Architecture'], true),
           ``,
           `---`,
           ``,
@@ -924,10 +1015,18 @@ const JS_FULLSTACK_MODULES = [
       },
       {
         id: 'project-roadmap-and-stories',
-        title: '8-Week Roadmap, User Stories & DoD',
+        title: 'Roadmap, User Stories & DoD',
         audience: 'all',
         sourceFile: 'aurora_project.md',
-        markdown: joinSections(projSections, ['7. Timelines (8-Week Roadmap)', '8. Key User Stories (End-to-End User Flows)', '9. Non-Functional Requirements, Definition of Done & Risk Matrix', '10. Summary']),
+        markdown: joinSections(
+          projSections,
+          [
+            '7. Timelines (8-Week Roadmap)',
+            '8. Key User Stories (End-to-End User Flows)',
+            '9. Non-Functional Requirements, Definition of Done & Risk Matrix',
+          ],
+          true
+        ),
       },
       {
         id: 'project-ui-schema',
