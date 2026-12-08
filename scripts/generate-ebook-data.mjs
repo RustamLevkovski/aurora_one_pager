@@ -777,7 +777,7 @@ function buildAuroraArenaPhaseHomeTask({
 
   const scopeSection = [
     `## Scope (${phaseBadge})`,
-    ...scopeBullets.map((b) => `- ${b}`),
+    ...scopeBullets.map((b) => (b.startsWith('\n') ? b : `- ${b}`)),
   ].join('\n');
 
   const backlogSection = buildBacklogTasksMarkdown(epicSummary, backlogItems);
