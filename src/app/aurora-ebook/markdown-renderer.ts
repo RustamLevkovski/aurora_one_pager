@@ -214,6 +214,201 @@ function renderVisualDiagram(mermaidCode: string): string {
   return `<div class="eb-code-block"><div class="eb-code-header"><span class="eb-code-lang">diagram</span></div><pre><code>${escapeHtml(mermaidCode)}</code></pre></div>`;
 }
 
+function renderHomeTaskSchema(schemaId: string): string {
+  switch (schemaId) {
+    case 'ht-1-workshops':
+      return `
+<div class="eb-diagram">
+  <div class="eb-diagram-title">Week 1 — Onboarding &amp; 4 Personal CodeMie Mentor Assistants</div>
+  <div class="eb-diagram-stack">
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Step 1 · Local Readiness (Every Student)</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-accent"><strong>Workstation Setup</strong><span>Node.js LTS · Git · Angular CLI · NestJS CLI</span></div>
+        <div class="eb-diag-node"><strong>Aurora Standards</strong><span>Golden Standards · GitLab Monorepo · UI Schema</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Create 4 Plain CodeMie Mentors (ONB-01)</div>
+    <div class="eb-diag-layer is-highlight">
+      <span class="eb-diag-tag">Step 2 · Personal CodeMie Mentor Squad</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-accent"><strong>#1 Angular Mentor</strong><span>Standalone · OnPush · Signals · RxJS · TestBed</span></div>
+        <div class="eb-diag-node is-accent"><strong>#2 FE &amp; Web Dev Mentor</strong><span>TS · Event Loop · Web Vitals · A11y · FE OWASP</span></div>
+        <div class="eb-diag-node is-emerald"><strong>#3 NestJS &amp; BE Mentor</strong><span>Request Lifecycle · DTOs · Auth/RBAC · Supertest</span></div>
+        <div class="eb-diag-node is-emerald"><strong>#4 BE Arch &amp; SQL Mentor</strong><span>Layered Arch · ERD · Migrations · ACID · EXPLAIN</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Ready for Week 2 Architecture Sprint</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Outcome</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-violet"><strong>Aligned Cohort</strong><span>Shared vocabulary, verified tooling &amp; coaching assistants ready for Phase II</span></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+    case 'ht-2-foundation':
+      return `
+<div class="eb-diagram">
+  <div class="eb-diagram-title">Week 2 — Collaborative Architecture &amp; First Release Cadence (Mon → Fri)</div>
+  <div class="eb-diagram-stack">
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Mon – Wed AM · Every Student (Local Repo / Branch)</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-accent"><strong>ARCH-FE-01</strong><span>FE Diagram + Local Angular Skeleton</span></div>
+        <div class="eb-diag-node is-emerald"><strong>ARCH-BE-01</strong><span>BE Diagram + Local NestJS Skeleton</span></div>
+        <div class="eb-diag-node is-emerald"><strong>ARCH-DB-01</strong><span>SQL ERD from Mock Data + Migrations</span></div>
+        <div class="eb-diag-node is-violet"><strong>CONN-01</strong><span>Verified FE ↔ BE &amp; BE ↔ SQL DB Test</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Wed PM · Squad Alignment Call</div>
+    <div class="eb-diag-layer is-highlight">
+      <span class="eb-diag-tag">Wed PM &amp; Thu · Convergence &amp; Mentor Defense (ARCH-ADR-01)</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-accent"><strong>Wed PM: Final Design + ADR</strong><span>Compare proposals → 1 unified FE/BE/DB design + written argumentation</span></div>
+        <div class="eb-diag-node is-violet"><strong>Thu: Architecture Review Workshop</strong><span>Present &amp; defend trade-offs + live FE↔BE↔DB demo to Mentors</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Fri · First Formal Weekly Release</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Friday · REL-W2 (v0.1.0)</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-emerald"><strong>Release Ticket &amp; Formal Sign-Off</strong><span>TL + Peer/QA + PO Sign-Off → Merge to <code>main</code> → 15m Smoke Test</span></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+    case 'ht-3-core-aws':
+      return `
+<div class="eb-diagram">
+  <div class="eb-diagram-title">Week 3 — Hybrid AWS Multi-Environment &amp; Auth Security Architecture</div>
+  <div class="eb-diagram-stack">
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Single Source of Truth · GitLab Monorepo + CI/CD</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-accent"><strong>Squad-Split Plain Auth</strong><span><code>US-01a</code> Forms · <code>US-01b</code> BE Routes &amp; CORS</span></div>
+        <div class="eb-diag-node is-violet"><strong>Every Student · Auth Security</strong><span><code>AUTH-SEC-01</code> JWT · OAuth · bcrypt · Redis</span></div>
+        <div class="eb-diag-node"><strong>Every Student · +2 CodeMie Mentors</strong><span><code>AI-CM-03</code> AWS Mentor · OWASP Top 10 Mentor</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Automated CI/CD (INF-03c)</div>
+    <div class="eb-diag-layer is-highlight">
+      <span class="eb-diag-tag">Dual AWS Deployment Targets (Every Student Builds Personal Sandbox)</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-emerald"><strong>Coordinator Prod AWS Account</strong><span>Merge to <code>main</code> → Prod EC2 (Docker + Nginx) → <code>aurora_prod</code> DB</span></div>
+        <div class="eb-diag-node is-accent"><strong>Student Free-Tier AWS Accounts</strong><span><code>workflow_dispatch</code> → <code>aurora_&lt;student&gt;</code> EC2 ($1 Alert) → isolated RDS DB (TLS)</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Thu Mentor AWS Workshop → Fri REL-W3 (v0.2.0)</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Expected Result</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-emerald"><strong>Live Authenticated App on AWS EC2 + RDS</strong><span>Signed off in <code>REL-W3</code> with Email/Google Login, JWT Refresh &amp; Logout</span></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+    case 'ht-4-ai-workflow':
+      return `
+<div class="eb-diagram">
+  <div class="eb-diagram-title">Week 4 — Plain CodeMie Coding Workflow &amp; Human-in-the-Loop MR Flow</div>
+  <div class="eb-diagram-stack">
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">1. Week 4 Feature Tickets</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node"><strong>US-03</strong><span>Question Bank</span></div>
+        <div class="eb-diag-node"><strong>US-04</strong><span>Leitner Flashcards</span></div>
+        <div class="eb-diag-node"><strong>US-10</strong><span>Personal Notes (IDOR)</span></div>
+        <div class="eb-diag-node"><strong>US-PROFILE-01</strong><span>User Profile</span></div>
+        <div class="eb-diag-node is-accent"><strong>US-ROLES-01</strong><span>3 Roles (CANDIDATE / MENTOR / ADMIN)</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Plain CodeMie Workflow (AI-CM-04a + AI-CM-04b)</div>
+    <div class="eb-diag-layer is-highlight">
+      <span class="eb-diag-tag">2. Automated Code Generation &amp; GitLab Push</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-violet"><strong>Angular Code Gen Assistant</strong><span>Repo RAG · Standalone · OnPush · Signals</span></div>
+        <div class="eb-diag-node is-violet"><strong>NestJS Code Gen Assistant</strong><span>Repo RAG · DTOs · RBAC · TypeORM</span></div>
+        <div class="eb-diag-node is-accent"><strong>GitLab Pusher Assistant</strong><span>GitLab PAT → Branch → Commit → Open MR</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Mandatory Student Ownership (CR-HITL-01)</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">3. Human-in-the-Loop Review &amp; Friday Release</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-emerald"><strong>Students Conduct Code Review</strong><span>5-Layer Checklist · Fix Hallucinations · Green CI → <code>REL-W4 (v0.3.0)</code></span></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+    case 'ht-5-upgraded-workflow':
+      return `
+<div class="eb-diagram">
+  <div class="eb-diagram-title">Week 5 — Upgraded Multi-Assistant CodeMie Pipeline &amp; Signature Features</div>
+  <div class="eb-diagram-stack">
+    <div class="eb-diag-layer is-highlight">
+      <span class="eb-diag-tag">Upgraded CodeMie SDLC Pipeline (AI-CM-05a + AI-CM-05b)</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node"><strong>1. Code Gen</strong><span>Angular + NestJS Assistants</span></div>
+        <div class="eb-diag-node is-violet"><strong>2. QA &amp; Testing Assistant</strong><span>Auto TestBed / Jest / Supertest</span></div>
+        <div class="eb-diag-node is-violet"><strong>3. FE &amp; BE Review Assistants</strong><span>Golden Rules · Leaks · OWASP</span></div>
+        <div class="eb-diag-node is-accent"><strong>4. GitLab Pusher</strong><span>Opens MR + Review &amp; Test Report</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Human Approval + Green CI → AWS EC2 + RDS</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Delivered Signature Features &amp; Audit</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-violet"><strong>US-06 · Pressure Room</strong><span>MediaRecorder → Groq Whisper → Groq LLM /10 + Round 2</span></div>
+        <div class="eb-diag-node is-accent"><strong>US-08 · Analytics Board</strong><span>Readiness Score · Skill Radar · Session History</span></div>
+        <div class="eb-diag-node is-emerald"><strong>US-09 · Learning Roadmap</strong><span>11-Track Roadmap + Persisted AI Study Plan</span></div>
+        <div class="eb-diag-node"><strong>PERF-AUDIT-01 &amp; REL-W5</strong><span>EXPLAIN · Redis · Lighthouse · <code>v0.4.0</code></span></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+    case 'ht-6-final-launch':
+      return `
+<div class="eb-diagram">
+  <div class="eb-diagram-title">Week 6 (Final Week) — Complete SDLC Loop, Audits, Fixes &amp; Customer Demo</div>
+  <div class="eb-diagram-stack">
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Complete End-to-End CodeMie Pipeline (AI-CM-06)</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-violet"><strong>Jira / GitLab Board Reader</strong><span>Pulls Tickets &amp; AC</span></div>
+        <div class="eb-diag-node"><strong>Code Gen → QA → Review → Push</strong><span>Weeks 4–5 Pipeline</span></div>
+        <div class="eb-diag-node is-violet"><strong>Documentation Assistant</strong><span>Updates README, API Docs &amp; Release Notes</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Parallel Quality, Perf &amp; Security Tracks</div>
+    <div class="eb-diag-layer is-highlight">
+      <span class="eb-diag-tag">UAT &amp; Individual Audits (Defended at Mid-Week Workshop)</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-accent"><strong>UAT-01 · Plain UAT Scenarios</strong><span>End-to-End Cross-Role Testing</span></div>
+        <div class="eb-diag-node is-emerald"><strong>PERF-IND-01 (Every Student)</strong><span>Performance Analysis + Improvement Plan</span></div>
+        <div class="eb-diag-node is-violet"><strong>SEC-IND-01 (Every Student)</strong><span>OWASP Top 10 &amp; LLM Security Audit Report</span></div>
+      </div>
+    </div>
+    <div class="eb-diag-arrow">↓ Friday Cut-Off: Push All Perf, Security &amp; UAT Fixes (BUG-05)</div>
+    <div class="eb-diag-layer">
+      <span class="eb-diag-tag">Final Launch &amp; Customer Demo</span>
+      <div class="eb-diag-nodes">
+        <div class="eb-diag-node is-emerald"><strong>REL-W6 · Final Release v1.0.0</strong><span>Formal Sign-Off → Live AWS EC2 + RDS → <strong>Customer Demo Day</strong></span></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+    default:
+      return '';
+  }
+}
+
 export function renderEbookMarkdown(markdown: string): string {
   if (!markdown) return '';
   const lines = markdown.replace(/\r\n/g, '\n').split('\n');
@@ -251,6 +446,15 @@ export function renderEbookMarkdown(markdown: string): string {
       out.push(
         `<div class="eb-code-block"><div class="eb-code-header"><span class="eb-code-lang">${escapeHtml(lang)}</span></div><pre><code>${codeHtml}</code></pre></div>`
       );
+      continue;
+    }
+
+    // Visual Home Task schema :::schema <id>
+    const schemaMatch = /^:::schema\s+([a-z0-9-]+)\s*$/i.exec(trimmed);
+    if (schemaMatch) {
+      const html = renderHomeTaskSchema(schemaMatch[1].toLowerCase());
+      if (html) out.push(html);
+      i++;
       continue;
     }
 

@@ -756,6 +756,7 @@ function buildAuroraArenaPhaseHomeTask({
   id,
   title,
   phaseBadge,
+  schemaId,
   vision,
   scopeBullets,
   epicSummary,
@@ -798,6 +799,7 @@ function buildAuroraArenaPhaseHomeTask({
       ``,
       vision,
       ``,
+      schemaId ? `:::schema ${schemaId}\n` : '',
       scopeSection,
       ``,
       backlogSection ? `---\n\n${backlogSection}` : '',
@@ -869,6 +871,7 @@ const PHASE_1_HOME_TASK = buildAuroraArenaPhaseHomeTask({
   id: 'phase-1-home-task',
   title: 'Home Task',
   phaseBadge: 'Week 1 · I. Intensive Workshops',
+  schemaId: 'ht-1-workshops',
   vision:
     'Align the entire squad on shared engineering vocabulary, Agile delivery rhythm, full-stack architecture mental models, and personal AI-native mentoring workflows in **EPAM CodeMie** before writing the first line of Aurora Arena code.',
   scopeBullets: [

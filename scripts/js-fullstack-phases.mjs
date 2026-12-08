@@ -33,6 +33,7 @@ export function buildAuroraArenaPhaseModules({
           id: 'phase-2-home-task',
           title: 'Home Task',
           phaseBadge: 'Phase II · Foundation, Architecture & First Weekly Release',
+          schemaId: 'ht-2-foundation',
           vision:
             'Every student independently designs and locally implements **FE Architecture**, **BE Architecture**, **SQL DB Schema**, and **FE ↔ BE ↔ DB connectivity**—then the squad aligns on one unified design with written argumentation, defends it before Mentors on Thursday, and executes their first formal **Weekly Release (`REL-W2`)** into `main` on Friday.',
           scopeBullets: [
@@ -435,6 +436,7 @@ export function buildAuroraArenaPhaseModules({
           id: 'phase-3-home-task',
           title: 'Home Task',
           phaseBadge: 'Phase III · Core Dev, Auth Security & AWS EC2 Deployment',
+          schemaId: 'ht-3-core-aws',
           vision:
             'Deliver a **live, authenticated Aurora Arena application running on AWS EC2 connected to the deployed Amazon RDS PostgreSQL DB**—ensuring **every single student** gains real hands-on mastery of **AWS (EC2, IAM, SG, Docker, CI/CD)** and **Auth Security Mechanics (JWT, Google OAuth, password salting/hashing, Redis caching/revocation)** while splitting plain UI/BE boilerplate across the squad.',
           scopeBullets: [
@@ -590,6 +592,7 @@ export function buildAuroraArenaPhaseModules({
           id: 'phase-4-ai-home-task',
           title: 'Home Task',
           phaseBadge: 'Week 4 · Phase IV — Core Dev & AI Workflow Integration',
+          schemaId: 'ht-4-ai-workflow',
           vision:
             'Transition from plain Q&A mentors to an **automated AI-assisted coding workflow in EPAM CodeMie** (Angular Code Gen + Backend Code Gen + GitLab Pusher with Access Tokens) while keeping **100% Human-in-the-Loop Code Review** owned by students—delivering **Question Bank**, **Flashcards**, **User Profile**, and **3 Roles (`CANDIDATE`, `MENTOR`, `ADMIN`)** live on AWS.',
           scopeBullets: [
@@ -749,6 +752,7 @@ export function buildAuroraArenaPhaseModules({
           id: 'phase-5-audit-home-task',
           title: 'Home Task',
           phaseBadge: 'Week 5 · Phase V — AI Workflow Upgrade, Advanced Features & Audit',
+          schemaId: 'ht-5-upgraded-workflow',
           vision:
             'Upgrade the Week 4 plain CodeMie workflow into a **full multi-assistant SDLC pipeline** by adding **QA & Testing** and **FE & BE Code Review** assistants—and use it to deliver Aurora Arena\'s signature features (**The Pressure Room**, **Analytics Board**, and **Learning Roadmap**) alongside a measurable **Performance & OWASP Audit**.',
           scopeBullets: [
@@ -886,6 +890,7 @@ export function buildAuroraArenaPhaseModules({
           id: 'phase-6-uat-home-task',
           title: 'Home Task',
           phaseBadge: 'Week 6 (Final Week) · Phase VI — UAT, Perf/Security Audits & Production Launch',
+          schemaId: 'ht-6-final-launch',
           vision:
             'Complete the end-to-end **CodeMie SDLC pipeline** (from **Jira/GitLab Board Reader** to **Documentation Assistant**), conduct structured **UAT testing**, have **every student** independently perform a **Performance Analysis** and **Security Audit** to defend at the Workshop, push all fixes by **Friday (`v1.0.0`)**, and deliver a polished **Customer Demo**.',
           scopeBullets: [
