@@ -762,6 +762,7 @@ function buildAuroraArenaPhaseHomeTask({
   epicSummary,
   backlogItems,
   htPrefixes,
+  artifactsBullets,
   extraTip,
 }) {
   if (backlogItems && backlogItems.length > 0) {
@@ -781,6 +782,15 @@ function buildAuroraArenaPhaseHomeTask({
   ].join('\n');
 
   const backlogSection = buildBacklogTasksMarkdown(epicSummary, backlogItems);
+
+  const artifactsSection =
+    artifactsBullets && artifactsBullets.length > 0
+      ? [
+          `## Expected Artifacts (End of ${phaseBadge.split('·')[0].trim()})`,
+          ``,
+          ...artifactsBullets.map((b) => `- ${b}`),
+        ].join('\n')
+      : '';
 
   return {
     id,
@@ -805,6 +815,7 @@ function buildAuroraArenaPhaseHomeTask({
       backlogSection ? `---\n\n${backlogSection}` : '',
       ``,
       blocks ? `---\n\n${blocks}` : '',
+      artifactsSection ? `\n---\n\n${artifactsSection}` : '',
       extraTip ? `\n:::tip\n${extraTip}\n:::` : '',
     ]
       .filter(Boolean)
