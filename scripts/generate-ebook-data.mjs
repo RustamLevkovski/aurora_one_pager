@@ -721,33 +721,31 @@ function buildBacklogTasksMarkdown(epicSummary, backlogItems) {
   if (!backlogItems || backlogItems.length === 0) return '';
   const totalSp = backlogItems.reduce((sum, item) => sum + item.points, 0);
 
-  const summaryTable = [
+  const header = [
     `## Detailed Backlog Tasks (${backlogItems.length} Tickets · ${totalSp} SP)`,
     ``,
     epicSummary,
     ``,
-    `| Ticket | Type | Title | Story Points |`,
-    `|---|---|---|---:|`,
-    ...backlogItems.map(
-      (item) => `| \`${item.id}\` | **${item.type}** | ${item.title} | ${item.points} SP |`
-    ),
+    `*Click any ticket below to expand its **Short Description** and **Definition of Done (DoD)**.*`,
     ``,
   ].join('\n');
 
-  const ticketDetails = backlogItems
+  const ticketPanels = backlogItems
     .map((item) => {
-      const taskLines = item.tasks.map((t, idx) => `- [ ] **T${idx + 1}.** ${t}`).join('\n');
+      const dodLines = item.tasks.map((t) => `- [ ] ${t}`).join('\n');
       return [
-        `### ${item.id} (${item.type} · ${item.points} SP) — ${item.title}`,
-        item.goal ? `\n${item.goal}\n` : '',
-        taskLines,
+        `:::details \`${item.id}\` · **${item.type}** · ${item.points} SP — ${item.title}`,
+        item.goal ? `**Short Description:** ${item.goal}\n` : '',
+        `**Definition of Done (DoD):**`,
+        dodLines,
+        `:::`,
       ]
         .filter(Boolean)
         .join('\n');
     })
     .join('\n\n');
 
-  return `${summaryTable}\n${ticketDetails}`;
+  return `${header}\n${ticketPanels}`;
 }
 
 const COLLECTED_HOME_TASK_BACKLOGS = [];

@@ -286,19 +286,19 @@ function renderHomeTaskSchema(schemaId: string): string {
   <div class="eb-diagram-title">Week 3 — Hybrid AWS Multi-Environment &amp; Auth Security Architecture</div>
   <div class="eb-diagram-stack">
     <div class="eb-diag-layer">
-      <span class="eb-diag-tag">Single Source of Truth · GitLab Monorepo + CI/CD</span>
+      <span class="eb-diag-tag">Single Source of Truth · GitLab Monorepo + CI (Lint · Test · Build)</span>
       <div class="eb-diag-nodes">
         <div class="eb-diag-node is-accent"><strong>Squad-Split Plain Auth</strong><span><code>US-01a</code> Forms · <code>US-01b</code> BE Routes &amp; CORS</span></div>
         <div class="eb-diag-node is-violet"><strong>Every Student · Auth Security</strong><span><code>AUTH-SEC-01</code> JWT · OAuth · bcrypt · PG Revocation → Wed/Thu PR Call</span></div>
         <div class="eb-diag-node"><strong>Every Student · +2 CodeMie Mentors</strong><span><code>AI-CM-03</code> AWS Mentor · OWASP Top 10 Mentor</span></div>
       </div>
     </div>
-    <div class="eb-diag-arrow">↓ Automated CI/CD (INF-03c)</div>
+    <div class="eb-diag-arrow">↓ CI Gate on PR (INF-03c) + Docker Compose Deploy on EC2 (CD Stretch)</div>
     <div class="eb-diag-layer is-highlight">
       <span class="eb-diag-tag">Dual AWS Deployment Targets (Every Student Builds Personal Sandbox)</span>
       <div class="eb-diag-nodes">
-        <div class="eb-diag-node is-emerald"><strong>Coordinator Prod AWS Account</strong><span>Merge to <code>main</code> → Prod EC2 (Docker + Nginx) → <code>aurora_prod</code> DB</span></div>
-        <div class="eb-diag-node is-accent"><strong>Student Free-Tier AWS Accounts</strong><span><code>workflow_dispatch</code> → <code>aurora_&lt;student&gt;</code> EC2 ($1 Alert) → isolated RDS DB (TLS)</span></div>
+        <div class="eb-diag-node is-emerald"><strong>Coordinator Prod AWS Account</strong><span>Friday <code>REL-W3</code> → Prod EC2 (Docker + Nginx) → <code>aurora_prod</code> DB</span></div>
+        <div class="eb-diag-node is-accent"><strong>Student Free-Tier AWS Accounts</strong><span>Docker SSH Pull → <code>aurora_&lt;student&gt;</code> EC2 ($1 Alert) → isolated RDS DB (TLS)</span></div>
       </div>
     </div>
     <div class="eb-diag-arrow">↓ Thu Mentor AWS Workshop → Fri REL-W3 (v0.2.0)</div>
