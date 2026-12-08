@@ -289,7 +289,7 @@ function renderHomeTaskSchema(schemaId: string): string {
       <span class="eb-diag-tag">Single Source of Truth · GitLab Monorepo + CI/CD</span>
       <div class="eb-diag-nodes">
         <div class="eb-diag-node is-accent"><strong>Squad-Split Plain Auth</strong><span><code>US-01a</code> Forms · <code>US-01b</code> BE Routes &amp; CORS</span></div>
-        <div class="eb-diag-node is-violet"><strong>Every Student · Auth Security</strong><span><code>AUTH-SEC-01</code> JWT · OAuth · bcrypt · Redis</span></div>
+        <div class="eb-diag-node is-violet"><strong>Every Student · Auth Security</strong><span><code>AUTH-SEC-01</code> JWT · OAuth · bcrypt · PG Revocation → Wed/Thu PR Call</span></div>
         <div class="eb-diag-node"><strong>Every Student · +2 CodeMie Mentors</strong><span><code>AI-CM-03</code> AWS Mentor · OWASP Top 10 Mentor</span></div>
       </div>
     </div>
