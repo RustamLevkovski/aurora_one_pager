@@ -230,7 +230,7 @@ function renderHomeTaskSchema(schemaId: string): string {
     </div>
     <div class="eb-diag-arrow">↓ Create 4 Plain CodeMie Mentors (ONB-01)</div>
     <div class="eb-diag-layer is-highlight">
-      <span class="eb-diag-tag">Step 2 · Personal CodeMie Mentor Squad</span>
+      <span class="eb-diag-tag">Step 2 · Personal CodeMie Mentor Team</span>
       <div class="eb-diag-nodes">
         <div class="eb-diag-node is-accent"><strong>#1 Angular Mentor</strong><span>Standalone · OnPush · Signals · RxJS · TestBed</span></div>
         <div class="eb-diag-node is-accent"><strong>#2 FE &amp; Web Dev Mentor</strong><span>TS · Event Loop · Web Vitals · A11y · FE OWASP</span></div>
@@ -262,7 +262,7 @@ function renderHomeTaskSchema(schemaId: string): string {
         <div class="eb-diag-node is-violet"><strong>CONN-01</strong><span>Verified FE ↔ BE &amp; BE ↔ SQL DB Test</span></div>
       </div>
     </div>
-    <div class="eb-diag-arrow">↓ Wed PM · Squad Alignment Call</div>
+    <div class="eb-diag-arrow">↓ Wed PM · Team Alignment Call</div>
     <div class="eb-diag-layer is-highlight">
       <span class="eb-diag-tag">Wed PM &amp; Thu · Convergence &amp; Mentor Defense (ARCH-ADR-01)</span>
       <div class="eb-diag-nodes">
@@ -288,7 +288,7 @@ function renderHomeTaskSchema(schemaId: string): string {
     <div class="eb-diag-layer">
       <span class="eb-diag-tag">Single Source of Truth · GitLab Monorepo + CI (Lint · Test · Build)</span>
       <div class="eb-diag-nodes">
-        <div class="eb-diag-node is-accent"><strong>Squad-Split Plain Auth</strong><span><code>US-01a</code> Forms · <code>US-01b</code> BE Routes &amp; CORS</span></div>
+        <div class="eb-diag-node is-accent"><strong>Team-Split Plain Auth</strong><span><code>US-01a</code> Forms · <code>US-01b</code> BE Routes &amp; CORS</span></div>
         <div class="eb-diag-node is-violet"><strong>Every Student · Auth Security</strong><span><code>AUTH-SEC-01</code> JWT · OAuth · bcrypt · PG Revocation → Wed/Thu PR Call</span></div>
         <div class="eb-diag-node"><strong>Every Student · +2 CodeMie Mentors</strong><span><code>AI-CM-03</code> AWS Mentor · OWASP Top 10 Mentor</span></div>
       </div>

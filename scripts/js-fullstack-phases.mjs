@@ -35,13 +35,13 @@ export function buildAuroraArenaPhaseModules({
           phaseBadge: 'Phase II · Foundation, Architecture & First Weekly Release',
           schemaId: 'ht-2-foundation',
           vision:
-            'Every student independently designs and locally implements **FE Architecture**, **BE Architecture**, **SQL DB Schema**, and **FE ↔ BE ↔ DB connectivity**—then the squad aligns on one unified design with written argumentation, defends it before Mentors on Thursday, and executes their first formal **Weekly Release (`REL-W2`)** into `main` on Friday.',
+            'Every student independently designs and locally implements **FE Architecture**, **BE Architecture**, **SQL DB Schema**, and **FE ↔ BE ↔ DB connectivity**—then the team aligns on one unified design with written argumentation, defends it before Mentors on Thursday, and executes their first formal **Weekly Release (`REL-W2`)** into `main` on Friday.',
           scopeBullets: [
             '**GitLab Monorepo & Code Standards:** Single repository (`/frontend`, `/backend`, `/docs`), protected `main` branch, MR template, `tsconfig.base.json`, ESLint, Prettier, and Husky hooks.',
             '**FE Architecture & Skeleton (Angular):** Architecture diagram + local Angular shell with responsive layouts, core lazy-loaded pages, and main reusable UI components.',
             '**BE Architecture & Skeleton (NestJS):** Architecture diagram + local NestJS domain modules, thin Controllers, Service/DTO stubs, `ValidationPipe`, Swagger, and `/health`.',
             '**SQL Database & Connectivity:** Normalized PostgreSQL ERD from provided mock data, versioned migrations + seed scripts, deployed DB, and verified **FE ↔ BE** & **BE ↔ DB** test connections *(run natively with Node.js — Docker starts in Week 3)*.',
-            '\n### Weekly Execution Schedule (Mon → Fri)\n\n| When | Who | Focus | Deliverable |\n|---|---|---|---|\n| **Mon – Wed AM** | **Every Student** *(local branch)* | Design diagrams & implement local FE/BE/DB skeletons + connectivity | Working local `FE ↔ BE ↔ DB` + UML/ERD diagrams |\n| **Wed PM** | **Full Squad** *(group call)* | Compare proposals, choose 1 unified architecture & write argumentation | Agreed design + `docs/adr-01-architecture.md` |\n| **Thursday** | **Squad + Mentors** *(workshop)* | Present & defend final architecture + live connectivity demo | Mentor evaluation & approved adjustments |\n| **Friday** | **Squad + TL + PO** | Prepare **`REL-W2 (v0.1.0)`**, get Formal Sign-Off & merge to `main` | Signed-off release + 15m smoke test |',
+            '\n### Weekly Execution Schedule (Mon → Fri)\n\n| When | Who | Focus | Deliverable |\n|---|---|---|---|\n| **Mon – Wed AM** | **Every Student** *(local branch)* | Design diagrams & implement local FE/BE/DB skeletons + connectivity | Working local `FE ↔ BE ↔ DB` + UML/ERD diagrams |\n| **Wed PM** | **Full Team** *(group call)* | Compare proposals, choose 1 unified architecture & write argumentation | Agreed design + `docs/adr-01-architecture.md` |\n| **Thursday** | **Team + Mentors** *(workshop)* | Present & defend final architecture + live connectivity demo | Mentor evaluation & approved adjustments |\n| **Friday** | **Team + TL + PO** | Prepare **`REL-W2 (v0.1.0)`**, get Formal Sign-Off & merge to `main` | Signed-off release + 15m smoke test |',
           ],
           epicSummary:
             'Phase II collaborative architecture & foundation sprint: **all students** are assigned the same core architecture/connectivity tickets (`ARCH-FE-01`, `ARCH-BE-01`, `ARCH-DB-01`, `CONN-01`) locally Mon–Wed, then converge via `ARCH-ADR-01` and ship via `REL-W2`.',
@@ -112,7 +112,7 @@ export function buildAuroraArenaPhaseModules({
               points: 3,
               goal: 'Synthesize individual proposals into one agreed team architecture, document trade-offs, and pass Mentor evaluation.',
               tasks: [
-                'Wednesday PM: Hold squad group call to compare all FE, BE, and DB proposals and vote/agree on the final unified architecture',
+                'Wednesday PM: Hold team group call to compare all FE, BE, and DB proposals and vote/agree on the final unified architecture',
                 'Write concise Architecture Decision Record (docs/adr-01-architecture.md) documenting the argumentation and rejected alternatives',
                 'Thursday: Present and defend the final solution + live FE↔BE↔DB demo at the Architecture Design Review Workshop and apply Mentor feedback',
               ],
@@ -122,7 +122,7 @@ export function buildAuroraArenaPhaseModules({
               type: 'INFRA',
               title: 'Friday Weekly Release v0.1.0: Release Ticket, Formal Sign-Off & Merge to main',
               points: 2,
-              goal: 'Execute the squad’s first formal Weekly Release following the Aurora Release & Sign-Off process.',
+              goal: 'Execute the team’s first formal Weekly Release following the Aurora Release & Sign-Off process.',
               tasks: [
                 'Create dedicated Weekly Release Ticket (REL-W2) listing all deployed issues/MRs, DB migrations, and rollback plan',
                 'Obtain Formal Sign-Off in ticket comments (Team Lead + Peer/QA + Product Owner)',
@@ -331,9 +331,9 @@ export function buildAuroraArenaPhaseModules({
             ``,
             `:::tip`,
             `**Task Ownership Split (Shared Learning Opportunities):**`,
-            `- **Squad-Split Plain Tasks:** Divide plain Auth UI forms (\`US-01a\`), plain Auth BE boilerplate (\`US-01b\`), and \`CFG-02\` across teammates.`,
-            `- **Mandatory for EVERY Student:** Every student must personally complete **Core Auth Security Mechanics** (\`AUTH-SEC-01\`: JWT, Google OAuth strategy, password salting/hashing, PostgreSQL refresh-token revocation), the **AWS + Docker + EC2 + CI/CD** track (\`INF-03a\`, \`INF-03b\`, \`INF-03c\`), and **2 additional CodeMie Mentor Assistants** (\`AI-CM-03\`: AWS Mentor + OWASP Top 10 FE & BE Mentor).`,
-            `- **Weekly Rhythm:** Hold a **Wed/Thu Squad Auth Demo Call** (every student opens a PR, demos their auth solution, and the team chooses which PR to merge) + present your AWS workflow at the **Thursday Workshop** with Mentors → prepare **Weekly Release Ticket (\`REL-W3\`)** and get **Formal Sign-Off** on **Friday**.`,
+            `- **Team-Split Plain Tasks:** Divide plain Auth UI forms (\`US-01a\`), plain Auth BE boilerplate (\`US-01b\`), and \`CFG-02\` across teammates.`,
+            `- **Mandatory for EVERY Student:** Every student must personally complete **Core Auth Security Mechanics** (\`AUTH-SEC-01\`: JWT, Google OAuth strategy, password salting/hashing, PostgreSQL refresh-token revocation), the **AWS + Docker + EC2 + CI** track (\`INF-03a\`, \`INF-03b\`, \`INF-03c\`), and **2 additional CodeMie Mentor Assistants** (\`AI-CM-03\`: AWS Mentor + OWASP Top 10 FE & BE Mentor).`,
+            `- **Weekly Rhythm:** Hold a **Wed/Thu Team Auth Demo Call** (every student opens a PR, demos their auth solution, and the team chooses which PR to merge) + present your AWS workflow at the **Thursday Workshop** with Mentors → prepare **Weekly Release Ticket (\`REL-W3\`)** and get **Formal Sign-Off** on **Friday**.`,
             `:::`,
             ``,
             `## AWS Multi-Environment Model (Coordinator Prod + Personal Student Sandboxes)`,
@@ -358,7 +358,7 @@ export function buildAuroraArenaPhaseModules({
             ``,
             `---`,
             ``,
-            `## Ticket 2 — \`US-01a\` & \`US-01b\`: Plain Auth Forms & Backend Scaffolding (Squad-Split)`,
+            `## Ticket 2 — \`US-01a\` & \`US-01b\`: Plain Auth Forms & Backend Scaffolding (Team-Split)`,
             `1. **\`US-01a\` (Angular Auth UI & Templates):** Build clean Sign In, Register, Forgot Password, and Logout forms/templates at \`/auth\` with reactive validation and loading/error states.`,
             `2. **\`US-01b\` (NestJS Plain Auth Scaffolding):** Scaffold \`AuthModule\`, \`AuthController\`, \`AuthService\`, \`RegisterDto\`, and \`LoginDto\` (\`class-validator\`) exposing \`POST /api/auth/register\`, \`login\`, \`refresh\`, \`logout\`, and \`forgot-password\`.`,
             ``,
@@ -370,7 +370,7 @@ export function buildAuroraArenaPhaseModules({
             `3. **JWT Access + Rotating Refresh Tokens:** Sign short-lived Access Tokens (\`15m\`) and set rotating Refresh Tokens (\`7d\`) in \`HttpOnly; Secure; SameSite=Strict\` cookies; wire Angular \`authInterceptor\` to auto-refresh on \`401\`.`,
             `4. **Google OAuth 2.0 Strategy:** Configure Passport Google OAuth strategy + callback handler creating/linking user accounts with default \`CANDIDATE\` role.`,
             `5. **Token Revocation in PostgreSQL (No Redis Needed Yet):** Store hashed refresh tokens in a PostgreSQL \`refresh_tokens\` table (\`user_id\`, \`token_hash\`, \`expires_at\`, \`revoked_at\`) so \`logout\` or role changes immediately invalidate active refresh tokens.`,
-            `6. **Open PR & Squad Auth Demo Call (Wed/Thu):** Every student opens a Merge Request, demonstrates and discusses their auth implementation on the squad group call, and the team agrees on **which PR to merge into \`main\`**.`,
+            `6. **Open PR & Team Auth Demo Call (Wed/Thu):** Every student opens a Merge Request, demonstrates and discusses their auth implementation on the team group call, and the team agrees on **which PR to merge into \`main\`**.`,
             `7. **Verify:** Register a user → inspect DB to confirm salted hash → log in via Email & Google → test silent refresh → log out and verify revoked token is rejected (\`401\`).`,
             ``,
             `---`,
@@ -439,13 +439,11 @@ export function buildAuroraArenaPhaseModules({
           phaseBadge: 'Phase III · Core Dev, Auth Security & AWS EC2 Deployment',
           schemaId: 'ht-3-core-aws',
           vision:
-            'Ship a **live, authenticated Aurora Arena application on AWS EC2 connected to Amazon RDS PostgreSQL**—splitting plain UI/BE boilerplate across the squad while ensuring **every student** builds core Auth Security, Docker + personal AWS EC2 deployment, and 2 new CodeMie Mentor Assistants.',
+            'Ship a **live, authenticated Aurora Arena application on AWS EC2 connected to Amazon RDS PostgreSQL**—splitting plain UI/BE boilerplate across the team while ensuring **every student** builds core Auth Security, Docker + personal AWS EC2 deployment, and 2 new CodeMie Mentor Assistants.',
           scopeBullets: [
-            '**Squad-Split Boilerplate:** Plain Angular Auth forms (`US-01a`), plain NestJS Auth routes/DTOs + CORS/Helmet (`US-01b`), and the Auth ADR (`SPK-01`) are divided across teammates so nobody duplicates basic scaffolding.',
-            '**Mandatory for Every Student (Shared Learning):** Every student personally builds **Auth Security** (`AUTH-SEC-01`: `bcrypt`, JWT + rotating `HttpOnly` refresh cookie, Google OAuth, PostgreSQL `refresh_tokens` revocation), **Docker + Personal AWS EC2** (`INF-03a/b`: Free-Tier `aurora_<student_name>` EC2 + `$1` Budget Alert + shared RDS over TLS), and **2 CodeMie Mentor Assistants** (`AI-CM-03`: AWS Mentor + OWASP Top 10 Mentor).',
-            '**CI Pipeline & Deployment (`INF-03c`):** Automated **CI** (`lint`, `test`, `build` on every PR) is mandatory in Week 3; students deploy to EC2 via manual Docker Compose SSH pull *(automated CD is an optional stretch goal or Week 4)*.',
-            '**Step-by-Step Playbook:** Follow [Step-by-Step Ticket Implementation Guide (AWS)](#phase-3-ticket-guide) and [Phase III Materials](#phase-3-materials).',
-            '\n### Weekly Execution Schedule (Mon → Fri)\n\n| When | Who | Focus | Deliverable |\n|---|---|---|---|\n| **Mon – Wed** | **Squad-Split** + **Every Student** | Build plain Auth UI/BE (`US-01a/b`), personal Auth Security (`AUTH-SEC-01`), Docker (`INF-03a`), personal AWS EC2 (`INF-03b`), CI (`INF-03c`), and 2 CodeMie Assistants (`AI-CM-03`) | Individual Auth PRs + live `aurora_<student_name>` EC2 + green CI |\n| **Wed / Thu** | **Full Squad** *(group call)* | Demo & discuss every student\'s Auth Security PR and vote on the winning implementation | Selected Auth PR merged into `main` |\n| **Thursday** | **Squad + Mentors** *(workshop)* | Present & review each student\'s AWS EC2 + RDS + Docker + CI workflow | Mentor sign-off & security/config fixes |\n| **Friday** | **Squad + TL + PO** | Prepare **`REL-W3 (v0.2.0)`**, get Formal Sign-Off & deploy to Prod EC2 | Live authenticated app on Prod EC2 + RDS (`0` console/5xx errors) |',
+            '\n### Team Scope *(Split Across Team Members)*\n\n- **Auth ADR (`SPK-01`):** Define token lifecycle & RBAC ownership rules (`docs/adr-01-auth-rbac.md`).\n- **Plain Auth UI (`US-01a`):** Angular Sign In, Register, Forgot Password & Logout forms.\n- **Plain Auth BE (`US-01b`):** NestJS auth routes, DTO validation, strict CORS & Helmet headers.\n- **CI Pipeline & Release (`INF-03c`, `REL-W3`):** Automated PR checks (`lint`, `test`, `build`) + Friday Prod EC2 release *(automated CD is an optional stretch goal / Week 4)*.',
+            '\n### Individual / Shared Scope *(Every Student Implements)*\n\n- **Auth Security (`AUTH-SEC-01`):** `bcrypt` hashing, 15m JWT + 7d rotating `HttpOnly` refresh cookie, Google OAuth 2.0, PostgreSQL `refresh_tokens` revocation + PR demo on the Wed/Thu team call.\n- **Docker & Personal AWS EC2 (`INF-03a`, `INF-03b`):** Local Docker Compose + multi-stage non-root Dockerfiles + personal Free-Tier `aurora_<student_name>` EC2 (`$1` Budget Alert) connected over TLS to isolated RDS DB.\n- **2 CodeMie Mentor Assistants (`AI-CM-03`):** AWS Mentor + OWASP Top 10 FE/BE Mentor.',
+            '\n### Weekly Execution Schedule (Mon → Fri)\n\n| When | Who | Focus | Deliverable |\n|---|---|---|---|\n| **Mon – Wed** | **Team-Split** + **Every Student** | Complete Team Scope (`SPK-01`, `US-01a/b`, `INF-03c`) & Individual Scope (`AUTH-SEC-01`, `INF-03a/b`, `AI-CM-03`) | Individual Auth PRs + live `aurora_<student_name>` EC2 + green CI |\n| **Wed / Thu** | **Full Team** *(group call)* | Demo & discuss every student\'s Auth Security PR and choose the winning PR | Selected Auth PR merged into `main` |\n| **Thursday** | **Team + Mentors** *(workshop)* | Present & review each student\'s AWS EC2 + RDS + Docker + CI workflow | Mentor feedback & security/config fixes |\n| **Friday** | **Team + TL + PO** | Prepare **`REL-W3 (v0.2.0)`**, get Formal Sign-Off & deploy to Prod EC2 | Live authenticated app on Prod EC2 + RDS (`0` console/5xx errors) |\n\n*Step-by-step commands: [Step-by-Step Ticket Implementation Guide (AWS)](#phase-3-ticket-guide) · [Phase III Materials](#phase-3-materials).*',
           ],
           epicSummary:
             'Phase III backlog covering Auth, Security, Docker, AWS EC2 + RDS, CI, and CodeMie Mentors. See [Step-by-Step Ticket Implementation Guide (AWS)](#phase-3-ticket-guide) for commands.',
@@ -453,7 +451,7 @@ export function buildAuroraArenaPhaseModules({
             {
               id: 'SPK-01',
               type: 'SPIKE',
-              title: 'Auth Token Strategy & RBAC Ownership ADR (Squad-Split)',
+              title: 'Auth Token Strategy & RBAC Ownership ADR (Team-Split)',
               points: 2,
               goal: 'Define the authentication token lifecycle and role/ownership contract before Auth code is merged.',
               tasks: [
@@ -464,7 +462,7 @@ export function buildAuroraArenaPhaseModules({
             {
               id: 'US-01a',
               type: 'STORY',
-              title: 'Plain Auth UI: Login, Register, Forgot Password & Logout Forms (Squad-Split)',
+              title: 'Plain Auth UI: Login, Register, Forgot Password & Logout Forms (Team-Split)',
               points: 3,
               goal: 'Build reusable Angular authentication forms and templates so teammates do not duplicate basic form markup.',
               tasks: [
@@ -475,7 +473,7 @@ export function buildAuroraArenaPhaseModules({
             {
               id: 'US-01b',
               type: 'STORY',
-              title: 'Plain Auth BE: Routes, DTO Validation, CORS & Helmet Headers (Squad-Split)',
+              title: 'Plain Auth BE: Routes, DTO Validation, CORS & Helmet Headers (Team-Split)',
               points: 3,
               goal: 'Scaffold NestJS AuthModule endpoints, DTO validation, and production security headers.',
               tasks: [
@@ -488,13 +486,13 @@ export function buildAuroraArenaPhaseModules({
               type: 'STORY',
               title: 'Core Auth Security: bcrypt, JWT, Google OAuth & PG Revocation (Every Student)',
               points: 5,
-              goal: 'Every student independently implements production auth security on a feature branch, opens a PR, and demos it on the Wed/Thu squad call.',
+              goal: 'Every student independently implements production auth security on a feature branch, opens a PR, and demos it on the Wed/Thu team call.',
               tasks: [
                 'Passwords salted & hashed with bcrypt (cost 12); passwordHash never returned in any API response',
                 '15m JWT Access Token + 7d rotating HttpOnly/Secure/SameSite Refresh Cookie + Angular authInterceptor silent refresh on 401 working end-to-end',
                 'Google OAuth 2.0 Passport strategy assigns default CANDIDATE role; Auth & Role Guards + IDOR ownership checks enforced',
                 'Hashed refresh tokens stored in PostgreSQL refresh_tokens table (user_id, token_hash, expires_at, revoked_at) — revoked tokens return 401 (no Redis needed)',
-                'PR opened, demonstrated & discussed on the Wed/Thu Squad Auth Demo Call, and team agrees on the winning PR merged into main',
+                'PR opened, demonstrated & discussed on the Wed/Thu Team Auth Demo Call, and team agrees on the winning PR merged into main',
               ],
             },
             {
@@ -561,7 +559,7 @@ export function buildAuroraArenaPhaseModules({
           htPrefixes: ['HT-03', 'HT-04'],
           artifactsBullets: [
             '**Auth Architecture Decision Record (`docs/adr-01-auth-rbac.md`):** Token lifecycle contract (15m JWT + 7d rotating `HttpOnly` refresh cookie + PostgreSQL `refresh_tokens` revocation) and role/ownership matrix (`CANDIDATE`, `MENTOR`, `ADMIN`).',
-            '**Individual Auth PRs + Selected Merged Auth PR (`AUTH-SEC-01`):** One Merge Request per student demonstrating salted/hashed `bcrypt` passwords, JWT + Google OAuth 2.0, and PostgreSQL token revocation, plus the winning PR merged into `main` after the Wed/Thu Squad Auth Demo Call.',
+            '**Individual Auth PRs + Selected Merged Auth PR (`AUTH-SEC-01`):** One Merge Request per student demonstrating salted/hashed `bcrypt` passwords, JWT + Google OAuth 2.0, and PostgreSQL token revocation, plus the winning PR merged into `main` after the Wed/Thu Team Auth Demo Call.',
             '**Containerized Stack (`INF-03a`):** Multi-stage non-root `Dockerfile`s for Angular (Nginx) and NestJS (`USER node`), `docker-compose.yml` (local PostgreSQL), `docker-compose.prod.yml`, `nginx.conf`, and `.env.example`.',
             '**Personal AWS Sandbox per Student (`INF-03b`):** Live Free-Tier `aurora_<student_name>` EC2 instance with Elastic IP, least-privilege IAM user, `$1` AWS Budgets Zero-Spend Alert, locked Security Group (`80`/`443` public, SSH restricted), and verified TLS (`?sslmode=require`) connection to `aurora_<student_name>` DB on the shared Amazon RDS server.',
             '**CI Pipeline Config & Workshop Notes (`INF-03c`):** Working `.gitlab-ci.yml` / `.github/workflows/ci.yml` enforcing green `lint`, `test`, and `build` on every PR + Thursday Mentor AWS Workshop review notes *(automated CD optional stretch / Week 4)*.',
@@ -781,7 +779,7 @@ export function buildAuroraArenaPhaseModules({
               type: 'INFRA',
               title: 'Create CodeMie QA & Testing Assistant + FE & BE Code Review Assistants',
               points: 3,
-              goal: 'Add automated test-generation and domain-specific code-review assistants to the squad CodeMie toolkit.',
+              goal: 'Add automated test-generation and domain-specific code-review assistants to the team CodeMie toolkit.',
               tasks: [
                 'Create QA & Testing Assistant (generates Angular TestBed & NestJS Jest/Supertest specs covering happy paths, error paths, and IDOR/validation edge cases)',
                 'Create FE Code Review Assistant (audits Angular PRs for Standalone, OnPush, Signals, takeUntilDestroyed/memory leaks, @for track, and XSS)',
