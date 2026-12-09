@@ -916,38 +916,48 @@ function buildSyncedBacklogMarkdown() {
 const PHASE_1_HOME_TASK = buildAuroraArenaPhaseHomeTask({
   id: 'phase-1-home-task',
   title: 'Home Task',
-  phaseBadge: 'Week 1 · I. Intensive Workshops',
+  phaseBadge: 'Week 1 · Phase I — Intensive Workshops & Environment Readiness',
   schemaId: 'ht-1-workshops',
-  vision:
-    'Align the entire team on shared engineering vocabulary, Agile delivery rhythm, full-stack architecture mental models, and personal AI-native mentoring workflows in **EPAM CodeMie** before writing the first line of Aurora Arena code.',
+  vision: [
+    'Prepare every Fullstack engineer on the team with a shared technical foundation and a working local setup before writing the first line of Aurora Arena code:',
+    '',
+    '- **Workstation & Tooling Readiness:** Every student verifies their local Node.js, Git, Angular, NestJS, and EPAM CodeMie setup so nobody loses time to environment issues in Week 2.',
+    '- **Shared Engineering Vocabulary & Standards:** The entire team aligns on Agile sprint ceremonies, monorepo branching rules, code-review golden standards, and the Aurora Arena product vision.',
+    '- **Personal AI Mentoring Squad in EPAM CodeMie:** Every student configures 4 domain-focused mentor assistants designed to coach, explain trade-offs, and review ideas rather than dumping unverified code.',
+  ].join('\n'),
   scopeBullets: [
-    '**Workstation & Tooling Readiness:** Configure Node.js LTS, Git SSH/HTTPS, Angular CLI, NestJS CLI, and EPAM CodeMie access.',
-    '**Create 4 Plain CodeMie Mentor Assistants:** Every student creates 4 personal plain Assistants in CodeMie (see [EPAM CodeMie Guide](#codemie-assistants-skills)):',
-    '  1. **Angular Mentor** — guides on Angular 19+, standalone components, Signals, RxJS, `OnPush`, directives, routing, and `TestBed` unit testing.',
-    '  2. **Frontend & Web Dev Mentor** — guides on HTML/CSS/Tailwind, TypeScript, Browser APIs, Event Loop, Core Web Vitals, accessibility, and Frontend OWASP.',
-    '  3. **NestJS & Backend Mentor** — guides on Node.js runtime, NestJS modules/controllers/services/guards/pipes/interceptors, `class-validator` DTOs, JWT/RBAC, and Supertest.',
-    '  4. **Backend Architecture & SQL DB Interaction Mentor** — guides on layered architecture, PostgreSQL ERD normalization, TypeORM/Prisma migrations, ACID transactions, indexing, `EXPLAIN ANALYZE`, and preventing N+1 queries.',
-    '**Engineering Standards & Repo Prep:** Review [Code Review, Code Smells & Golden Standards](#help-code-review-golden-standards), [GitLab Monorepo Setup & Weekly Release Guide](#help-gitlab-monorepo-release), and the Aurora Arena UI Schema.',
+    '\n### Individual / Shared Scope *(Completed by Every Student)*\n\n- **Workstation & Tooling Readiness:** Configure Node.js Long-Term Support (LTS), Git access, Angular Command-Line Interface, NestJS Command-Line Interface, and EPAM CodeMie access.\n- **4 Personal CodeMie Mentor Assistants:** Create 4 domain-focused assistants in EPAM CodeMie (see [EPAM CodeMie Guide](#codemie-assistants-skills)):\n  1. **Angular Mentor** — guides on Angular 19+, standalone components, Signals, RxJS, `OnPush`, directives, routing, and unit testing.\n  2. **Web & TypeScript Mentor** — guides on HTML/CSS/Tailwind, TypeScript, Browser APIs, Event Loop, Core Web Vitals, accessibility, and browser security.\n  3. **NestJS & Server Mentor** — guides on Node.js runtime, NestJS modules/controllers/services/guards/pipes, request validation, authentication, and integration testing.\n  4. **Architecture & PostgreSQL Database Mentor** — guides on layered architecture, normalized relational schemas, database migrations, transactions, indexing, and query optimization.\n- **Engineering Standards & Product Review:** Study [Code Review, Code Smells & Golden Standards](#help-code-review-golden-standards), [GitLab Monorepo Setup & Weekly Release Guide](#help-gitlab-monorepo-release), and the Aurora Arena Minimalistic UI Schema.',
   ],
   epicSummary:
-    'Week 1 onboarding & CodeMie personal mentor setup tasks (every student completes these individually before Phase II Kickoff).',
+    'Week 1 onboarding and personal EPAM CodeMie mentor setup (every student completes this individually before Phase II kickoff).',
   backlogItems: [
     {
       id: 'ONB-01',
       type: 'STORY',
-      title: 'Create 4 Personal Plain Mentor Assistants in EPAM CodeMie',
+      title: 'Workstation Readiness & 4 Personal Mentor Assistants in EPAM CodeMie (Every Student)',
       points: 2,
-      goal: 'Equip every student with domain-focused CodeMie mentors that explain concepts, review architecture, and coach—instead of blindly pasting code.',
+      goal: [
+        'Every student prepares their development workstation and creates 4 specialized mentoring assistants in EPAM CodeMie so they have reliable, domain-specific guidance throughout the 6-week project. Configure each assistant’s System Instructions to explain the *why* and trade-offs first, ask guiding questions, and help you write clean code yourself:',
+        '',
+        '1. **Angular Mentor** (Angular 19+, standalone components, Signals, RxJS, routing, and unit testing).',
+        '2. **Web & TypeScript Mentor** (TypeScript strict types, browser APIs, Event Loop, performance, accessibility, and client security).',
+        '3. **NestJS & Server Mentor** (Node.js, NestJS request lifecycle, input validation, authentication, and server testing).',
+        '4. **Architecture & PostgreSQL Database Mentor** (layered architecture, relational schema design, migrations, transactions, and query performance).',
+      ].join('\n'),
       tasks: [
-        'Create Plain Assistant #1: Angular Mentor (configure System Instructions to enforce Standalone, OnPush, Signals, and ask guiding questions)',
-        'Create Plain Assistant #2: Frontend & Web Dev Mentor (TypeScript, Browser APIs, Event Loop, Web Vitals, Accessibility, FE OWASP)',
-        'Create Plain Assistant #3: NestJS & Backend Mentor (Node.js, NestJS Request Lifecycle, DTO ValidationPipe, Auth/RBAC, unit & E2E testing)',
-        'Create Plain Assistant #4: Backend Architecture & SQL DB Interaction Mentor (layered architecture, PostgreSQL ERD, migrations, ACID transactions, indexing & EXPLAIN ANALYZE)',
-        'Test each assistant with 1 realistic question from Week 1 workshops and verify helpful, concise explanations',
+        'Local workstation verified with working Node.js, Git access, Angular CLI, NestJS CLI, and EPAM CodeMie login',
+        'All 4 personal CodeMie Mentor Assistants created with clear System Instructions focused on coaching and trade-offs',
+        'Each assistant tested with at least one realistic technical question from Week 1 workshops to verify helpful, accurate answers',
+        'Team engineering standards, monorepo release guide, and Aurora Arena UI Schema reviewed before Week 2 kickoff',
       ],
     },
   ],
-  htPrefixes: ['HT-01'],
+  htPrefixes: [],
+  artifactsBullets: [
+    '**Verified Local Development Environment:** Working Node.js, Git, Angular, NestJS, and EPAM CodeMie access ready on every student’s machine.',
+    '**4 Configured Personal CodeMie Mentor Assistants per Student:** Angular Mentor, Web & TypeScript Mentor, NestJS & Server Mentor, and Architecture & PostgreSQL Database Mentor — each tested with a real workshop question.',
+    '**Shared Understanding of Team Standards & Product Scope:** Every student has reviewed the code-review standards, weekly release process, and Aurora Arena UI blueprint ahead of Week 2.',
+  ],
   extraTip:
     'Write System Instructions for your 4 CodeMie Mentors telling them: "Explain the why and trade-offs first, point out pitfalls, and help me write the code myself rather than dumping large unverified blocks."',
 });
