@@ -2,6 +2,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildAuroraArenaPhaseModules } from './js-fullstack-phases.mjs';
+import { buildJsAdaptableProjectModule } from './js-adaptable-phases.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -771,8 +772,9 @@ function buildAuroraArenaPhaseHomeTask({
   htPrefixes,
   artifactsBullets,
   extraTip,
+  skipCollect = false,
 }) {
-  if (backlogItems && backlogItems.length > 0) {
+  if (!skipCollect && backlogItems && backlogItems.length > 0) {
     COLLECTED_HOME_TASK_BACKLOGS.push({ id, phaseBadge, vision, backlogItems });
   }
   const replaceJsFullstackPlaceholders = (text) =>
@@ -1154,6 +1156,10 @@ const JS_FULLSTACK_MODULES = [
       ...AURORA_PHASE_MODULES,
     ],
   },
+  buildJsAdaptableProjectModule({
+    buildPhaseMaterialsPage,
+    buildAuroraArenaPhaseHomeTask,
+  }),
   {
     id: 'module-educational-materials',
     title: 'Educational Materials',
