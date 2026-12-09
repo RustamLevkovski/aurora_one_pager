@@ -766,10 +766,47 @@ function buildAuroraArenaPhaseHomeTask({
   if (backlogItems && backlogItems.length > 0) {
     COLLECTED_HOME_TASK_BACKLOGS.push({ id, phaseBadge, vision, backlogItems });
   }
+  const replaceJsFullstackPlaceholders = (text) =>
+    text
+      .replace(/\(`\{\{AWS \/ Azure \/ GCP\}\}`\)/g, '(**AWS**)')
+      .replace(/`\{\{AWS \/ Azure \/ GCP\}\}`/g, '**AWS**')
+      .replace(/\(`\{\{EPAM CodeMie \/ Approved AI Tool\}\}`\)/g, '(**EPAM CodeMie**)')
+      .replace(/`\{\{EPAM CodeMie \/ Approved AI Tool\}\}`/g, '**EPAM CodeMie**')
+      .replace(
+        /- `\{\{Link to Week 1 Day 1–5 Lecture Slides & Workshop Recordings\}\}`/g,
+        '- [Phase I Materials — Intensive Workshops](#phase-1-materials)'
+      )
+      .replace(
+        /- `\{\{Link to Local Stack Core Documentation \(Language, FE, BE, DB, Cloud\)\}\}`/g,
+        '- [Educational Materials — JS, TS, Angular, NestJS, PostgreSQL & AWS](#js-fundamentals)'
+      )
+      .replace(
+        /- `\{\{Link to Local FE\/BE Framework Architecture & ORM\/Migration Docs\}\}`/g,
+        '- [Phase II Materials — Angular, NestJS & PostgreSQL Migrations](#phase-2-materials)'
+      )
+      .replace(
+        /- `\{\{Link to Local Framework Docs \(Auth, Guards\/Middleware, State & Custom Primitives\)\}\}`/g,
+        '- [Phase III Materials — Auth Token Lifecycle, RBAC & NestJS/Angular Guides](#phase-3-materials)'
+      )
+      .replace(
+        /- `\{\{Link to Local Cloud Provider Docs \(Compute, Managed DB\/Cache, Secrets Manager\)\}\}`/g,
+        '- [Cloud & DevOps — AWS Services (IAM, VPC, EC2, RDS)](#cloud-aws-services)'
+      )
+      .replace(
+        /- `\{\{Link to Local CI\/CD Platform Docs \(GitLab CI \/ GitHub Actions \/ AWS CodePipeline\)\}\}`/g,
+        '- [Cloud & DevOps — Cloud, Docker & CI/CD Foundations](#cloud-devops-foundations)'
+      )
+      .replace(
+        /- `\{\{Link to Local E2E \/ Unit Testing Framework Documentation\}\}`/g,
+        '- [Phase V Materials — Testing, Security & Performance Audit](#phase-5-audit-materials)'
+      );
+
   const blocks = htPrefixes
     .map((p) => {
       const s = findSection(htSections, p);
-      return s ? `## ${s.title}\n\n${normalizeSubHeadings(s.body.replace(/^### /gm, '### '))}` : '';
+      return s
+        ? `## ${s.title}\n\n${replaceJsFullstackPlaceholders(normalizeSubHeadings(s.body.replace(/^### /gm, '### ')))}`
+        : '';
     })
     .filter(Boolean)
     .join('\n\n---\n\n');
