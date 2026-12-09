@@ -524,7 +524,7 @@ function makeSecurityModule() {
   return {
     id: 'module-7-security',
     title: 'Security (OWASP Top 10)',
-    description: 'End-to-end web application security covering Frontend trust boundaries, XSS/CSRF/CSP and Backend IDOR, cryptography, injection, rate limiting, and SSRF.',
+    description: 'End-to-end web and AI application security covering Frontend trust boundaries, XSS/CSRF/CSP, Backend IDOR, cryptography, injection, SSRF, and OWASP Top 10 for LLM Applications.',
     children: [
       ...buildTechTopics('Security Frontend (OWASP Top 10).md', [
         {
@@ -540,6 +540,15 @@ function makeSecurityModule() {
           id: 'sec-backend-owasp',
           title: 'Backend Security (OWASP Top 10)',
           description: 'A01 IDOR & RBAC, A02 hashing & TLS, A03 SQL/NoSQL injection, A04 rate limiting, A05 Helmet/CORS, A06 dependency audit, A07 JWT, A08–A10 integrity, logging & SSRF.',
+          start: 0,
+          end: 13,
+        },
+      ]),
+      ...buildTechTopics('Security AI (OWASP Top 10 for LLMs).md', [
+        {
+          id: 'sec-ai-owasp-llm',
+          title: 'AI Security (OWASP Top 10 for LLMs)',
+          description: 'LLM01 Prompt Injection, LLM02 Data Disclosure, LLM03–04 Supply Chain & Poisoning, LLM05 Output Handling, LLM06 Excessive Agency, LLM07–10 Prompt Leakage, RAG Vectors, Misinformation & Unbounded Consumption.',
           start: 0,
           end: 13,
         },
@@ -1018,6 +1027,7 @@ const JS_FULLSTACK_MODULES = [
           `- [AI-Augmented Development — LLM Fundamentals, Prompting & Context](#ai-foundations-context)`,
           `- [Security — Frontend OWASP Top 10](#sec-frontend-owasp)`,
           `- [Security — Backend OWASP Top 10](#sec-backend-owasp)`,
+          `- [Security — AI / OWASP Top 10 for LLMs](#sec-ai-owasp-llm)`,
         ].join('\n')
       ),
       {
@@ -1487,7 +1497,7 @@ const JS_FULLSTACK_MODULES = [
       {
         id: 'edu-security-owasp',
         title: 'Security (OWASP Top 10)',
-        description: 'End-to-end web application security covering Frontend trust boundaries, XSS/CSRF/CSP and Backend IDOR, cryptography, injection, rate limiting, and SSRF.',
+        description: 'End-to-end web and AI application security covering Frontend trust boundaries, XSS/CSRF/CSP, Backend IDOR, cryptography, injection, SSRF, and OWASP Top 10 for LLM Applications.',
         children: [
           ...buildTechTopics('Security Frontend (OWASP Top 10).md', [
             {
@@ -1503,6 +1513,15 @@ const JS_FULLSTACK_MODULES = [
               id: 'sec-backend-owasp',
               title: 'Backend Security (OWASP Top 10)',
               description: 'A01 IDOR & RBAC, A02 hashing & TLS, A03 SQL/NoSQL injection, A04 rate limiting, A05 Helmet/CORS, A06 dependency audit, A07 JWT, A08–A10 integrity, logging & SSRF.',
+              start: 0,
+              end: 13,
+            },
+          ]),
+          ...buildTechTopics('Security AI (OWASP Top 10 for LLMs).md', [
+            {
+              id: 'sec-ai-owasp-llm',
+              title: 'AI Security (OWASP Top 10 for LLMs)',
+              description: 'LLM01 Prompt Injection, LLM02 Data Disclosure, LLM03–04 Supply Chain & Poisoning, LLM05 Output Handling, LLM06 Excessive Agency, LLM07–10 Prompt Leakage, RAG Vectors, Misinformation & Unbounded Consumption.',
               start: 0,
               end: 13,
             },
