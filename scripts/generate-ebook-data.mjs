@@ -726,7 +726,7 @@ function buildBacklogTasksMarkdown(epicSummary, backlogItems) {
     ``,
     epicSummary,
     ``,
-    `*Click any ticket below to expand its **Short Description** and **Definition of Done (DoD)**.*`,
+    `*Click any ticket below to expand its full **Description** and **Definition of Done (DoD)**.*`,
     ``,
   ].join('\n');
 
@@ -735,7 +735,7 @@ function buildBacklogTasksMarkdown(epicSummary, backlogItems) {
       const dodLines = item.tasks.map((t) => `- [ ] ${t}`).join('\n');
       return [
         `:::details \`${item.id}\` · **${item.type}** · ${item.points} SP — ${item.title}`,
-        item.goal ? `**Short Description:** ${item.goal}\n` : '',
+        item.goal ? `**Description:** ${item.goal}\n` : '',
         `**Definition of Done (DoD):**`,
         dodLines,
         `:::`,
