@@ -162,12 +162,36 @@
             @if (currentPage().isHomeTask) {
               <span class="mr-2">📚</span>
             }
-            {{ currentPage().title }}
+            {{ displayTitle() }}
           </h1>
-          @if (currentPage().isCategoryIndex && currentPage().description) {
-            <p class="eb-category-desc">{{ currentPage().description }}</p>
+          @if (currentPage().isCategoryIndex && displayDescription()) {
+            <p class="eb-category-desc">{{ displayDescription() }}</p>
           }
         </header>
+
+        <!-- ADAPTABLE JS TECH STACK SELECTOR (Shown across II - VI. Aurora Adaptable Framework Project) -->
+        @if (isAdaptableFrameworkPage()) {
+          <section class="eb-stack-panel" aria-label="Adaptable JS Tech Stack Configuration">
+            <div class="eb-stack-panel-header">
+              <span class="eb-stack-panel-title">⚙️ Select Your Cohort Tech Stack</span>
+              <span class="eb-stack-panel-hint">All phases, scopes, tickets, and artifacts update live across Phases II–VI</span>
+            </div>
+            <div class="eb-stack-grid">
+              @for (field of adaptableStackFields; track field.key) {
+                <label class="eb-stack-field">
+                  <span class="eb-stack-label">{{ field.label }}</span>
+                  <select class="eb-stack-select"
+                          [value]="adaptableStack()[field.key]"
+                          (change)="updateAdaptableStack(field.key, $event)">
+                    @for (opt of field.options; track opt) {
+                      <option [value]="opt" [selected]="adaptableStack()[field.key] === opt">{{ opt }}</option>
+                    }
+                  </select>
+                </label>
+              }
+            </div>
+          </section>
+        }
 
         <!-- CATEGORY INDEX VIEW (Docusaurus generated-index cards) -->
         @if (currentPage().isCategoryIndex) {

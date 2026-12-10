@@ -19,8 +19,54 @@ import { renderEbookMarkdown } from './markdown-renderer';
 
 const THEME_STORAGE_KEY = 'aurora_ebook_theme_v1';
 const ROLE_STORAGE_KEY = 'aurora_ebook_role_v1';
+const ADAPTABLE_STACK_STORAGE_KEY = 'aurora_adaptable_stack_v1';
 
 export type EbookViewerRole = 'student' | 'education-team';
+
+export interface AdaptableStackConfig {
+  frontend: string;
+  backend: string;
+  database: string;
+  cloud: string;
+  ci: string;
+  ai: string;
+}
+
+export const ADAPTABLE_STACK_OPTIONS: Record<keyof AdaptableStackConfig, { label: string; options: string[] }> = {
+  frontend: {
+    label: 'JS FE Framework',
+    options: ['React 19 + Vite', 'Angular 19+', 'Vue 3 + Pinia', 'Next.js 15 (App Router)', 'SvelteKit'],
+  },
+  backend: {
+    label: 'JS BE Framework',
+    options: ['Express.js (TypeScript)', 'NestJS', 'Fastify (TypeScript)', 'Next.js Route Handlers', 'Hono / Koa'],
+  },
+  database: {
+    label: 'Database',
+    options: ['PostgreSQL', 'MySQL', 'MongoDB', 'PostgreSQL + Redis'],
+  },
+  cloud: {
+    label: 'Cloud Provider',
+    options: ['Google Cloud (GCP)', 'Amazon Web Services (AWS)', 'Microsoft Azure', 'Vercel + Managed DB'],
+  },
+  ci: {
+    label: 'CI Platform',
+    options: ['GitLab CI', 'GitHub Actions', 'Azure Pipelines'],
+  },
+  ai: {
+    label: 'AI Platform',
+    options: ['EPAM CodeMie', 'GitHub Copilot', 'Approved Enterprise AI'],
+  },
+};
+
+const DEFAULT_ADAPTABLE_STACK: AdaptableStackConfig = {
+  frontend: 'React 19 + Vite',
+  backend: 'Express.js (TypeScript)',
+  database: 'PostgreSQL',
+  cloud: 'Google Cloud (GCP)',
+  ci: 'GitLab CI',
+  ai: 'EPAM CodeMie',
+};
 
 @Component({
   selector: 'app-aurora-ebook',
@@ -48,6 +94,14 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
   readonly activeTocId = signal<string>('');
   readonly readerTheme = signal<'dark' | 'light'>('dark');
   readonly viewerRole = signal<EbookViewerRole>('education-team');
+  readonly adaptableStack = signal<AdaptableStackConfig>({ ...DEFAULT_ADAPTABLE_STACK });
+  readonly adaptableStackFields: Array<{ key: keyof AdaptableStackConfig; label: string; options: string[] }> = (
+    Object.keys(ADAPTABLE_STACK_OPTIONS) as Array<keyof AdaptableStackConfig>
+  ).map((key) => ({
+    key,
+    label: ADAPTABLE_STACK_OPTIONS[key].label,
+    options: ADAPTABLE_STACK_OPTIONS[key].options,
+  }));
 
   readonly activeBook = computed<EbookCollection>(() => {
     return EBOOK_COLLECTIONS[this.activeBookId()] ?? EBOOK_COLLECTIONS[EBOOK_DEFAULT_BOOK_ID];
@@ -62,10 +116,34 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
     return page;
   });
 
+  readonly isAdaptableFrameworkPage = computed<boolean>(() => {
+    const id = this.currentPage().id;
+    return (
+      id === 'module-1-adaptable-project' ||
+      id === 'adaptable-overview-and-stack' ||
+      id.startsWith('adapt-')
+    );
+  });
+
+  readonly displayTitle = computed<string>(() => {
+    const page = this.currentPage();
+    return this.isAdaptableFrameworkPage() ? this.interpolateAdaptableText(page.title, false) : page.title;
+  });
+
+  readonly displayDescription = computed<string>(() => {
+    const page = this.currentPage();
+    return this.isAdaptableFrameworkPage()
+      ? this.interpolateAdaptableText(page.description, false)
+      : page.description;
+  });
+
   readonly renderedHtml = computed<SafeHtml>(() => {
     const page = this.currentPage();
     if (page.isCategoryIndex) return '';
-    return this.sanitizer.bypassSecurityTrustHtml(renderEbookMarkdown(page.markdown));
+    const sourceMd = this.isAdaptableFrameworkPage()
+      ? this.interpolateAdaptableText(page.markdown, true)
+      : page.markdown;
+    return this.sanitizer.bypassSecurityTrustHtml(renderEbookMarkdown(sourceMd));
   });
 
   readonly prevPage = computed<EbookPage | null>(() => {
@@ -93,9 +171,19 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
   readonly childPages = computed<EbookPage[]>(() => {
     const book = this.activeBook();
     const page = this.currentPage();
+    const isAdaptable = this.isAdaptableFrameworkPage();
     return page.childIds
       .map((id) => book.pages[id])
-      .filter((p): p is EbookPage => Boolean(p) && this.isPageVisible(p));
+      .filter((p): p is EbookPage => Boolean(p) && this.isPageVisible(p))
+      .map((p) =>
+        isAdaptable
+          ? {
+              ...p,
+              title: this.interpolateAdaptableText(p.title, false),
+              description: this.interpolateAdaptableText(p.description, false),
+            }
+          : p
+      );
   });
 
   readonly visibleSidebar = computed<EbookNavItem[]>(() => {
@@ -267,6 +355,32 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
     return result;
   }
 
+  updateAdaptableStack(key: keyof AdaptableStackConfig, event: Event): void {
+    const select = event.target as HTMLSelectElement | null;
+    if (!select) return;
+    const next: AdaptableStackConfig = { ...this.adaptableStack(), [key]: select.value };
+    this.adaptableStack.set(next);
+    try {
+      localStorage.setItem(ADAPTABLE_STACK_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  private interpolateAdaptableText(text: string, emphasize: boolean): string {
+    if (!text) return text;
+    const s = this.adaptableStack();
+    const wrap = (val: string) => (emphasize ? `\`${val}\`` : val);
+    return text
+      .replace(/`?\{\{\s*JS_FRONTEND\s*\}\}`?/g, wrap(s.frontend))
+      .replace(/`?\{\{\s*JS_BACKEND\s*\}\}`?/g, wrap(s.backend))
+      .replace(/`?\{\{\s*DATABASE\s*\}\}`?/g, wrap(s.database))
+      .replace(/`?\{\{\s*CLOUD_PROVIDER\s*\}\}`?/g, wrap(s.cloud))
+      .replace(/`?\{\{\s*CI_PLATFORM\s*\}\}`?/g, wrap(s.ci))
+      .replace(/`?\{\{\s*AI_PLATFORM\s*\}\}`?/g, wrap(s.ai))
+      .replace(/`?\{\{\s*PROJECT_NAME\s*\}\}`?/g, emphasize ? '**your Aurora project**' : 'your Aurora project');
+  }
+
   private restorePreferences(): void {
     try {
       const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
@@ -276,6 +390,11 @@ export class AuroraEbookComponent implements OnInit, OnChanges {
       const savedRole = localStorage.getItem(ROLE_STORAGE_KEY);
       if (savedRole === 'student' || savedRole === 'education-team') {
         this.viewerRole.set(savedRole);
+      }
+      const savedStack = localStorage.getItem(ADAPTABLE_STACK_STORAGE_KEY);
+      if (savedStack) {
+        const parsed = JSON.parse(savedStack) as Partial<AdaptableStackConfig>;
+        this.adaptableStack.set({ ...DEFAULT_ADAPTABLE_STACK, ...parsed });
       }
     } catch {
       // Ignore storage errors
