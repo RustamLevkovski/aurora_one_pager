@@ -1191,7 +1191,7 @@ const JS_FULLSTACK_MODULES = [
   {
     id: 'module-educational-materials',
     title: 'Educational Materials',
-    description: 'Complete self-contained JS/TS Fullstack technical reference library: JS/TS Core, Angular, React.js, Vue.js, Next.js, NestJS, Express.js, Databases, Cloud & DevOps (AWS), AI-Augmented Development, EPAM CodeMie Guide, and Security (OWASP Top 10).',
+    description: 'Complete self-contained JS/TS Fullstack technical reference library: JS/TS Core, Angular, NestJS, Databases, Cloud & DevOps (AWS), System Design, AI-Augmented Development, EPAM CodeMie Guide, and Security (OWASP Top 10).',
     children: [
       {
         id: 'edu-js-core',
@@ -1271,76 +1271,6 @@ const JS_FULLSTACK_MODULES = [
         ]),
       },
       {
-        id: 'edu-frontend-react',
-        title: 'Frontend (React)',
-        description: 'React components, JSX & props, hooks (useState, useEffect, useRef, useMemo, useCallback, custom hooks), Context/Zustand/Redux Toolkit, React Router, forms, TanStack Query, Fiber, RSC, and testing.',
-        children: buildTechTopics('Frontend (React).md', [
-          {
-            id: 'react-core-hooks',
-            title: 'Core Concepts, JSX & Hooks',
-            description: 'Glossary, React vs. Angular vs. Vue, JSX & props, lists & events, useState, useEffect, useRef, performance hooks, and custom hooks.',
-            start: 0,
-            end: 9,
-          },
-          {
-            id: 'react-state-routing-data',
-            title: 'State, Routing, Forms & Data Fetching',
-            description: 'Context API, Zustand vs. Redux Toolkit, React Router & lazy loading, React Hook Form, and TanStack Query.',
-            start: 9,
-            end: 14,
-          },
-          {
-            id: 'react-internals-testing',
-            title: 'Virtual DOM, Fiber, RSC & Testing',
-            description: 'Virtual DOM & React Fiber, React Server Components & Next.js overview, and React Testing Library & performance best practices.',
-            start: 14,
-            end: 17,
-          },
-        ]),
-      },
-      {
-        id: 'edu-frontend-vue',
-        title: 'Frontend (Vue)',
-        description: 'Vue 3 SFCs (<script setup>), Composition vs. Options API, Proxy reactivity (ref, reactive, computed, watch), directives, component communication, composables, Provide/Inject, Vue Router, Pinia, and Vitest.',
-        children: buildTechTopics('Frontend (Vue).md', [
-          {
-            id: 'vue-core-reactivity',
-            title: 'Core, Composition API, Reactivity & Directives',
-            description: 'Glossary, Vue vs. React vs. Angular, SFCs, Composition vs. Options API, ref/reactive/computed/watch, templates & directives, props/emits/slots, and lifecycle hooks.',
-            start: 0,
-            end: 8,
-          },
-          {
-            id: 'vue-ecosystem-internals',
-            title: 'Composables, Routing, Pinia, Internals & Testing',
-            description: 'Composables, Provide/Inject DI, Vue Router & guards, Pinia store, ES6 Proxy & Virtual DOM internals, and Vitest & performance best practices.',
-            start: 8,
-            end: 14,
-          },
-        ]),
-      },
-      {
-        id: 'edu-fullstack-nextjs',
-        title: 'Fullstack (Next.js)',
-        description: 'Next.js App Router, rendering strategies (SSR/SSG/ISR/Streaming), Server vs. Client Components, caching & revalidation, Server Actions, Route Handlers, Middleware, and deployment.',
-        children: buildTechTopics('Fullstack (Next.js).md', [
-          {
-            id: 'nextjs-app-router-rsc',
-            title: 'Rendering, App Router & Server Components',
-            description: 'Glossary, Next.js overview, SSR/SSG/ISR/CSR/Streaming, App Router file conventions, and Server vs. Client Components.',
-            start: 0,
-            end: 5,
-          },
-          {
-            id: 'nextjs-data-auth-deploy',
-            title: 'Data, Server Actions, Security & Deployment',
-            description: 'Caching & revalidation, Server Actions & Route Handlers, Middleware & auth boundaries, next/image & SEO, and Edge vs. Node runtime.',
-            start: 5,
-            end: 10,
-          },
-        ]),
-      },
-      {
         id: 'edu-backend-nestjs',
         title: 'Backend (NestJS)',
         description: 'Node.js runtime fundamentals, REST/GraphQL/gRPC API design, NestJS modular architecture, request lifecycle, DI, auth, TypeORM/Prisma, testing, and performance.',
@@ -1365,27 +1295,6 @@ const JS_FULLSTACK_MODULES = [
             description: 'IoC container scopes, lifecycle hooks, ConfigModule, JWT/CORS/Rate Limiting, Repository pattern, SOLID/GoF, Supertest, and optimization.',
             start: 18,
             end: 27,
-          },
-        ]),
-      },
-      {
-        id: 'edu-backend-express',
-        title: 'Backend (Express.js)',
-        description: 'Express.js routing & middleware pipeline, Zod/Joi validation, centralized error handling, layered architecture, JWT/RBAC middleware, Helmet/CORS/rate limiting, and Supertest.',
-        children: buildTechTopics('Backend (Express.js).md', [
-          {
-            id: 'express-core-middleware',
-            title: 'Routing, Middleware, Validation & Errors',
-            description: 'Glossary, Express vs. Fastify vs. NestJS, express.Router, middleware pipeline order, Zod validation, and centralized error handling.',
-            start: 0,
-            end: 6,
-          },
-          {
-            id: 'express-arch-security-testing',
-            title: 'Architecture, Auth, Security & Testing',
-            description: 'Layered Routes→Controllers→Services→Repositories, JWT/RBAC middleware, Helmet/CORS/rate limiting, Supertest, and production checklist.',
-            start: 6,
-            end: 11,
           },
         ]),
       },
