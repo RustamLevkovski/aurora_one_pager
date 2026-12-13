@@ -2,7 +2,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildAuroraArenaPhaseModules } from './js-fullstack-phases.mjs';
-import { buildJsAdaptableProjectModule } from './js-adaptable-phases.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1189,10 +1188,6 @@ const JS_FULLSTACK_MODULES = [
       ...AURORA_PHASE_MODULES,
     ],
   },
-  buildJsAdaptableProjectModule({
-    buildPhaseMaterialsPage,
-    buildAuroraArenaPhaseHomeTask,
-  }),
   {
     id: 'module-educational-materials',
     title: 'Educational Materials',
