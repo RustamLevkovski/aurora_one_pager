@@ -1000,6 +1000,20 @@ const JS_FULLSTACK_MODULES = [
         sourceFile: 'aurora_knowledge_check_template.md',
         markdown: stripLeadingHash(kcTemplate),
       },
+      {
+        id: 'grad-rubric',
+        title: 'Pre-Screening & Graduation Rubric',
+        audience: 'education-team',
+        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+        markdown: joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']),
+      },
+      {
+        id: 'grad-interview-prep',
+        title: 'Interview Preparation Guide',
+        audience: 'education-team',
+        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+        markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors']),
+      },
     ],
   },
   {
@@ -1527,27 +1541,6 @@ const JS_FULLSTACK_MODULES = [
             },
           ]),
         ],
-      },
-    ],
-  },
-  {
-    id: 'module-8-graduation',
-    title: 'Release, UAT & Graduation',
-    description: 'Candidate pre-screening, graduation rubric, and mentor interview preparation guide.',
-    children: [
-      {
-        id: 'grad-rubric',
-        title: 'Pre-Screening & Graduation Rubric',
-        audience: 'education-team',
-        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']),
-      },
-      {
-        id: 'grad-interview-prep',
-        title: 'Interview Preparation Guide',
-        audience: 'education-team',
-        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors']),
       },
     ],
   },
