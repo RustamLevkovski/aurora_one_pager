@@ -336,7 +336,7 @@ const SHARED_HELP_WEEK1 = {
   sourceFile: 'aurora_week1_workshops_agenda.md',
   markdown: [
     `:::note`,
-    `Week 1 delivers a 5-day "helicopter overview" across SDLC, Programming Language Core, Frontend & Backend Frameworks, Databases/Cloud, and AI-Native Development so the entire cohort starts Phase 01 aligned.`,
+    `Week 1 delivers a 5-day "helicopter overview" across SDLC, Programming Language Core, Frontend & Backend Frameworks, Databases/Cloud, and JavaScript Fullstack with Practical AI Skills so the entire cohort starts Phase 01 aligned.`,
     `:::`,
     ``,
     stripLeadingHash(week1Agenda),
@@ -1011,7 +1011,7 @@ const JS_FULLSTACK_MODULES = [
   {
     id: 'phase-1-intensive-workshops',
     title: 'I. Intensive Workshops',
-    description: 'Week 1 helicopter-level intensive workshops covering SDLC/Scrum, JS/TS Core, Angular, NestJS, Databases, AWS, AI-Native Dev, and Security fundamentals.',
+    description: 'Week 1 helicopter-level intensive workshops covering SDLC/Scrum, JS/TS Core, Angular, NestJS, Databases, AWS, JavaScript Fullstack with Practical AI Skills, and Security fundamentals.',
     children: [
       buildPhaseMaterialsPage(
         'phase-1-materials',
