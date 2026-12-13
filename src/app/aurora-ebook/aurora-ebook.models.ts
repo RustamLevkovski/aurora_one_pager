@@ -29,6 +29,7 @@ export interface EbookPage {
   badge: string;
   audience: EbookAudience;
   sourceFile?: string;
+  freshness?: string[];
   isCategoryIndex: boolean;
   isHomeTask: boolean;
   childIds: string[];

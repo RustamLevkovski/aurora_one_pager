@@ -167,6 +167,16 @@
           @if (currentPage().isCategoryIndex && displayDescription()) {
             <p class="eb-category-desc">{{ displayDescription() }}</p>
           }
+          @if (currentPage().freshness?.length) {
+            <div class="eb-freshness-bar" aria-label="Material version and last edited date">
+              @for (item of currentPage().freshness; track item) {
+                <div class="eb-freshness-item">
+                  <span class="eb-freshness-icon" aria-hidden="true">🗓️</span>
+                  <span>{{ item }}</span>
+                </div>
+              }
+            </div>
+          }
         </header>
 
         <!-- ADAPTABLE JS TECH STACK SELECTOR (Shown across II - VI. Aurora Adaptable Framework Project) -->

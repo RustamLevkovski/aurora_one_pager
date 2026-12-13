@@ -1178,3 +1178,31 @@
     box-shadow: 0 0 0 2px var(--eb-active-bg);
   }
 }
+
+/* Educational Material Version & Freshness Metadata Bar (Core Sections) */
+.eb-freshness-bar {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.eb-freshness-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  padding: 0.38rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--eb-text);
+  background: var(--eb-surface);
+  border: 1px solid var(--eb-border-strong);
+  border-left: 3px solid var(--eb-accent);
+}
+
+.eb-freshness-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}

@@ -206,7 +206,9 @@ function buildHomeTaskMarkdown(htPrefix, extraTip) {
 function buildTechTopics(filename, groups, headingLevel = 3) {
   const md = readMd(filename);
   const freshnessMatch = md.match(/^>\s+\*\*Edited Date:\*\*[^\n]+/m);
-  const freshnessBanner = freshnessMatch ? freshnessMatch[0].trim() : '';
+  const freshnessLabel = freshnessMatch
+    ? freshnessMatch[0].replace(/^>\s*/, '').replace(/\*\*/g, '').trim()
+    : '';
   const topics = splitByHeading(md, headingLevel);
 
   return groups.map((group) => {
@@ -218,14 +220,12 @@ function buildTechTopics(filename, groups, headingLevel = 3) {
       id: group.id,
       title: group.title,
       description: group.description,
+      _freshness: freshnessLabel || undefined,
       children: matched.map((t, idx) => ({
         id: `${group.id}-${idx + 1}-${slugify(t.title).slice(0, 40)}`,
         title: t.title,
         sourceFile: filename,
-        markdown:
-          idx === 0 && freshnessBanner
-            ? `${freshnessBanner}\n\n${normalizeSubHeadings(t.body)}`
-            : normalizeSubHeadings(t.body),
+        markdown: normalizeSubHeadings(t.body),
       })),
     };
   });
@@ -1681,6 +1681,9 @@ function compileBook({ id, shortLabel, title, subtitle, badge, defaultPageId, st
     if (isCategory) {
       const childNavItems = node.children.map((child) => processNode(child, currentTrail));
       const childIds = node.children.map((c) => c.id);
+      const childFreshness = Array.from(
+        new Set(node.children.map((c) => c._freshness).filter(Boolean))
+      );
 
       pages[node.id] = {
         id: node.id,
@@ -1689,6 +1692,7 @@ function compileBook({ id, shortLabel, title, subtitle, badge, defaultPageId, st
         breadcrumbs: currentTrail,
         badge,
         audience,
+        ...(childFreshness.length > 0 ? { freshness: childFreshness } : {}),
         isCategoryIndex: true,
         isHomeTask: false,
         childIds,
