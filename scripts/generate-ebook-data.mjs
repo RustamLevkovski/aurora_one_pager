@@ -995,16 +995,10 @@ const JS_FULLSTACK_MODULES = [
       SHARED_HELP_WEEK1,
       {
         id: 'help-knowledge-checks',
-        title: 'Weekly Knowledge Check Matrix (JS/TS Fullstack)',
+        title: 'Weekly Knowledge Check Matrix',
         audience: 'education-team',
         sourceFile: 'aurora_knowledge_check_template.md',
-        markdown: [
-          `:::important`,
-          `Every weekly 1:1 Knowledge Check follows the Spiral Checking Rule: Mentors sample across all 10 JS/TS Fullstack domains while verifying real PRs and code authored by the student.`,
-          `:::`,
-          ``,
-          stripLeadingHash(kcTemplate),
-        ].join('\n'),
+        markdown: stripLeadingHash(kcTemplate),
       },
     ],
   },
