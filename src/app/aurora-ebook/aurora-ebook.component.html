@@ -142,19 +142,17 @@
           }
         </nav>
 
-        <!-- Version & Meta Badges (Matching e-book screenshot) -->
-        <div class="flex flex-wrap items-center gap-2 mb-4">
-          <span class="eb-version-badge">{{ currentPage().badge }}</span>
-          @if (currentPage().audience === 'education-team') {
-            <span class="eb-edu-badge">🧭 Coordinator &amp; Education Team Only</span>
-          }
-          @if (currentPage().isHomeTask) {
-            <span class="eb-task-badge">📚 Milestone Home Task</span>
-          }
-          @if (currentPage().sourceFile) {
-            <span class="eb-source-badge font-mono">{{ currentPage().sourceFile }}</span>
-          }
-        </div>
+        <!-- Meta Badges -->
+        @if (currentPage().audience === 'education-team' || currentPage().isHomeTask) {
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            @if (currentPage().audience === 'education-team') {
+              <span class="eb-edu-badge">🧭 Coordinator &amp; Education Team Only</span>
+            }
+            @if (currentPage().isHomeTask) {
+              <span class="eb-task-badge">📚 Milestone Home Task</span>
+            }
+          </div>
+        }
 
         <!-- Page Title -->
         <header class="mb-6">
