@@ -980,7 +980,7 @@ if (COLLECTED_HOME_TASK_BACKLOGS.length > 1) {
 }
 
 const gradSectionBody = joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']);
-const [preScreeningPart, graduationRubricPart] = gradSectionBody.split('\n### B. Graduation & Interview-Readiness Scorecard');
+const [preScreeningPart, graduationRubricPart] = gradSectionBody.split('\n### B. AI-Assisted Progress Tracking');
 
 const JS_FULLSTACK_MODULES = [
   {
@@ -1006,7 +1006,7 @@ const JS_FULLSTACK_MODULES = [
       {
         id: 'help-evaluation-workflow',
         title: 'Evaluation Workflow',
-        description: 'Weekly Knowledge Check Matrix, Graduation Rubric, and Mentor Interview Preparation Guide.',
+        description: 'Weekly Knowledge Check Matrix, AI-Assisted Progress Tracking, Graduation Policy, Program Rules, and Mentor Interview Preparation Guide.',
         audience: 'education-team',
         children: [
           {
@@ -1018,11 +1018,11 @@ const JS_FULLSTACK_MODULES = [
           },
           {
             id: 'grad-rubric',
-            title: 'Graduation Rubric',
+            title: 'Progress Tracking, Graduation & Rules',
             audience: 'education-team',
             sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
             markdown: graduationRubricPart
-              ? `## Graduation & Interview-Readiness Scorecard${graduationRubricPart}`.trim()
+              ? `## AI-Assisted Progress Tracking${graduationRubricPart}`.trim()
               : gradSectionBody,
           },
           {
