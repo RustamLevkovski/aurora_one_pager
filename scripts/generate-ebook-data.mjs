@@ -206,6 +206,8 @@ function buildHomeTaskMarkdown(htPrefix, extraTip) {
 
 function buildTechTopics(filename, groups, headingLevel = 3) {
   const md = readMd(filename);
+  const freshnessMatch = md.match(/^>\s+\*\*Edited Date:\*\*[^\n]+/m);
+  const freshnessBanner = freshnessMatch ? freshnessMatch[0].trim() : '';
   const topics = splitByHeading(md, headingLevel);
 
   return groups.map((group) => {
@@ -221,7 +223,10 @@ function buildTechTopics(filename, groups, headingLevel = 3) {
         id: `${group.id}-${idx + 1}-${slugify(t.title).slice(0, 40)}`,
         title: t.title,
         sourceFile: filename,
-        markdown: normalizeSubHeadings(t.body),
+        markdown:
+          idx === 0 && freshnessBanner
+            ? `${freshnessBanner}\n\n${normalizeSubHeadings(t.body)}`
+            : normalizeSubHeadings(t.body),
       })),
     };
   });
@@ -1561,6 +1566,27 @@ const JS_FULLSTACK_MODULES = [
             },
           ]),
         ],
+      },
+      {
+        id: 'edu-system-design',
+        title: 'System Design',
+        description: 'Plain, practical fullstack & distributed system design: 4-step interview framework, load balancing, horizontal scaling, caching, DB replicas/sharding, queues, SSE vs. WebSockets, resilience, observability, and a worked architecture example.',
+        children: buildTechTopics('System Design.md', [
+          {
+            id: 'sysdesign-core-scaling',
+            title: 'Foundations, Load Balancing, Caching & DB Scaling',
+            description: 'Glossary, 4-step framework, latency/throughput/availability, DNS/CDN/API Gateway, L4 vs. L7 load balancers, stateless scaling, caching patterns, and database replicas/sharding.',
+            start: 0,
+            end: 8,
+          },
+          {
+            id: 'sysdesign-async-resilience',
+            title: 'Queues, Real-Time, Resilience & Worked Example',
+            description: 'Message queues & idempotency, Polling vs. SSE vs. WebSockets, rate limiting, timeouts/retries/circuit breakers, Modular Monolith vs. Microservices, observability, worked example, and interview checklist.',
+            start: 8,
+            end: 16,
+          },
+        ]),
       },
     ],
   },
