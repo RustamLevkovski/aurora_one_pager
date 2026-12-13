@@ -979,11 +979,14 @@ if (COLLECTED_HOME_TASK_BACKLOGS.length > 1) {
   COLLECTED_HOME_TASK_BACKLOGS.unshift(week1Entry);
 }
 
+const gradSectionBody = joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']);
+const [preScreeningPart, graduationRubricPart] = gradSectionBody.split('\n### B. Graduation & Interview-Readiness Scorecard');
+
 const JS_FULLSTACK_MODULES = [
   {
     id: 'module-0-help',
     title: 'Help Modules',
-    description: 'Essential onboarding, roles & responsibilities, communication channels, Agile ceremonies, Week 1 workshops, and JS/TS Fullstack Knowledge Check matrix.',
+    description: 'Essential onboarding, roles & responsibilities, communication channels, Agile ceremonies, Week 1 workshops, Candidate Pre-Screening, and Evaluation Workflow.',
     children: [
       SHARED_HELP_ROLES,
       SHARED_HELP_CHANNELS,
@@ -994,25 +997,42 @@ const JS_FULLSTACK_MODULES = [
       SHARED_HELP_SDLC,
       SHARED_HELP_WEEK1,
       {
-        id: 'help-knowledge-checks',
-        title: 'Weekly Knowledge Check Matrix',
-        audience: 'education-team',
-        sourceFile: 'aurora_knowledge_check_template.md',
-        markdown: stripLeadingHash(kcTemplate),
-      },
-      {
-        id: 'grad-rubric',
-        title: 'Pre-Screening & Graduation Rubric',
+        id: 'grad-pre-screening',
+        title: 'Candidate Pre-Screening',
         audience: 'education-team',
         sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']),
+        markdown: (preScreeningPart ?? '').replace(/^## 7\. Candidate Pre-Screening & Graduation Rubric\n+/m, '').trim(),
       },
       {
-        id: 'grad-interview-prep',
-        title: 'Interview Preparation Guide',
+        id: 'help-evaluation-workflow',
+        title: 'Evaluation Workflow',
+        description: 'Weekly Knowledge Check Matrix, Graduation Rubric, and Mentor Interview Preparation Guide.',
         audience: 'education-team',
-        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors']),
+        children: [
+          {
+            id: 'help-knowledge-checks',
+            title: 'Weekly Knowledge Check Matrix',
+            audience: 'education-team',
+            sourceFile: 'aurora_knowledge_check_template.md',
+            markdown: stripLeadingHash(kcTemplate),
+          },
+          {
+            id: 'grad-rubric',
+            title: 'Graduation Rubric',
+            audience: 'education-team',
+            sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+            markdown: graduationRubricPart
+              ? `## Graduation & Interview-Readiness Scorecard${graduationRubricPart}`.trim()
+              : gradSectionBody,
+          },
+          {
+            id: 'grad-interview-prep',
+            title: 'Interview Preparation Guide',
+            audience: 'education-team',
+            sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+            markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors']),
+          },
+        ],
       },
     ],
   },
