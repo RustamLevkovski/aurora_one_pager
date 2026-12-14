@@ -886,42 +886,70 @@ function buildSyncedBacklogMarkdown() {
     0
   );
 
+  const inferOwnership = (title = '') => {
+    const t = title.toLowerCase();
+    if (t.includes('every student') || t.includes('all students')) return 'Every Student';
+    if (t.includes('team-split')) return 'Team-Split';
+    return 'Full Team';
+  };
+
+  const cleanTitle = (title = '') =>
+    title
+      .replace(/\s*\((Every Student|All Students|Team-Split)\)\s*/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const firstVisionLine = (vision = '') =>
+    vision
+      .split('\n')
+      .map((l) => l.trim())
+      .find((l) => Boolean(l)) || '';
+
   const overviewRows = COLLECTED_HOME_TASK_BACKLOGS.map((p) => {
     const sp = p.backlogItems.reduce((sum, item) => sum + (item.points || 0), 0);
-    return `| [${p.phaseBadge}](#${p.id}) | ${p.backlogItems.length} tickets | **${sp} SP** |`;
+    const everyCount = p.backlogItems.filter((i) => inferOwnership(i.title) === 'Every Student').length;
+    return `| [${p.phaseBadge}](#${p.id}) | ${p.backlogItems.length} tickets | ${everyCount > 0 ? `${everyCount} Individual` : 'Team'} | **${sp} SP** |`;
   }).join('\n');
 
-  const phaseTables = COLLECTED_HOME_TASK_BACKLOGS.map((p) => {
+  const phasePanels = COLLECTED_HOME_TASK_BACKLOGS.map((p) => {
     const sp = p.backlogItems.reduce((sum, item) => sum + (item.points || 0), 0);
     const rows = p.backlogItems
-      .map((item) => `| **${item.id}** | \`${item.type}\` | ${item.title} | ${item.goal} | **${item.points} SP** |`)
+      .map((item) => {
+        const owner = inferOwnership(item.title);
+        const ownerTag = owner === 'Every Student' ? '**Every Student**' : owner;
+        return `| \`${item.id}\` | ${item.type} | ${ownerTag} | ${cleanTitle(item.title)} | **${item.points} SP** |`;
+      })
       .join('\n');
     return [
-      `### ${p.phaseBadge} (${p.backlogItems.length} Tickets · ${sp} SP)`,
+      `:::details ${p.phaseBadge} — ${p.backlogItems.length} Tickets · ${sp} SP`,
+      `${firstVisionLine(p.vision)}`,
       ``,
-      `> ${p.vision}`,
-      ``,
-      `| Ticket | Type | Title | Goal | Estimate |`,
-      `|:---:|:---:|---|---|:---:|`,
+      `| Ticket | Type | Ownership | Deliverable | Estimate |`,
+      `|:---:|:---:|:---:|---|:---:|`,
       rows,
+      ``,
+      `→ Full descriptions & Definition of Done checklists: **[Open Home Task](#${p.id})**`,
+      `:::`,
     ].join('\n');
-  }).join('\n\n---\n\n');
+  }).join('\n\n');
 
   return [
-    `## 2. Skill-Distributed Ticket Backlog (Synced from Home Tasks I–VI)`,
+    `## 2. Skill-Distributed Backlog (Phases I–VI)`,
     ``,
     `:::note`,
-    `**Recommended Estimations:** Story Points and ticket splits below are recommended baselines and may be adjusted based on the real project situation, team velocity, and Sprint Retrospective feedback.`,
+    `**Auto-Synced Source of Truth:** **${totalTickets} tickets · ${totalSp} SP total** synced directly from Home Tasks I–VI. Story Points are recommended baselines and can be adjusted to real team velocity.`,
     `:::`,
     ``,
-    `> **Source of Truth:** Automatically synchronized from the **Home Tasks** in Phases **I – VI** (**${totalTickets} tickets · ${totalSp} SP total**) following the *Shared Learning Opportunities* rule.`,
+    `### At-a-Glance Phase Roadmap`,
     ``,
-    `| Delivery Phase (Home Task) | Ticket Count | Total Estimate |`,
-    `|---|:---:|:---:|`,
+    `| Phase (Click to Open Home Task) | Tickets | Shared Learning | Total Estimate |`,
+    `|---|:---:|:---:|:---:|`,
     overviewRows,
-    `| **Total (Weeks 1–6)** | **${totalTickets} tickets** | **${totalSp} SP** |`,
+    `| **Total (Weeks 1–6)** | **${totalTickets} tickets** | **All Core Skills Covered** | **${totalSp} SP** |`,
     ``,
-    phaseTables,
+    `### Tickets by Phase *(Click Any Phase to Expand)*`,
+    ``,
+    phasePanels,
   ].join('\n');
 }
 
@@ -1168,7 +1196,10 @@ const JS_FULLSTACK_MODULES = [
         audience: 'education-team',
         sourceFile: 'aurora_project.md · Home Tasks I–VI',
         markdown: [
-          joinSections(projSections, ['5. Architecture'], true),
+          joinSections(projSections, ['5. Architecture'], true).replace(
+            /^## 5\. Architecture/m,
+            '## 1. System Architecture & Key Patterns'
+          ),
           ``,
           `---`,
           ``,
