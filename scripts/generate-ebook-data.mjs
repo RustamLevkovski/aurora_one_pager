@@ -934,7 +934,7 @@ function buildSyncedBacklogMarkdown() {
   }).join('\n\n');
 
   return [
-    `## 2. Skill-Distributed Backlog (Phases I–VI)`,
+    `## Skill-Distributed Backlog (Phases I–VI)`,
     ``,
     `:::note`,
     `**Auto-Synced Source of Truth:** **${totalTickets} tickets · ${totalSp} SP total** synced directly from Home Tasks I–VI. Story Points are recommended baselines and can be adjusted to real team velocity.`,
@@ -1191,20 +1191,21 @@ const JS_FULLSTACK_MODULES = [
         ].join('\n'),
       },
       {
+        id: 'project-architecture',
+        title: 'System Architecture & Key Architectural Patterns',
+        audience: 'all',
+        sourceFile: 'aurora_project.md',
+        markdown: joinSections(projSections, ['5. Architecture'], true).replace(
+          /^## 5\. Architecture/m,
+          '## System Architecture & Key Architectural Patterns'
+        ),
+      },
+      {
         id: 'project-architecture-and-backlog',
-        title: 'Architecture & Skill-Distributed Backlog',
+        title: 'Skill-Distributed Backlog',
         audience: 'education-team',
-        sourceFile: 'aurora_project.md · Home Tasks I–VI',
-        markdown: [
-          joinSections(projSections, ['5. Architecture'], true).replace(
-            /^## 5\. Architecture/m,
-            '## 1. System Architecture & Key Patterns'
-          ),
-          ``,
-          `---`,
-          ``,
-          buildSyncedBacklogMarkdown(),
-        ].join('\n'),
+        sourceFile: 'Home Tasks I–VI',
+        markdown: buildSyncedBacklogMarkdown(),
       },
       {
         id: 'project-roadmap-and-stories',
