@@ -984,16 +984,26 @@ if (COLLECTED_HOME_TASK_BACKLOGS.length > 1) {
 }
 
 const gradSectionBody = joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']);
-const [preScreeningPart, graduationRubricPart] = gradSectionBody.split('\n### B. AI-Assisted Progress Tracking');
+const [preScreeningPart, graduationFullPart = ''] = gradSectionBody.split('\n### B. AI-Assisted Progress Tracking');
+const [progressAndGraduationPart, programRulesPart = ''] = graduationFullPart.split(
+  '\n---\n\n#### 3. Program Rules & Exclusion Criteria'
+);
 
 const JS_FULLSTACK_MODULES = [
   {
     id: 'module-0-help',
     title: 'Help Modules',
-    description: 'Essential onboarding, roles & responsibilities, communication channels, Agile ceremonies, Week 1 workshops, Candidate Pre-Screening, and Evaluation Workflow.',
+    description: 'Essential onboarding, roles & responsibilities, communication channels, Program Rules, Agile ceremonies, Week 1 workshops, Candidate Pre-Screening, and Evaluation Workflow.',
     children: [
       SHARED_HELP_ROLES,
       SHARED_HELP_CHANNELS,
+      {
+        id: 'help-program-rules',
+        title: 'Program Rules & Exclusion Criteria',
+        audience: 'all',
+        sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
+        markdown: `## Program Rules & Exclusion Criteria${programRulesPart}`.trim(),
+      },
       SHARED_HELP_CEREMONIES,
       HELP_CODE_REVIEW_FULLSTACK,
       SHARED_HELP_GITLAB_RELEASE,
@@ -1010,7 +1020,7 @@ const JS_FULLSTACK_MODULES = [
       {
         id: 'help-evaluation-workflow',
         title: 'Evaluation Workflow',
-        description: 'Weekly Knowledge Check Matrix, AI-Assisted Progress Tracking, Graduation Policy, Program Rules, and Mentor Interview Preparation Guide.',
+        description: 'Weekly Knowledge Check Matrix, AI-Assisted Progress Tracking, Graduation Policy, and Mentor Interview Preparation Guide.',
         audience: 'education-team',
         children: [
           {
@@ -1022,11 +1032,14 @@ const JS_FULLSTACK_MODULES = [
           },
           {
             id: 'grad-rubric',
-            title: 'Progress Tracking, Graduation & Rules',
+            title: 'Progress Tracking & Graduation Policy',
             audience: 'education-team',
             sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-            markdown: graduationRubricPart
-              ? `## AI-Assisted Progress Tracking${graduationRubricPart}`.trim()
+            markdown: progressAndGraduationPart
+              ? `## AI-Assisted Progress Tracking${progressAndGraduationPart}`
+                  .replace(', Graduation Policy & Program Rules', ' & Graduation Policy')
+                  .replace('and **does not break the Program Rules below**', 'and **does not break the [Program Rules & Exclusion Criteria](#help-program-rules)**')
+                  .trim()
               : gradSectionBody,
           },
           {
