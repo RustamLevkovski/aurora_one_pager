@@ -1149,6 +1149,8 @@ const JS_FULLSTACK_MODULES = [
           ``,
           `## Additional Resources`,
           ``,
+          `- [Manifesto for Agile Software Development — agilemanifesto.org](https://agilemanifesto.org/)`,
+          `- [The Scrum Guide — scrumguides.org](https://scrumguides.org/scrum-guide.html)`,
           `- [Angular Official Documentation — angular.dev](https://angular.dev/)`,
           `- [NestJS Official Documentation — nestjs.com](https://nestjs.com/)`,
           `- [AWS Cloud Documentation — aws.amazon.com](https://aws.amazon.com/)`,
