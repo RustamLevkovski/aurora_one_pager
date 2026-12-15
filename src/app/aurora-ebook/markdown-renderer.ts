@@ -548,37 +548,112 @@ export function renderEbookMarkdown(markdown: string): string {
       continue;
     }
 
-    // Unordered list or checklist
+    // Unordered list or checklist (with nested sub-lists)
     if (/^[-*]\s+/.test(trimmed)) {
+      const baseIndent = (lines[i].match(/^([ \t]*)/)?.[1] ?? '').length;
       const items: string[] = [];
       let isChecklist = false;
-      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
-        const itemRaw = lines[i].replace(/^\s*[-*]\s+/, '').trim();
+      while (i < lines.length) {
+        const lineIndent = (lines[i].match(/^([ \t]*)/)?.[1] ?? '').length;
+        if (lineIndent > baseIndent || !/^[ \t]*[-*]\s+/.test(lines[i])) break;
+        const itemRaw = lines[i].replace(/^[ \t]*[-*]\s+/, '').trim();
+        i++;
+
+        // Collect nested indented sub-list items (unordered or ordered)
+        const subHtmlParts: string[] = [];
+        while (i < lines.length) {
+          const subIndent = (lines[i].match(/^([ \t]*)/)?.[1] ?? '').length;
+          if (subIndent <= baseIndent || !/^[ \t]+(?:[-*]|\d+\.)\s+/.test(lines[i])) break;
+          if (/^[ \t]+[-*]\s+/.test(lines[i])) {
+            const subItems: string[] = [];
+            while (i < lines.length) {
+              const si = (lines[i].match(/^([ \t]*)/)?.[1] ?? '').length;
+              if (si <= baseIndent || !/^[ \t]+[-*]\s+/.test(lines[i])) break;
+              subItems.push(`<li>${renderInline(lines[i].replace(/^[ \t]+[-*]\s+/, '').trim())}</li>`);
+              i++;
+            }
+            subHtmlParts.push(`<ul class="eb-ul">${subItems.join('')}</ul>`);
+          } else {
+            const subItems: string[] = [];
+            while (i < lines.length) {
+              const si = (lines[i].match(/^([ \t]*)/)?.[1] ?? '').length;
+              if (si <= baseIndent || !/^[ \t]+\d+\.\s+/.test(lines[i])) break;
+              subItems.push(`<li>${renderInline(lines[i].replace(/^[ \t]+\d+\.\s+/, '').trim())}</li>`);
+              i++;
+            }
+            subHtmlParts.push(`<ol class="eb-ol">${subItems.join('')}</ol>`);
+          }
+        }
+
+        const nested = subHtmlParts.join('');
         const checkMatch = /^\[( |x|X)\]\s+(.*)$/.exec(itemRaw);
         if (checkMatch) {
           isChecklist = true;
           const checked = checkMatch[1].toLowerCase() === 'x';
           items.push(
-            `<li class="eb-check-item"><span class="eb-checkbox ${checked ? 'is-checked' : ''}">${checked ? '✓' : ''}</span><span>${renderInline(checkMatch[2])}</span></li>`
+            `<li class="eb-check-item"><span class="eb-checkbox ${checked ? 'is-checked' : ''}">${checked ? '✓' : ''}</span><span>${renderInline(checkMatch[2])}${nested}</span></li>`
           );
         } else {
-          items.push(`<li>${renderInline(itemRaw)}</li>`);
+          items.push(`<li>${renderInline(itemRaw)}${nested}</li>`);
         }
-        i++;
       }
       out.push(`<ul class="${isChecklist ? 'eb-checklist' : 'eb-ul'}">${items.join('')}</ul>`);
       continue;
     }
 
-    // Ordered list
+    // Ordered list (with nested sub-lists preserved inside each <li>)
     if (/^\d+\.\s+/.test(trimmed)) {
+      const baseIndent = (lines[i].match(/^([ \t]*)/)?.[1] ?? '').length;
+      const startMatch = /^(\d+)\.\s+/.exec(trimmed);
+      const startNum = startMatch ? Number(startMatch[1]) : 1;
       const items: string[] = [];
-      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-        const itemRaw = lines[i].replace(/^\s*\d+\.\s+/, '').trim();
-        items.push(`<li>${renderInline(itemRaw)}</li>`);
+      while (i < lines.length) {
+        const lineIndent = (lines[i].match(/^([ \t]*)/)?.[1] ?? '').length;
+        if (lineIndent > baseIndent || !/^[ \t]*\d+\.\s+/.test(lines[i])) break;
+        const itemRaw = lines[i].replace(/^[ \t]*\d+\.\s+/, '').trim();
         i++;
+
+        // Collect nested indented sub-list items (unordered or ordered)
+        const subHtmlParts: string[] = [];
+        while (i < lines.length) {
+          const subIndent = (lines[i].match(/^([ \t]*)/)?.[1] ?? '').length;
+          if (subIndent <= baseIndent || !/^[ \t]+(?:[-*]|\d+\.)\s+/.test(lines[i])) break;
+          if (/^[ \t]+[-*]\s+/.test(lines[i])) {
+            const subItems: string[] = [];
+            while (i < lines.length) {
+              const si = (lines[i].match(/^([ \t]*)/)?.[1] ?? '').length;
+              if (si <= baseIndent || !/^[ \t]+[-*]\s+/.test(lines[i])) break;
+              subItems.push(`<li>${renderInline(lines[i].replace(/^[ \t]+[-*]\s+/, '').trim())}</li>`);
+              i++;
+            }
+            subHtmlParts.push(`<ul class="eb-ul">${subItems.join('')}</ul>`);
+          } else {
+            const subItems: string[] = [];
+            while (i < lines.length) {
+              const si = (lines[i].match(/^([ \t]*)/)?.[1] ?? '').length;
+              if (si <= baseIndent || !/^[ \t]+\d+\.\s+/.test(lines[i])) break;
+              subItems.push(`<li>${renderInline(lines[i].replace(/^[ \t]+\d+\.\s+/, '').trim())}</li>`);
+              i++;
+            }
+            subHtmlParts.push(`<ol class="eb-ol">${subItems.join('')}</ol>`);
+          }
+        }
+
+        items.push(`<li>${renderInline(itemRaw)}${subHtmlParts.join('')}</li>`);
+
+        // Keep consecutive ordered items separated by a single blank line in the same <ol>
+        if (
+          i < lines.length &&
+          lines[i].trim() === '' &&
+          i + 1 < lines.length &&
+          /^[ \t]*\d+\.\s+/.test(lines[i + 1]) &&
+          (lines[i + 1].match(/^([ \t]*)/)?.[1] ?? '').length <= baseIndent
+        ) {
+          i++;
+        }
       }
-      out.push(`<ol class="eb-ol">${items.join('')}</ol>`);
+      const startAttr = startNum !== 1 ? ` start="${startNum}"` : '';
+      out.push(`<ol class="eb-ol"${startAttr}>${items.join('')}</ol>`);
       continue;
     }
 
