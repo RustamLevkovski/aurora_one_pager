@@ -12,7 +12,7 @@ const OUTPUT_FILE = path.join(ONE_PAGER_ROOT, 'src', 'app', 'aurora-ebook', 'dat
 
 function readMd(filename) {
   const fullPath = path.join(REPO_ROOT, filename);
-  return fs.readFileSync(fullPath, 'utf8').replace(/\r\n/g, '\n');
+  return fs.readFileSync(fullPath, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 }
 
 function slugify(text) {
@@ -215,7 +215,6 @@ function buildHomeTaskMarkdown(htPrefix, extraTip) {
     `:::`,
     ``,
     normalizeSubHeadings(s.body.replace(/^### /gm, '## ')),
-    extraTip ? `\n:::tip\n${extraTip}\n:::` : '',
     overview ? `\n---\n\n## All Program Milestones Overview\n\n${overview.body}` : '',
   ]
     .filter(Boolean)
@@ -892,7 +891,6 @@ function buildAuroraArenaPhaseHomeTask({
       ``,
       blocks ? `---\n\n${blocks}` : '',
       artifactsSection ? `\n---\n\n${artifactsSection}` : '',
-      extraTip ? `\n:::tip\n${extraTip}\n:::` : '',
     ]
       .filter(Boolean)
       .join('\n'),
@@ -995,7 +993,7 @@ const PHASE_1_HOME_TASK = buildAuroraArenaPhaseHomeTask({
     '- **Personal AI Mentoring Squad in EPAM CodeMie:** Every student configures 4 domain-focused mentor assistants designed to coach, explain trade-offs, and review ideas rather than dumping unverified code.',
   ].join('\n'),
   scopeBullets: [
-    '\n### Individual / Shared Scope *(Completed by Every Student)*\n\n- **Workstation & Tooling Readiness:** Configure Node.js Long-Term Support (LTS), Git access, Angular Command-Line Interface, NestJS Command-Line Interface, and EPAM CodeMie access.\n- **4 Personal CodeMie Mentor Assistants:** Create 4 domain-focused assistants in EPAM CodeMie (see [EPAM CodeMie Guide](#codemie-assistants-skills)):\n  1. **Angular Mentor** — guides on Angular 19+, standalone components, Signals, RxJS, `OnPush`, directives, routing, and unit testing.\n  2. **Web & TypeScript Mentor** — guides on HTML/CSS/Tailwind, TypeScript, Browser APIs, Event Loop, Core Web Vitals, accessibility, and browser security.\n  3. **NestJS & Server Mentor** — guides on Node.js runtime, NestJS modules/controllers/services/guards/pipes, request validation, authentication, and integration testing.\n  4. **Architecture & PostgreSQL Database Mentor** — guides on layered architecture, normalized relational schemas, database migrations, transactions, indexing, and query optimization.\n- **Engineering Standards & Product Review:** Study [Code Review, Code Smells & Golden Standards](#help-code-review-golden-standards), [GitLab Monorepo Setup & Weekly Release Guide](#help-gitlab-monorepo-release), and the Aurora Arena Minimalistic UI Schema.',
+    '\n### Individual / Shared Scope *(Completed by Every Student)*\n\n- **Workstation & Tooling Readiness:** Configure Node.js Long-Term Support (LTS), Git access, Angular Command-Line Interface, NestJS Command-Line Interface, and EPAM CodeMie access.\n- **4 Personal CodeMie Mentor Assistants:** Create 4 domain-focused assistants in EPAM CodeMie (see [EPAM CodeMie Guide](#codemie-assistants-skills)):\n  1. **Angular Mentor** — guides on Angular 19+, standalone components, Signals, RxJS, `OnPush`, directives, routing, and unit testing.\n  2. **Web & TypeScript Mentor** — guides on HTML/CSS/Tailwind, TypeScript, Browser APIs, Event Loop, Core Web Vitals, accessibility, and browser security.\n  3. **NestJS & Server Mentor** — guides on Node.js runtime, NestJS modules/controllers/services/guards/pipes, request validation, authentication, and integration testing.\n  4. **Architecture & PostgreSQL Database Mentor** — guides on layered architecture, normalized relational schemas, database migrations, transactions, indexing, and query optimization.\n- **Engineering Standards & Product Review:** Study [Code Review, Code Smells & Golden Standards](#help-code-review-golden-standards), [GitLab Monorepo Setup & Weekly Release Guide](#help-gitlab-monorepo-release), and the Aurora Arena UI Schema & Figma Design.',
   ],
   epicSummary:
     'Week 1 onboarding and personal EPAM CodeMie mentor setup (every student completes this individually before Phase II kickoff).',
@@ -1179,11 +1177,11 @@ const JS_FULLSTACK_MODULES = [
         markdown: [
           `> **Education Team Playbook** — Why Aurora deliberately assigns certain high-impact tasks to **every student individually** while splitting boilerplate across the team.`,
           ``,
-          `## 1. The Classic Project Trap: Accidental Siloing`,
+          `## 1. The Problem: Fragmented Exposure to Practical Tasks`,
           ``,
-          `In traditional educational team projects, teams naturally optimize for shipping speed by specializing early: one student owns all Authentication, one configures Docker & AWS, one designs the SQL schema, and two build UI forms.`,
+          `In a typical team project, practical work gets split into isolated, atomic pieces to move faster: one student implements Authentication, another sets up Docker and AWS, another designs the database schema, and the rest build UI forms.`,
           ``,
-          `The project demos well—**but graduation interviews expose the gap:** 4 out of 5 students cannot explain JWT refresh rotation, AWS Security Groups, SQL indexing, or OWASP IDOR defenses because they never implemented them firsthand.`,
+          `As a result, each student only gets narrow, single-slice hands-on practice instead of experiencing the full engineering lifecycle. The team ships a working demo, **but during technical checks and project interviews the gap becomes obvious:** most students cannot confidently explain JWT refresh rotation, AWS Security Groups, SQL indexing, or OWASP IDOR defenses because they never built those critical parts themselves.`,
           ``,
           `---`,
           ``,
@@ -1241,7 +1239,7 @@ const JS_FULLSTACK_MODULES = [
         markdown: joinSections(
           projSections,
           [
-            '7. Timelines (8-Week Roadmap)',
+            '7. Timelines',
             '8. Key User Stories (End-to-End User Flows)',
             '9. Non-Functional Requirements, Definition of Done & Risk Matrix',
           ],
@@ -1250,7 +1248,7 @@ const JS_FULLSTACK_MODULES = [
       },
       {
         id: 'project-ui-schema',
-        title: 'Minimalistic UI Schema',
+        title: 'UI Schema & Figma Design',
         audience: 'all',
         sourceFile: 'aurora_ui_schema.md',
         markdown: stripLeadingHash(auroraUiSchemaMd),

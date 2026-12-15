@@ -36,6 +36,9 @@ function renderInline(raw: string): string {
 
   text = escapeHtml(text);
 
+  // Allow safe <br> line breaks (e.g., inside Markdown table cells)
+  text = text.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+
   // Links [label](url)
   text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, url: string) => {
     const safeUrl = url.trim();
