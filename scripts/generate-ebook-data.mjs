@@ -119,9 +119,10 @@ function extractToc(md) {
   return toc;
 }
 
-function normalizeSubHeadings(md) {
+function normalizeSubHeadings(md, headingLevel = 3) {
   const lines = md.split('\n');
   let inCode = false;
+  let h2Seq = 0;
   return lines
     .map((line) => {
       if (line.trimStart().startsWith('```')) {
@@ -129,6 +130,20 @@ function normalizeSubHeadings(md) {
         return line;
       }
       if (inCode) return line;
+      if (headingLevel === 2) {
+        if (line.startsWith('### ')) {
+          const rest = line.slice(4);
+          const decMatch = /^(\d+)\.(\d+)\.?\s+(.*)$/.exec(rest);
+          if (decMatch) {
+            h2Seq++;
+            return `## ${h2Seq}. ${decMatch[3]}`;
+          }
+          return '## ' + rest;
+        }
+        if (line.startsWith('#### ')) return '### ' + line.slice(5);
+        if (line.startsWith('##### ')) return '#### ' + line.slice(6);
+        return line;
+      }
       if (line.startsWith('#### ')) return '## ' + line.slice(5);
       if (line.startsWith('##### ')) return '### ' + line.slice(6);
       return line;
@@ -162,15 +177,19 @@ function findSection(sections, startsWith) {
   return sections.find((s) => s.title.toLowerCase().startsWith(startsWith.toLowerCase()));
 }
 
-function joinSections(sections, prefixes, renumber = false) {
-  let idx = 0;
+function joinSections(sections, prefixes, renumber = false, startIndex = 1) {
+  let idx = startIndex - 1;
   return prefixes
     .map((p) => {
       const s = findSection(sections, p);
       if (!s) return '';
       if (!renumber) return `## ${s.title}\n\n${s.body}`;
-      idx++;
       const oldNumMatch = /^(\d+)\.\s+(.*)$/.exec(s.title);
+      if (renumber === 'strip') {
+        const strippedTitle = oldNumMatch ? oldNumMatch[2] : s.title;
+        return `## ${strippedTitle}\n\n${s.body}`;
+      }
+      idx++;
       if (!oldNumMatch) return `## ${s.title}\n\n${s.body}`;
       const oldNum = oldNumMatch[1];
       const newTitle = `${idx}. ${oldNumMatch[2]}`;
@@ -203,7 +222,7 @@ function buildHomeTaskMarkdown(htPrefix, extraTip) {
     .join('\n');
 }
 
-function buildTechTopics(filename, groups, headingLevel = 3) {
+function buildTechTopics(filename, groups, headingLevel = 3, options = {}) {
   const md = readMd(filename);
   const freshnessMatch = md.match(/^>\s+\*\*Edited Date:\*\*[^\n]+/m);
   const freshnessLabel = freshnessMatch
@@ -221,12 +240,17 @@ function buildTechTopics(filename, groups, headingLevel = 3) {
       title: group.title,
       description: group.description,
       _freshness: freshnessLabel || undefined,
-      children: matched.map((t, idx) => ({
-        id: `${group.id}-${idx + 1}-${slugify(t.title).slice(0, 40)}`,
-        title: t.title,
-        sourceFile: filename,
-        markdown: normalizeSubHeadings(t.body),
-      })),
+      children: matched.map((t, idx) => {
+        const displayTitle = options.stripTitleNumberPrefix
+          ? t.title.replace(/^\d+\.\s+(?:Step\s+\d+:\s+)?/, '').trim()
+          : t.title;
+        return {
+          id: `${group.id}-${idx + 1}-${slugify(t.title).slice(0, 40)}`,
+          title: displayTitle,
+          sourceFile: filename,
+          markdown: normalizeSubHeadings(t.body, headingLevel),
+        };
+      }),
     };
   });
 }
@@ -238,11 +262,11 @@ const SHARED_HELP_ROLES = {
   audience: 'education-team',
   sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
   markdown: [
-    joinSections(fgSections, ['4. Roles & Operational Playbooks']),
+    joinSections(fgSections, ['4. Roles & Operational Playbooks'], true, 1),
     ``,
     `---`,
     ``,
-    joinSections(auroraSections, ['6. Expert Roles & Responsibilities']),
+    joinSections(auroraSections, ['6. Expert Roles & Responsibilities'], true, 2),
   ].join('\n'),
 };
 
@@ -267,7 +291,7 @@ const SHARED_HELP_CHANNELS = {
     ``,
     `---`,
     ``,
-    joinSections(auroraSections, ['10. Contact Information']),
+    joinSections(auroraSections, ['10. Contact Information'], 'strip'),
   ].join('\n'),
 };
 
@@ -325,11 +349,11 @@ const SHARED_HELP_SDLC = {
   audience: 'education-team',
   sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
   markdown: [
-    joinSections(fgSections, ['5. The 5-Phase SDLC & Cadence']),
+    joinSections(fgSections, ['5. The 5-Phase SDLC & Cadence'], true, 1),
     ``,
     `---`,
     ``,
-    joinSections(auroraSections, ['3. Program Specifications', '5. Program Prerequisites', '7. Program Phases: From Setup to Release']),
+    joinSections(auroraSections, ['3. Program Specifications', '5. Program Prerequisites', '7. Program Phases: From Setup to Release'], true, 2),
   ].join('\n'),
 };
 
@@ -505,7 +529,8 @@ function makeCodeMieModule() {
             exclude: ['Real-World Coding Workflow Blueprints'],
           },
         ],
-        2
+        2,
+        { stripTitleNumberPrefix: true }
       ),
       ...buildTechTopics(
         'AURORA_CODEMIE_GITLAB_WORKFLOW_GUIDE.md',
@@ -519,7 +544,8 @@ function makeCodeMieModule() {
             end: 6,
           },
         ],
-        2
+        2,
+        { stripTitleNumberPrefix: true }
       ),
     ],
   };
@@ -583,14 +609,14 @@ function makeGraduationModule() {
         title: 'Pre-Screening & Graduation Rubric',
         audience: 'education-team',
         sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric']),
+        markdown: joinSections(fgSections, ['7. Candidate Pre-Screening & Graduation Rubric'], 'strip'),
       },
       {
         id: 'grad-interview-prep',
         title: 'Interview Preparation Guide',
         audience: 'education-team',
         sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors']),
+        markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors'], 'strip'),
       },
       {
         id: 'grad-home-task-ht07',
@@ -1075,7 +1101,7 @@ const JS_FULLSTACK_MODULES = [
             title: 'Interview Preparation Guide',
             audience: 'education-team',
             sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-            markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors']),
+            markdown: joinSections(fgSections, ['8. Interview Preparation — Guide for Mentors'], 'strip'),
           },
         ],
       },
@@ -1590,7 +1616,7 @@ const UNIVERSAL_MODULES = [
         title: 'Shared Learning Opportunities & Schema Pattern',
         audience: 'all',
         sourceFile: 'AURORA_FRAMEWORK_GUIDE.md',
-        markdown: joinSections(fgSections, ['6. Project Design & Skill-Distributed Backlog Pattern', '9. Educational Project Schema Design & General Backlog Breakdown']),
+        markdown: joinSections(fgSections, ['6. Project Design & Skill-Distributed Backlog Pattern', '9. Educational Project Schema Design & General Backlog Breakdown'], true),
       },
       {
         id: 'project-home-task-ht02',
